@@ -37,10 +37,10 @@ aside h3{font-size:.85rem;color:var(--mu);margin:14px 0 6px;font-weight:500}
 .cat .i{flex:0;padding:4px 7px;font-size:.8rem}
 main{flex:1;padding:18px;min-width:0}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.bar h2{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
 .card:hover{border-color:var(--ac)}
-.cover{height:130px;background:linear-gradient(135deg,var(--acd),var(--s2));background-size:cover;background-position:center;display:grid;place-items:center;font-size:2.4rem}
+.cover{position:relative;aspect-ratio:3/4;background:linear-gradient(135deg,var(--acd),var(--s2));display:grid;place-items:center;font-size:3.2rem;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--s2)}.cover .ct{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 12px;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.4;color:#fff;background:linear-gradient(transparent,#000d);text-shadow:0 1px 4px #000;overflow-wrap:anywhere;z-index:1}
 .cb{padding:12px}.cb b{display:block;margin-bottom:4px}.cb small{color:var(--mu);display:block;margin-bottom:6px}
 .acts{display:flex;gap:6px;margin-top:8px}.acts button{padding:4px 10px;font-size:.8rem}
 .empty{color:var(--mu);padding:40px;text-align:center;border:1px dashed var(--bd);border-radius:14px}
@@ -196,8 +196,8 @@ function renderHome(){
   const catName=id=>cats.find(c=>c.id===id)?.name||"بدون قسم";
   $("#main").innerHTML=`<div class="bar"><h2>${curCat?esc(catName(curCat)):"كل الدفاتر والكتب"}</h2>${isAdmin?'<button class="p" id="newNb">+ جديد</button>':""}</div>`+
    (list.length?`<div class="grid">${list.map(n=>`<div class="card" data-o="${n.id}">
-     <div class="cover" style="${n.cover?`background-image:url(${n.cover})`:""}">${n.cover?"":n.type==="book"?"📘":"📓"}</div>
-     <div class="cb"><b>${esc(n.name)}</b><small>${n.type==="book"?"كتاب":"دفتر"} · ${esc(catName(n.catId))}<br>${new Date(n.createdAt||0).toLocaleDateString("ar")}</small>
+     <div class="cover">${n.cover?`<img src="${n.cover}" alt="">`:n.type==="book"?"📘":"📓"}<div class="ct">${esc(n.name)}</div></div>
+     <div class="cb"><small>${n.type==="book"?"كتاب":"دفتر"} · ${esc(catName(n.catId))}<br>${new Date(n.createdAt||0).toLocaleDateString("ar")}</small>
      <span class="badge ${canEdit(n)?"":"ro"}">${canEdit(n)?"تعديل":"قراءة فقط"}</span>${n.public?"":' <span class="badge ro">🔒 خاص</span>'}
      ${isAdmin?`<div class="acts"><button data-ed="${n.id}">تعديل</button><button class="d" data-dl="${n.id}">حذف</button></div>`:""}</div></div>`).join("")}</div>`
    :'<div class="empty">لا توجد عناصر هنا بعد.</div>');
@@ -221,14 +221,14 @@ function nbForm(n){
    <label><input type="checkbox" id="f6" style="width:auto" ${e.public?"checked":""}> متاح للزوار (قراءة فقط)</label>
    <div class="row"><button class="p" id="ok">حفظ</button><button id="no">إلغاء</button></div>`);
   $("#f2").value=e.type;$("#f3").value=e.catId||"";
-  $("#f4").onchange=async ev=>{if(ev.target.files[0])cover=await shrink(ev.target.files[0],360,.7)};
+  $("#f4").onchange=async ev=>{if(ev.target.files[0])cover=await shrink(ev.target.files[0],700,.78)};
   $("#no").onclick=closeModal;
   $("#ok").onclick=async()=>{
     const d={name:$("#f1").value.trim(),type:$("#f2").value,catId:$("#f3").value,cover,public:$("#f6").checked,
       editors:$("#f5").value.split(/[,\s]+/).map(s=>s.toLowerCase()).filter(Boolean)};
     if(!d.name)return toast("اكتب الاسم");
-    if(n)await updateDoc(doc(db,"notebooks",n.id),d);else await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()});
-    closeModal();load();
+    try{if(n)await updateDoc(doc(db,"notebooks",n.id),d);else await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()});
+    closeModal();load()}catch(er){toast("فشل الحفظ: "+(er.code||er.message))}
   };
 }
 async function delNb(id){
@@ -279,7 +279,7 @@ async function savePg(){
   if(html.length>950000)return toast("الصفحة كبيرة جداً (حد Firestore ‏1MB) — قسّمها لصفحتين");
   try{await updateDoc(doc(db,"notebooks",curNb.id,"pages",curPg.id),{title:$("#title").value.trim()||"بدون عنوان",html});
     curPg.title=$("#title").value;curPg.html=html;dirty=false;toast("تم الحفظ ✓")}
-  catch(e){toast("رُفض الحفظ: لا تملك الصلاحية")}
+  catch(e){toast("فشل الحفظ: "+(e.code||e.message))}
 }
 
 /* ---------- الصور و OCR ---------- */
@@ -325,7 +325,7 @@ async function loadProf(){
 }
 function paintAv(){const n=prof.name||user.email||"زائر";$("#btnSet").innerHTML=prof.avatar?`<img src="${prof.avatar}" alt="">`:esc(n[0].toUpperCase())}
 async function saveProf(){localStorage.setItem(pk(),JSON.stringify(prof));paintAv();
- if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar,email:user.email},{merge:true})}catch(e){toast("حُفظ على هذا الجهاز فقط — حدّث قواعد Firestore (users)")}}
+ if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar,email:user.email},{merge:true})}catch(e){toast("حُفظ على جهازك فقط ("+(e.code||"خطأ")+") — انشر قواعد Firestore")}}
 $("#btnSet").onclick=()=>{
  const av=()=>prof.avatar?`<img src="${prof.avatar}">`:esc((prof.name||user.email||"ز")[0].toUpperCase());
  modal(`<h1>الإعدادات</h1><div class="av big-av" id="pav">${av()}</div>
