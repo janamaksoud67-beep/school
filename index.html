@@ -121,12 +121,12 @@ video.cam{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
 <script type="module">
 /* ===================== إعدادات Firebase (ضع بياناتك هنا) ===================== */
 const firebaseConfig = {
-  apiKey: "AIzaSyDeWzcJyNRGGwRoyR3m4MLGyk2_UMN5cAU",
-  authDomain: "maison-de-marie-belle.firebaseapp.com",
-  projectId: "maison-de-marie-belle",
-  storageBucket: "maison-de-marie-belle.firebasestorage.app",
-  messagingSenderId: "744065061716",
-  appId: "1:744065061716:web:81bb7e30de2dfab8fe6ec1"
+  apiKey: "AIzaSyDo5BCfBirhhJd7QbBIj7Jzr09BPpPium4",
+  authDomain: "hello-7ac94.firebaseapp.com",
+  projectId: "hello-7ac94",
+  storageBucket: "hello-7ac94.firebasestorage.app",
+  messagingSenderId: "686725253712",
+  appId: "1:686725253712:web:e0517fdd2b698e7ec3df55"
 };
 const ADMIN_EMAIL = "mhammadhallak085@gmail.com"; // يجب أن يطابق الإيميل في Security Rules
 /* ============================================================================ */
@@ -198,7 +198,7 @@ function renderHome(){
    (list.length?`<div class="grid">${list.map(n=>`<div class="card" data-o="${n.id}">
      <div class="cover">${n.cover?`<img src="${n.cover}" alt="">`:n.type==="book"?"📘":"📓"}<div class="ct">${esc(n.name)}</div></div>
      <div class="cb"><small>${n.type==="book"?"كتاب":"دفتر"} · ${esc(catName(n.catId))}<br>${new Date(n.createdAt||0).toLocaleDateString("ar")}</small>
-     <span class="badge ${canEdit(n)?"":"ro"}">${canEdit(n)?"تعديل":"قراءة فقط"}</span>${n.public?"":' <span class="badge ro">🔒 خاص</span>'}
+     <span class="badge ${canEdit(n)?"":"ro"}">${canEdit(n)?"تعديل":"قراءة فقط"}</span>${n.locked?' <span class="badge">🔐 مقفل</span>':n.public?"":' <span class="badge ro">🔒 خاص</span>'}
      ${isAdmin?`<div class="acts"><button data-ed="${n.id}">تعديل</button><button class="d" data-dl="${n.id}">حذف</button></div>`:""}</div></div>`).join("")}</div>`
    :'<div class="empty">لا توجد عناصر هنا بعد.</div>');
   $("#newNb")?.addEventListener("click",()=>nbForm());
@@ -219,15 +219,24 @@ function nbForm(n){
    <label>الغلاف (اختياري)</label><input id="f4" type="file" accept="image/*">
    <label>المستخدمون المسموح لهم بالتعديل (إيميلات مفصولة بفاصلة)</label><textarea id="f5" dir="ltr" rows="2" placeholder="heba@gmail.com, ...">${esc((e.editors||[]).join(", "))}</textarea>
    <label><input type="checkbox" id="f6" style="width:auto" ${e.public?"checked":""}> متاح للزوار (قراءة فقط)</label>
+   <label><input type="checkbox" id="f7" style="width:auto" ${e.locked?"checked":""}> 🔐 قفل الدفتر بكود سري</label>
+   <div id="lk" class="${e.locked?"":"hide"}"><label>الكود السري (4 خانات أو أكثر — الأطول أأمن)</label><input id="f8" dir="ltr" autocomplete="off">
+   <label>الإيميلات المسموح لها بالفتح (بعد إدخال الكود)</label><textarea id="f9" dir="ltr" rows="2" placeholder="friend@gmail.com, ..."></textarea></div>
    <div class="row"><button class="p" id="ok">حفظ</button><button id="no">إلغاء</button></div>`);
   $("#f2").value=e.type;$("#f3").value=e.catId||"";
   $("#f4").onchange=async ev=>{if(ev.target.files[0])cover=await shrink(ev.target.files[0],700,.78)};
   $("#no").onclick=closeModal;
+  $("#f7").onchange=()=>$("#lk").classList.toggle("hide",!$("#f7").checked);
+  if(n&&n.locked)getDoc(doc(db,"notebooks",n.id,"private","lock")).then(x=>{if(x.exists()){$("#f8").value=x.data().code||"";$("#f9").value=(x.data().allowed||[]).join(", ")}}).catch(()=>{});
   $("#ok").onclick=async()=>{
     const d={name:$("#f1").value.trim(),type:$("#f2").value,catId:$("#f3").value,cover,public:$("#f6").checked,
-      editors:$("#f5").value.split(/[,\s]+/).map(s=>s.toLowerCase()).filter(Boolean)};
+      editors:$("#f5").value.split(/[,\s]+/).map(s=>s.toLowerCase()).filter(Boolean),locked:$("#f7").checked};
+    const code=$("#f8").value.trim(),allowed=$("#f9").value.split(/[,\s]+/).map(x=>x.toLowerCase()).filter(Boolean);
     if(!d.name)return toast("اكتب الاسم");
-    try{if(n)await updateDoc(doc(db,"notebooks",n.id),d);else await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()});
+    if(d.locked&&code.length<4)return toast("الكود 4 خانات على الأقل");
+    try{let id=n?.id;if(n)await updateDoc(doc(db,"notebooks",id),d);else id=(await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()})).id;
+    const lr=doc(db,"notebooks",id,"private","lock");
+    if(d.locked)await setDoc(lr,{code,allowed});else if(n?.locked)await deleteDoc(lr);
     closeModal();load()}catch(er){toast("فشل الحفظ: "+(er.code||er.message))}
   };
 }
@@ -235,6 +244,7 @@ async function delNb(id){
   if(!confirm("حذف نهائي مع كل صفحاته؟"))return;
   const ps=await getDocs(collection(db,"notebooks",id,"pages"));
   for(const p of ps.docs)await deleteDoc(p.ref);
+  try{await deleteDoc(doc(db,"notebooks",id,"private","lock"))}catch(e){}
   await deleteDoc(doc(db,"notebooks",id));load();
 }
 
@@ -242,7 +252,12 @@ async function delNb(id){
 async function openNb(id){
   curNb=nbs.find(n=>n.id===id);curPg=null;pages=[];
   try{pages=(await getDocs(query(collection(db,"notebooks",id,"pages"),orderBy("order")))).docs.map(d=>({id:d.id,...d.data()}))}
-  catch(e){toast("هذا الدفتر خاص — لا تملك صلاحية قراءته");curNb=null;return}
+  catch(e){
+    const n0=curNb;
+    if(n0.locked&&user.isAnonymous){toast("هذا الدفتر مقفل — سجّل الدخول بإيميلك المسموح");curNb=null;return}
+    if(n0.locked&&!openNb._r){const c=prompt("🔐 هذا الدفتر مقفل. أدخل الكود السري:");
+      if(c){try{await setDoc(doc(db,"users",user.uid,"unlocks",id),{code:c.trim()});openNb._r=1;await openNb(id);openNb._r=0;return}catch(er){}}}
+    toast(n0.locked?"الكود غير صحيح أو إيميلك غير مسموح له بهذا الدفتر":"هذا الدفتر خاص — لا تملك صلاحية قراءته");curNb=null;return}
   if(!pages.length&&canEdit(curNb)){const r=await addDoc(collection(db,"notebooks",id,"pages"),{title:"الصفحة 1",html:"",order:Date.now()});pages=[{id:r.id,title:"الصفحة 1",html:"",order:Date.now()}]}
   curPg=pages[0]||null;renderEditor();
 }
