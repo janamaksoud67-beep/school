@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفاتري الدراسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1512;--s1:#17201b;--s2:#1f2b24;--tx:#e8f1ec;--mu:#8fa69a;--ac:#3ddc84;--acd:#0f3d26;--bd:#2a3a31;--dg:#ff6b6b}
+:root[data-theme=light]{--bg:#f3f7f4;--s1:#fff;--s2:#e8f0eb;--tx:#13221a;--mu:#5d7367;--ac:#12a150;--acd:#d4f1e0;--bd:#cfdcd3;--dg:#d63a3a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+html{font-size:var(--fs,17px)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--s2);padding:10px 16px;border-radius:12px;min-height:44px}
+button:hover{border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button.p{background:var(--ac);color:#062011;border-color:var(--ac);font-weight:700}
+button.d{color:var(--dg)}
+input,select,textarea{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+.hide{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:28px;width:100%;max-width:380px}
+.box h1{font-size:1.7rem;margin-bottom:4px}.box p{color:var(--mu);margin-bottom:12px}
+.box .row{display:flex;gap:8px;margin-top:16px}.box .row button{flex:1}
+header{position:sticky;top:0;z-index:20;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:10px 14px}
+header .sp{flex:1}header input{max-width:320px}
+.who{font-size:.8rem;color:var(--mu);text-align:right;line-height:1.3}
+.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--acd);color:var(--ac);border:1px solid var(--ac)}
+.badge.ro{background:transparent;color:var(--mu);border-color:var(--bd)}
+.layout{display:flex;min-height:calc(100vh - 57px)}
+aside{width:230px;background:var(--s1);border-left:1px solid var(--bd);padding:14px;flex-shrink:0}
+aside h3{font-size:.85rem;color:var(--mu);margin:14px 0 6px;font-weight:500}
+.cat{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.cat button{flex:1;text-align:right;background:transparent;border-color:transparent}
+.cat button.on{background:var(--acd);color:var(--ac);border-color:var(--ac)}
+.cat .i{flex:0;padding:4px 7px;font-size:.8rem}
+main{flex:1;padding:18px;min-width:0}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.bar h2{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
+.card:hover{border-color:var(--ac)}
+.cover{height:130px;background:linear-gradient(135deg,var(--acd),var(--s2));background-size:cover;background-position:center;display:grid;place-items:center;font-size:2.4rem}
+.cb{padding:12px}.cb b{display:block;margin-bottom:4px}.cb small{color:var(--mu);display:block;margin-bottom:6px}
+.acts{display:flex;gap:6px;margin-top:8px}.acts button{padding:4px 10px;font-size:.8rem}
+.empty{color:var(--mu);padding:40px;text-align:center;border:1px dashed var(--bd);border-radius:14px}
+.ed{display:flex;gap:14px}
+.pages{width:210px;flex-shrink:0}
+.pages .pg{display:flex;gap:4px;margin-bottom:4px}.pg button{flex:1;text-align:right;background:transparent;border-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg button.on{background:var(--acd);border-color:var(--ac);color:var(--ac)}
+.work{flex:1;min-width:0}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tb button{padding:5px 11px}
+#title{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+#page{min-height:50vh;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px;line-height:1.9;overflow-wrap:anywhere}
+#page img{max-width:100%;border-radius:8px;margin:8px 0}
+#page h1,#page h2{margin:12px 0 6px}#page ul,#page ol{padding-inline-start:24px}
+.ro-note{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:8px;color:var(--mu);font-size:.9rem}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal .box{max-width:460px}.modal img.pv{max-width:100%;border-radius:10px;margin-bottom:8px}
+.timer{font-size:2.6rem;text-align:center;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;margin:10px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ac);padding:10px 18px;border-radius:12px;z-index:99}
+.menu{display:none}
+@media(max-width:760px){
+ .menu{display:inline-block}
+ aside{position:fixed;top:57px;bottom:0;right:0;z-index:30;transform:translateX(100%);transition:transform .2s}
+ aside.open{transform:none}
+ .ed{flex-direction:column}.pages{width:100%}
+ header input{max-width:none;min-width:0;flex:1}.who{display:none}
+}
+header{flex-wrap:wrap}
+#btnTheme{background:var(--ac);color:#062011;border-color:var(--ac);font-weight:700;font-size:1.1rem;padding:8px 18px;border-radius:99px}
+.av{width:46px;height:46px;border-radius:50%;padding:0;overflow:hidden;font-weight:700;background:var(--acd);color:var(--ac);border:2px solid var(--ac);display:grid;place-items:center;min-height:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.big-av{width:120px;height:120px;margin:0 auto 12px;font-size:2.6rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{padding:6px 12px}.tabs button.on{background:var(--ac);color:#062011;border-color:var(--ac)}
+.task{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.task.done span{text-decoration:line-through;color:var(--mu)}
+.task .ck{width:24px;height:24px;flex:none;padding:0}
+video.cam{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
+.box{max-height:92vh;overflow:auto}.modal .box{max-width:520px}
+.cl{display:inline-flex;align-items:center;margin:0;gap:4px}.cl input{width:46px;height:44px;padding:2px}
+#page[contenteditable]:empty:before{content:"اكتب هنا...";color:var(--mu)}
+#page{font-size:1.05rem}
+#chip{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.lb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <div class="box">
+  <h1>دفاتري الدراسية</h1><p>سجّل الدخول لمتابعة دفاترك وكتبك.</p>
+  <label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" autocomplete="username">
+  <label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">
+  <div class="row"><button class="p" id="btnLogin">دخول</button><button id="btnGuest">الدخول كزائر</button></div>
+ </div>
+</section>
+
+<div id="app" class="hide">
+ <header>
+  <button class="menu" id="btnMenu" aria-label="القائمة">☰</button>
+  <input id="q" type="search" placeholder="ابحث في الدفاتر والكتب...">
+  <span class="sp"></span>
+  <button id="btnStudent">🎒<span class="lb"> أدواتي</span></button>
+  <button id="btnTimer">⏱<span id="chip"></span><span class="lb"> مؤقت</span></button>
+  <button id="btnTheme" aria-label="تبديل الوضع"></button>
+  <button id="btnSet" class="av" aria-label="الإعدادات"></button>
+ </header>
+ <div class="layout">
+  <aside id="side">
+   <h3>الأقسام</h3><div id="cats"></div>
+   <button class="hide" id="addCat" style="width:100%;margin-top:6px">+ قسم جديد</button>
+   <h3>النوع</h3>
+   <select id="typeF"><option value="">الكل</option><option value="notebook">دفاتر</option><option value="book">كتب</option></select>
+  </aside>
+  <main id="main"></main>
+ </div>
+</div>
+<div id="modal"></div>
+
+<script type="module">
+/* ===================== إعدادات Firebase (ضع بياناتك هنا) ===================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDeWzcJyNRGGwRoyR3m4MLGyk2_UMN5cAU",
+  authDomain: "maison-de-marie-belle.firebaseapp.com",
+  projectId: "maison-de-marie-belle",
+  storageBucket: "maison-de-marie-belle.firebasestorage.app",
+  messagingSenderId: "744065061716",
+  appId: "1:744065061716:web:81bb7e30de2dfab8fe6ec1"
+};
+const ADMIN_EMAIL = "mhammadhallak085@gmail.com"; // يجب أن يطابق الإيميل في Security Rules
+/* ============================================================================ */
+
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signInAnonymously,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDocs,getDoc,addDoc,setDoc,updateDoc,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=document.createElement("div");t.id="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)};
+
+let user=null,isAdmin=false,cats=[],nbs=[],curCat="",curNb=null,pages=[],curPg=null,dirty=false;
+const isGuest=()=>!user||user.isAnonymous;
+const canEdit=n=>!!user&&(isAdmin||(!user.isAnonymous&&(n.editors||[]).includes((user.email||"").toLowerCase())));
+const roleLabel=()=>isAdmin?"مدير":user.isAnonymous?"زائر":"مستخدم";
+
+/* ---------- الثيم ---------- */
+const P=JSON.parse(localStorage.getItem("prefs")||'{"theme":"dark","fs":17}');
+const applyP=()=>{document.documentElement.dataset.theme=P.theme;document.documentElement.style.setProperty("--fs",P.fs+"px");$("#btnTheme").innerHTML=P.theme==="dark"?'☀️<span class="lb"> فاتح</span>':'🌙<span class="lb"> داكن</span>';localStorage.setItem("prefs",JSON.stringify(P))};
+$("#btnTheme").onclick=()=>{P.theme=P.theme==="dark"?"light":"dark";applyP()};applyP();
+$("#btnMenu").onclick=()=>$("#side").classList.toggle("open");
+
+/* ---------- الدخول ---------- */
+$("#btnLogin").onclick=async()=>{
+  try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}
+  catch(e){toast("تعذّر الدخول: تحقق من البريد وكلمة المرور")}
+};
+$("#btnGuest").onclick=async()=>{
+  try{await signInAnonymously(auth)}catch(e){toast("فعّل Anonymous في Authentication ← Sign-in method")}
+};
+onAuthStateChanged(auth,async u=>{
+  user=u;
+  if(!u){$("#login").classList.remove("hide");$("#app").classList.add("hide");return}
+  isAdmin=!u.isAnonymous&&(u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");
+  await loadProf();
+  $("#addCat").classList.toggle("hide",!isAdmin);
+  curNb=null;await load();
+});
+
+/* ---------- تحميل البيانات ---------- */
+async function load(){
+  try{
+    cats=(await getDocs(collection(db,"categories"))).docs.map(d=>({id:d.id,...d.data()}));
+    nbs=(await getDocs(query(collection(db,"notebooks"),orderBy("createdAt","desc")))).docs.map(d=>({id:d.id,...d.data()}));
+  }catch(e){console.error(e);toast("تعذّر تحميل البيانات: تحقق من Security Rules")}
+  renderCats();renderHome();
+}
+function renderCats(){
+  const row=(id,name)=>`<div class="cat"><button class="${curCat===id?"on":""}" data-c="${id}">${esc(name)}</button>${isAdmin&&id?`<button class="i" data-e="${id}">✎</button><button class="i d" data-x="${id}">🗑</button>`:""}</div>`;
+  $("#cats").innerHTML=row("","الكل")+cats.map(c=>row(c.id,c.name)).join("");
+  $("#cats").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{curCat=b.dataset.c;curNb=null;$("#side").classList.remove("open");renderCats();renderHome()});
+  $("#cats").querySelectorAll("[data-e]").forEach(b=>b.onclick=async()=>{const c=cats.find(x=>x.id===b.dataset.e),n=prompt("اسم القسم:",c.name);if(n){await updateDoc(doc(db,"categories",c.id),{name:n});load()}});
+  $("#cats").querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("حذف القسم؟ (الدفاتر داخله تبقى بلا قسم)")){await deleteDoc(doc(db,"categories",b.dataset.x));if(curCat===b.dataset.x)curCat="";load()}});
+}
+$("#addCat").onclick=async()=>{const n=prompt("اسم القسم الجديد:");if(n){await addDoc(collection(db,"categories"),{name:n});load()}};
+$("#q").oninput=()=>{if(!curNb)renderHome()};
+$("#typeF").onchange=()=>{curNb=null;renderHome()};
+
+/* ---------- الصفحة الرئيسية: البطاقات ---------- */
+function renderHome(){
+  curNb=null;
+  const q=$("#q").value.trim().toLowerCase(),t=$("#typeF").value;
+  const list=nbs.filter(n=>(!curCat||n.catId===curCat)&&(!t||n.type===t)&&(!q||(n.name||"").toLowerCase().includes(q)));
+  const catName=id=>cats.find(c=>c.id===id)?.name||"بدون قسم";
+  $("#main").innerHTML=`<div class="bar"><h2>${curCat?esc(catName(curCat)):"كل الدفاتر والكتب"}</h2>${isAdmin?'<button class="p" id="newNb">+ جديد</button>':""}</div>`+
+   (list.length?`<div class="grid">${list.map(n=>`<div class="card" data-o="${n.id}">
+     <div class="cover" style="${n.cover?`background-image:url(${n.cover})`:""}">${n.cover?"":n.type==="book"?"📘":"📓"}</div>
+     <div class="cb"><b>${esc(n.name)}</b><small>${n.type==="book"?"كتاب":"دفتر"} · ${esc(catName(n.catId))}<br>${new Date(n.createdAt||0).toLocaleDateString("ar")}</small>
+     <span class="badge ${canEdit(n)?"":"ro"}">${canEdit(n)?"تعديل":"قراءة فقط"}</span>${n.public?"":' <span class="badge ro">🔒 خاص</span>'}
+     ${isAdmin?`<div class="acts"><button data-ed="${n.id}">تعديل</button><button class="d" data-dl="${n.id}">حذف</button></div>`:""}</div></div>`).join("")}</div>`
+   :'<div class="empty">لا توجد عناصر هنا بعد.</div>');
+  $("#newNb")?.addEventListener("click",()=>nbForm());
+  document.querySelectorAll("[data-o]").forEach(c=>c.onclick=e=>{if(e.target.closest("button"))return;openNb(c.dataset.o)});
+  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>nbForm(nbs.find(n=>n.id===b.dataset.ed)));
+  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>delNb(b.dataset.dl));
+}
+
+/* ---------- نموذج إنشاء/تعديل دفتر (للمدير) + إدارة الصلاحيات ---------- */
+function modal(html){$("#modal").innerHTML=`<div class="modal"><div class="box">${html}</div></div>`}
+const closeModal=()=>$("#modal").innerHTML="";
+function nbForm(n){
+  const e=n||{type:"notebook",editors:[],public:true,catId:curCat};let cover=e.cover||"";
+  modal(`<h1>${n?"تعديل":"إنشاء"}</h1>
+   <label>الاسم</label><input id="f1" value="${esc(e.name||"")}">
+   <label>النوع</label><select id="f2"><option value="notebook">دفتر</option><option value="book">كتاب</option></select>
+   <label>القسم</label><select id="f3"><option value="">بدون</option>${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
+   <label>الغلاف (اختياري)</label><input id="f4" type="file" accept="image/*">
+   <label>المستخدمون المسموح لهم بالتعديل (إيميلات مفصولة بفاصلة)</label><textarea id="f5" dir="ltr" rows="2" placeholder="heba@gmail.com, ...">${esc((e.editors||[]).join(", "))}</textarea>
+   <label><input type="checkbox" id="f6" style="width:auto" ${e.public?"checked":""}> متاح للزوار (قراءة فقط)</label>
+   <div class="row"><button class="p" id="ok">حفظ</button><button id="no">إلغاء</button></div>`);
+  $("#f2").value=e.type;$("#f3").value=e.catId||"";
+  $("#f4").onchange=async ev=>{if(ev.target.files[0])cover=await shrink(ev.target.files[0],360,.7)};
+  $("#no").onclick=closeModal;
+  $("#ok").onclick=async()=>{
+    const d={name:$("#f1").value.trim(),type:$("#f2").value,catId:$("#f3").value,cover,public:$("#f6").checked,
+      editors:$("#f5").value.split(/[,\s]+/).map(s=>s.toLowerCase()).filter(Boolean)};
+    if(!d.name)return toast("اكتب الاسم");
+    if(n)await updateDoc(doc(db,"notebooks",n.id),d);else await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()});
+    closeModal();load();
+  };
+}
+async function delNb(id){
+  if(!confirm("حذف نهائي مع كل صفحاته؟"))return;
+  const ps=await getDocs(collection(db,"notebooks",id,"pages"));
+  for(const p of ps.docs)await deleteDoc(p.ref);
+  await deleteDoc(doc(db,"notebooks",id));load();
+}
+
+/* ---------- المحرر ---------- */
+async function openNb(id){
+  curNb=nbs.find(n=>n.id===id);curPg=null;pages=[];
+  try{pages=(await getDocs(query(collection(db,"notebooks",id,"pages"),orderBy("order")))).docs.map(d=>({id:d.id,...d.data()}))}
+  catch(e){toast("هذا الدفتر خاص — لا تملك صلاحية قراءته");curNb=null;return}
+  if(!pages.length&&canEdit(curNb)){const r=await addDoc(collection(db,"notebooks",id,"pages"),{title:"الصفحة 1",html:"",order:Date.now()});pages=[{id:r.id,title:"الصفحة 1",html:"",order:Date.now()}]}
+  curPg=pages[0]||null;renderEditor();
+}
+function renderEditor(){
+  const ed=canEdit(curNb),n=curNb;
+  $("#main").innerHTML=`<div class="bar"><button id="back">→ رجوع</button><h2>${esc(n.name)}</h2><span class="badge ${ed?"":"ro"}">${ed?"تعديل":"قراءة فقط"}</span></div>
+  <div class="ed"><div class="pages"><input id="ps" placeholder="بحث داخل المحتوى..." style="margin-bottom:8px">${ed?'<button class="p" id="addPg" style="width:100%;margin-bottom:8px">+ صفحة</button>':""}<div id="pl"></div></div>
+  <div class="work">${ed?"":'<div class="ro-note">🔒 وضع القراءة فقط — لا تملك صلاحية التعديل على هذا الدفتر.</div>'}
+   ${curPg?`<input id="title" value="${esc(curPg.title)}" ${ed?"":"readonly"} style="border:0;background:transparent;padding-inline:0">
+   ${ed?`<div class="tb"><button data-f="formatBlock:h1">عنوان</button><button data-f="formatBlock:h2">فرعي</button><button data-f="formatBlock:p">نص</button><button data-f="bold"><b>B</b></button><button data-f="italic"><i>I</i></button><button data-f="underline"><u>U</u></button><button data-f="hiliteColor:#fff176" style="background:#fff176;color:#000">تظليل</button><label class="cl">🎨<input type="color" id="fc" value="#3ddc84"></label><button data-f="justifyRight">⇥</button><button data-f="justifyCenter">≡</button><button data-f="undo">↶</button><button data-f="redo">↷</button><button data-f="insertUnorderedList">• قائمة</button><button data-f="insertOrderedList">1. قائمة</button><button id="cam">📷 كاميرا</button><button id="gal">🖼 معرض</button><button class="p" id="save">حفظ</button><button class="d" id="delPg">حذف الصفحة</button></div><input type="file" id="file" accept="image/*" class="hide">`:""}
+   <div id="page" ${ed?"contenteditable=true dir=auto":""}>${curPg.html||""}</div>`:'<div class="empty">لا توجد صفحات.</div>'}</div></div>`;
+  $("#back").onclick=()=>{if(dirty&&!confirm("تغييرات غير محفوظة. متابعة؟"))return;dirty=false;renderHome()};
+  const list=()=>{const s=($("#ps").value||"").toLowerCase();
+    $("#pl").innerHTML=pages.filter(p=>!s||p.title.toLowerCase().includes(s)||(p.html||"").replace(/<[^>]+>/g," ").toLowerCase().includes(s))
+    .map(p=>`<div class="pg"><button class="${curPg?.id===p.id?"on":""}" data-p="${p.id}">${esc(p.title)}</button></div>`).join("")||'<small style="color:var(--mu)">لا نتائج</small>';
+    $("#pl").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(dirty&&!confirm("تغييرات غير محفوظة. متابعة؟"))return;dirty=false;curPg=pages.find(p=>p.id===b.dataset.p);renderEditor()})};
+  list();$("#ps").oninput=list;
+  if(!ed)return;
+  $("#addPg").onclick=newPg;
+  if(!curPg)return;
+  const mark=()=>{dirty=true;clearTimeout(window._as);window._as=setTimeout(()=>dirty&&savePg(),4000)};$("#page").oninput=mark;$("#title").oninput=mark;$("#fc").onchange=e=>document.execCommand("foreColor",false,e.target.value);
+  document.querySelectorAll("[data-f]").forEach(b=>b.onmousedown=e=>{e.preventDefault();const[c,v]=b.dataset.f.split(":");document.execCommand(c,false,v)});
+  $("#save").onclick=savePg;
+  $("#delPg").onclick=async()=>{if(confirm("حذف الصفحة؟")){await deleteDoc(doc(db,"notebooks",n.id,"pages",curPg.id));dirty=false;openNb(n.id)}};
+  $("#cam").onclick=()=>openCamera(imgDialog);$("#gal").onclick=()=>$("#file").click();
+  $("#file").onchange=e=>e.target.files[0]&&imgDialog(e.target.files[0]);
+}
+if(0){}
+document.addEventListener("click",e=>{if(e.target.id==="addPg"&&!curNb)return});
+async function newPg(){const t=prompt("عنوان الصفحة/الدرس:");if(!t)return;await addDoc(collection(db,"notebooks",curNb.id,"pages"),{title:t,html:"",order:Date.now()});dirty=false;const id=curNb.id;await openNb(id);curPg=pages[pages.length-1];renderEditor()}
+async function savePg(){
+  if(!curPg||!$("#page"))return;
+  const html=$("#page").innerHTML;
+  if(html.length>950000)return toast("الصفحة كبيرة جداً (حد Firestore ‏1MB) — قسّمها لصفحتين");
+  try{await updateDoc(doc(db,"notebooks",curNb.id,"pages",curPg.id),{title:$("#title").value.trim()||"بدون عنوان",html});
+    curPg.title=$("#title").value;curPg.html=html;dirty=false;toast("تم الحفظ ✓")}
+  catch(e){toast("رُفض الحفظ: لا تملك الصلاحية")}
+}
+
+/* ---------- الصور و OCR ---------- */
+function shrink(file,max=900,q=.72){return new Promise(r=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",q))};img.src=typeof file==="string"?file:URL.createObjectURL(file)})}
+async function imgDialog(file){
+  const url=await shrink(file);
+  modal(`<h1>الصورة</h1><img class="pv" src="${url}">
+   <div class="row"><button class="p" id="keep">حفظ الصورة كما هي</button><button id="ocr">استخراج النص (OCR)</button></div>
+   <div id="ocrBox" class="hide"><label>النص المستخرج (عدّله قبل الإضافة)</label><textarea id="ocrT" rows="8"></textarea>
+   <div class="row"><button class="p" id="addT">إضافة للصفحة</button></div></div><div class="row"><button id="no">إغلاق</button></div>`);
+  $("#no").onclick=closeModal;
+  $("#keep").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<img src="${url}">`);dirty=true;closeModal()};
+  $("#ocr").onclick=async()=>{
+    $("#ocr").textContent="جارٍ الاستخراج...";
+    try{
+      if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+      const r=await Tesseract.recognize(url,"ara+eng");
+      $("#ocrT").value=r.data.text;$("#ocrBox").classList.remove("hide");$("#ocr").textContent="استخراج النص (OCR)";
+    }catch(e){toast("فشل الاستخراج — تحقق من الاتصال");$("#ocr").textContent="استخراج النص (OCR)"}
+  };
+  $("#addT").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<p>${esc($("#ocrT").value).replace(/\n/g,"<br>")}</p>`);dirty=true;closeModal()};
+}
+
+/* ---------- الكاميرا ---------- */
+async function openCamera(cb,face="environment"){
+ let st;
+ try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false})}
+ catch(e){const i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture",face);i.onchange=async()=>i.files[0]&&cb(await shrink(i.files[0],1200,.8));i.click();return}
+ modal(`<h1>الكاميرا</h1><video class="cam" id="vd" autoplay playsinline muted></video><div class="row"><button class="p" id="snap">📸 التقاط</button><button id="no">إلغاء</button></div>`);
+ const v=$("#vd");v.srcObject=st;const stop=()=>st.getTracks().forEach(t=>t.stop());
+ $("#no").onclick=()=>{stop();closeModal()};
+ $("#snap").onclick=()=>{const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);stop();closeModal();cb(c.toDataURL("image/jpeg",.85))};
+}
+
+/* ---------- الملف الشخصي والإعدادات ---------- */
+let prof={name:"",avatar:""};
+const pk=()=>"prof_"+(user?.uid||"");
+async function loadProf(){
+ prof=JSON.parse(localStorage.getItem(pk())||'{"name":"","avatar":""}');
+ if(!user.isAnonymous)try{const x=await getDoc(doc(db,"users",user.uid));if(x.exists()){const d=x.data();prof={name:d.name||prof.name,avatar:d.avatar||prof.avatar};if(d.stuff)localStorage.setItem("stuff_"+user.uid,JSON.stringify(d.stuff))}}catch(e){}
+ paintAv();
+}
+function paintAv(){const n=prof.name||user.email||"زائر";$("#btnSet").innerHTML=prof.avatar?`<img src="${prof.avatar}" alt="">`:esc(n[0].toUpperCase())}
+async function saveProf(){localStorage.setItem(pk(),JSON.stringify(prof));paintAv();
+ if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar,email:user.email},{merge:true})}catch(e){toast("حُفظ على هذا الجهاز فقط — حدّث قواعد Firestore (users)")}}
+$("#btnSet").onclick=()=>{
+ const av=()=>prof.avatar?`<img src="${prof.avatar}">`:esc((prof.name||user.email||"ز")[0].toUpperCase());
+ modal(`<h1>الإعدادات</h1><div class="av big-av" id="pav">${av()}</div>
+  <div class="row" style="margin-top:0"><button id="pUp">🖼 اختر صورة</button><button id="pCam">📷 التقاط</button></div><input type="file" id="pf" accept="image/*" class="hide">
+  <label>الاسم</label><input id="pn" value="${esc(prof.name||"")}">
+  <label>حجم الخط</label><select id="pfs"><option value="15">صغير</option><option value="17">متوسط</option><option value="20">كبير</option><option value="23">كبير جداً</option></select>
+  <label>الوضع</label><select id="pth"><option value="dark">داكن</option><option value="light">فاتح</option></select>
+  <p style="margin-top:12px;color:var(--mu);font-size:.85rem" dir="auto">${esc(user.isAnonymous?"زائر":user.email)} — ${roleLabel()}</p>
+  <div class="row"><button class="p" id="pok">حفظ</button><button class="d" id="pout">خروج</button><button id="no">إغلاق</button></div>`);
+ $("#pfs").value=P.fs;$("#pth").value=P.theme;
+ const setAv=u=>{prof.avatar=u;$("#pav").innerHTML=av()};
+ $("#pUp").onclick=()=>$("#pf").click();
+ $("#pf").onchange=async e=>e.target.files[0]&&setAv(await shrink(e.target.files[0],240,.8));
+ $("#pCam").onclick=()=>openCamera(async u=>{prof.avatar=await shrink(u,240,.8);await saveProf();toast("تم تحديث الصورة ✓")},"user");
+ $("#no").onclick=closeModal;
+ $("#pout").onclick=()=>{closeModal();signOut(auth)};
+ $("#pok").onclick=async()=>{prof.name=$("#pn").value.trim();P.fs=+$("#pfs").value;P.theme=$("#pth").value;applyP();await saveProf();closeModal();toast("تم الحفظ ✓")};
+};
+
+/* ---------- أدوات الطالب ---------- */
+const sk=()=>"stuff_"+user.uid;
+const S=()=>Object.assign({tasks:[],exams:[],tt:{}},JSON.parse(localStorage.getItem(sk())||"{}"));
+async function saveS(s){localStorage.setItem(sk(),JSON.stringify(s));if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{stuff:s},{merge:true})}catch(e){}}
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+$("#btnStudent").onclick=()=>studentUI("tasks");
+function studentUI(tab){
+ const s=S(),T={tasks:"📝 واجبات",exams:"🎯 امتحانات",tt:"📅 الجدول",st:"📊 إحصائيات"},none='<div class="empty">لا شيء بعد.</div>';
+ const addBox=ph=>`<div style="display:flex;gap:6px"><input id="tn" placeholder="${ph}"><input id="td" type="date" style="max-width:160px"></div><button class="p" id="ta" style="width:100%;margin:8px 0">+ إضافة</button>`;
+ let body="";
+ if(tab==="tasks")body=addBox("واجب جديد...")+(s.tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input class="ck" type="checkbox" data-k="${i}" ${t.done?"checked":""}><span style="flex:1">${esc(t.t)}<br><small style="color:var(--mu)">${t.due||""}</small></span><button class="d" data-r="${i}">✕</button></div>`).join("")||none);
+ if(tab==="exams")body=addBox("اسم المادة / الامتحان")+(s.exams.map((x,i)=>{const d=Math.ceil((new Date(x.d)-new Date().setHours(0,0,0,0))/864e5);return `<div class="task"><span style="flex:1"><b>${esc(x.n)}</b><br><small>${x.d}</small></span><span class="badge ${d<0?"ro":""}">${d<0?"انتهى":d===0?"اليوم":"بعد "+d+" يوم"}</span><button class="d" data-r="${i}">✕</button></div>`}).join("")||none);
+ if(tab==="tt")body=DAYS.map((d,i)=>`<label>${d}</label><textarea class="ttx" data-d="${i}" rows="2" placeholder="8:00 رياضيات — 9:00 فرنسي">${esc(s.tt[i]||"")}</textarea>`).join("")+'<button class="p" id="tsv" style="width:100%;margin-top:10px">حفظ الجدول</button>';
+ if(tab==="st"){const a=JSON.parse(localStorage.getItem("sessions")||"[]"),day=new Date().setHours(0,0,0,0),sum=f=>a.filter(f).reduce((x,y)=>x+y.s,0);
+  body=`<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px">${[["اليوم",sum(x=>x.d>=day)],["7 أيام",sum(x=>x.d>=day-6*864e5)],["الكل",sum(()=>1)]].map(([l,v])=>`<div class="card" style="padding:12px;text-align:center;cursor:default"><div class="timer" style="font-size:1.15rem">${fmt(v)}</div><small>${l}</small></div>`).join("")}</div><p style="margin-top:10px;color:var(--mu)">عدد الجلسات: ${a.length}</p>`}
+ modal(`<h1>أدوات الطالب</h1><div class="tabs">${Object.keys(T).map(k=>`<button data-t="${k}" class="${k===tab?"on":""}">${T[k]}</button>`).join("")}</div>${body}<div class="row"><button id="no">إغلاق</button></div>`);
+ $("#no").onclick=closeModal;
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>studentUI(b.dataset.t));
+ const L=tab==="tasks"?s.tasks:s.exams;
+ $("#ta")?.addEventListener("click",async()=>{const n=$("#tn").value.trim();if(!n)return;tab==="tasks"?s.tasks.push({t:n,due:$("#td").value,done:false}):s.exams.push({n,d:$("#td").value||new Date().toISOString().slice(0,10)});await saveS(s);studentUI(tab)});
+ document.querySelectorAll("[data-k]").forEach(c=>c.onchange=async()=>{s.tasks[c.dataset.k].done=c.checked;await saveS(s);studentUI(tab)});
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{L.splice(+b.dataset.r,1);await saveS(s);studentUI(tab)});
+ $("#tsv")?.addEventListener("click",async()=>{document.querySelectorAll(".ttx").forEach(t=>s.tt[t.dataset.d]=t.value);await saveS(s);toast("تم حفظ الجدول ✓")});
+}
+
+/* ---------- مؤقت الدراسة (تصاعدي أو بومودورو) ---------- */
+let tSec=0,tInt=null,tTarget=0;
+const fmt=x=>[x/3600|0,(x%3600)/60|0,x%60].map(n=>String(n).padStart(2,"0")).join(":");
+const shown=()=>tTarget?Math.max(tTarget-tSec,0):tSec;
+const paintT=()=>{const t=$("#tt");if(t)t.textContent=fmt(shown());$("#chip").textContent=tInt?" "+fmt(shown()):""};
+function saveSess(){if(tSec<30)return false;const a=JSON.parse(localStorage.getItem("sessions")||"[]");a.push({d:Date.now(),s:tSec});localStorage.setItem("sessions",JSON.stringify(a));return true}
+function tick(){tSec++;if(tTarget&&tSec>=tTarget){clearInterval(tInt);tInt=null;saveSess();tSec=0;try{navigator.vibrate?.([300,150,300])}catch(e){}toast("انتهى الوقت! 🎉");const b=$("#ts");if(b)b.textContent="ابدأ"}paintT()}
+$("#btnTimer").onclick=()=>{
+ const sess=JSON.parse(localStorage.getItem("sessions")||"[]");
+ modal(`<h1>مؤقت الدراسة</h1><select id="tm"><option value="0">حر (تصاعدي)</option><option value="1500">بومودورو 25 دقيقة</option><option value="3000">تركيز 50 دقيقة</option><option value="300">استراحة 5 دقائق</option></select>
+  <div class="timer" id="tt">${fmt(shown())}</div>
+  <div class="row"><button class="p" id="ts">${tInt?"إيقاف مؤقت":"ابدأ"}</button><button id="tr">إعادة ضبط</button><button id="tv">حفظ الجلسة</button></div>
+  <label>آخر الجلسات</label><div style="font-size:.9rem;color:var(--mu)">${sess.slice(-5).reverse().map(x=>`${new Date(x.d).toLocaleDateString("ar")} — ${fmt(x.s)}`).join("<br>")||"لا جلسات بعد"}</div>
+  <div class="row"><button id="no">إغلاق</button></div>`);
+ $("#tm").value=tTarget;
+ $("#no").onclick=closeModal;
+ $("#tm").onchange=()=>{clearInterval(tInt);tInt=null;tSec=0;tTarget=+$("#tm").value;$("#ts").textContent="ابدأ";paintT()};
+ $("#ts").onclick=()=>{if(tInt){clearInterval(tInt);tInt=null}else tInt=setInterval(tick,1000);$("#ts").textContent=tInt?"إيقاف مؤقت":"ابدأ";paintT()};
+ $("#tr").onclick=()=>{clearInterval(tInt);tInt=null;tSec=0;$("#ts").textContent="ابدأ";paintT()};
+ $("#tv").onclick=()=>{clearInterval(tInt);tInt=null;if(saveSess())toast("حُفظت الجلسة ✓");else toast("الجلسة أقل من 30 ثانية");tSec=0;paintT();closeModal()};
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+</script>
+</body>
+</html>
