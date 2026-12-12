@@ -6,10 +6,10 @@
 <title>دفاتري الدراسية</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1512;--s1:#17201b;--s2:#1f2b24;--tx:#e8f1ec;--mu:#8fa69a;--ac:#3ddc84;--acd:#0f3d26;--bd:#2a3a31;--dg:#ff6b6b}
-:root[data-theme=light]{--bg:#f3f7f4;--s1:#fff;--s2:#e8f0eb;--tx:#13221a;--mu:#5d7367;--ac:#12a150;--acd:#d4f1e0;--bd:#cfdcd3;--dg:#d63a3a}
+:root{--bg:#0f1512;--s1:#17201b;--s2:#1f2b24;--tx:#e8f1ec;--mu:#8fa69a;--ac:#3ddc84;--acd:#0f3d26;--bd:#2a3a31;--dg:#ff6b6b;--ov:#0f1512b3}
+:root[data-theme=light]{--bg:#f3f7f4;--s1:#fff;--s2:#e8f0eb;--tx:#13221a;--mu:#5d7367;--ac:#12a150;--acd:#d4f1e0;--bd:#cfdcd3;--dg:#d63a3a;--ov:#f3f7f4bd}
 *{box-sizing:border-box;margin:0}
-body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;background-size:cover;background-position:center;background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 html{font-size:var(--fs,17px)}
 button{cursor:pointer;border:1px solid var(--bd);background:var(--s2);padding:10px 16px;border-radius:12px;min-height:44px}
@@ -48,7 +48,7 @@ main{flex:1;padding:18px;min-width:0}
 .pages{width:210px;flex-shrink:0}
 .pages .pg{display:flex;gap:4px;margin-bottom:4px}.pg button{flex:1;text-align:right;background:transparent;border-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pg button.on{background:var(--acd);border-color:var(--ac);color:var(--ac)}
-.work{flex:1;min-width:0}
+.work{flex:1;min-width:0}.pg button.d{flex:0 0 46px;padding:0;text-align:center}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tb button{padding:5px 11px}
 #title{font-size:1.2rem;font-weight:700;margin-bottom:8px}
 #page{min-height:50vh;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px;line-height:1.9;overflow-wrap:anywhere}
@@ -161,7 +161,7 @@ $("#btnGuest").onclick=async()=>{
 };
 onAuthStateChanged(auth,async u=>{
   user=u;
-  if(!u){$("#login").classList.remove("hide");$("#app").classList.add("hide");return}
+  if(!u){document.body.style.backgroundImage="";$("#login").classList.remove("hide");$("#app").classList.add("hide");return}
   isAdmin=!u.isAnonymous&&(u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
   $("#login").classList.add("hide");$("#app").classList.remove("hide");
   await loadProf();
@@ -252,56 +252,61 @@ function renderEditor(){
   <div class="ed"><div class="pages"><input id="ps" placeholder="بحث داخل المحتوى..." style="margin-bottom:8px">${ed?'<button class="p" id="addPg" style="width:100%;margin-bottom:8px">+ صفحة</button>':""}<div id="pl"></div></div>
   <div class="work">${ed?"":'<div class="ro-note">🔒 وضع القراءة فقط — لا تملك صلاحية التعديل على هذا الدفتر.</div>'}
    ${curPg?`<input id="title" value="${esc(curPg.title)}" ${ed?"":"readonly"} style="border:0;background:transparent;padding-inline:0">
-   ${ed?`<div class="tb"><button data-f="formatBlock:h1">عنوان</button><button data-f="formatBlock:h2">فرعي</button><button data-f="formatBlock:p">نص</button><button data-f="bold"><b>B</b></button><button data-f="italic"><i>I</i></button><button data-f="underline"><u>U</u></button><button data-f="hiliteColor:#fff176" style="background:#fff176;color:#000">تظليل</button><label class="cl">🎨<input type="color" id="fc" value="#3ddc84"></label><button data-f="justifyRight">⇥</button><button data-f="justifyCenter">≡</button><button data-f="undo">↶</button><button data-f="redo">↷</button><button data-f="insertUnorderedList">• قائمة</button><button data-f="insertOrderedList">1. قائمة</button><button id="cam">📷 كاميرا</button><button id="gal">🖼 معرض</button><button class="p" id="save">حفظ</button><button class="d" id="delPg">حذف الصفحة</button></div><input type="file" id="file" accept="image/*" class="hide">`:""}
+   ${ed?`<div class="tb"><button data-f="formatBlock:h1">عنوان</button><button data-f="formatBlock:h2">فرعي</button><button data-f="formatBlock:p">نص</button><button data-f="bold"><b>B</b></button><button data-f="italic"><i>I</i></button><button data-f="underline"><u>U</u></button><button data-f="hiliteColor:#fff176" style="background:#fff176;color:#000">تظليل</button><label class="cl">🎨<input type="color" id="fc" value="#3ddc84"></label><button data-f="justifyRight">⇥</button><button data-f="justifyCenter">≡</button><button data-f="undo">↶</button><button data-f="redo">↷</button><button data-f="insertUnorderedList">• قائمة</button><button data-f="insertOrderedList">1. قائمة</button><button id="cam">📷 كاميرا</button><button id="gal">🖼 معرض</button><span class="badge ro" id="st">✓ حفظ تلقائي</span></div><input type="file" id="file" accept="image/*" class="hide">`:""}
    <div id="page" ${ed?"contenteditable=true dir=auto":""}>${curPg.html||""}</div>`:'<div class="empty">لا توجد صفحات.</div>'}</div></div>`;
-  $("#back").onclick=()=>{if(dirty&&!confirm("تغييرات غير محفوظة. متابعة؟"))return;dirty=false;renderHome()};
+  $("#back").onclick=async()=>{await flush();renderHome()};
   const list=()=>{const s=($("#ps").value||"").toLowerCase();
     $("#pl").innerHTML=pages.filter(p=>!s||p.title.toLowerCase().includes(s)||(p.html||"").replace(/<[^>]+>/g," ").toLowerCase().includes(s))
-    .map(p=>`<div class="pg"><button class="${curPg?.id===p.id?"on":""}" data-p="${p.id}">${esc(p.title)}</button></div>`).join("")||'<small style="color:var(--mu)">لا نتائج</small>';
-    $("#pl").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(dirty&&!confirm("تغييرات غير محفوظة. متابعة؟"))return;dirty=false;curPg=pages.find(p=>p.id===b.dataset.p);renderEditor()})};
+    .map(p=>`<div class="pg"><button class="${curPg?.id===p.id?"on":""}" data-p="${p.id}">${esc(p.title)}</button>${ed?`<button class="d" data-dp="${p.id}" aria-label="حذف">🗑</button>`:""}</div>`).join("")||'<small style="color:var(--mu)">لا نتائج</small>';
+    $("#pl").querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{await flush();curPg=pages.find(p=>p.id===b.dataset.p);renderEditor()});
+    $("#pl").querySelectorAll("[data-dp]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذه الصفحة؟"))return;await flush();await deleteDoc(doc(db,"notebooks",curNb.id,"pages",b.dataset.dp));await openNb(curNb.id)})};
   list();$("#ps").oninput=list;
   if(!ed)return;
   $("#addPg").onclick=newPg;
   if(!curPg)return;
-  const mark=()=>{dirty=true;clearTimeout(window._as);window._as=setTimeout(()=>dirty&&savePg(),4000)};$("#page").oninput=mark;$("#title").oninput=mark;$("#fc").onchange=e=>document.execCommand("foreColor",false,e.target.value);
+  const mark=()=>{dirty=true;setSt("… جارٍ الحفظ");clearTimeout(window._as);window._as=setTimeout(savePg,1200)};$("#page").oninput=mark;$("#title").oninput=mark;$("#fc").onchange=e=>document.execCommand("foreColor",false,e.target.value);
   document.querySelectorAll("[data-f]").forEach(b=>b.onmousedown=e=>{e.preventDefault();const[c,v]=b.dataset.f.split(":");document.execCommand(c,false,v)});
-  $("#save").onclick=savePg;
-  $("#delPg").onclick=async()=>{if(confirm("حذف الصفحة؟")){await deleteDoc(doc(db,"notebooks",n.id,"pages",curPg.id));dirty=false;openNb(n.id)}};
   $("#cam").onclick=()=>openCamera(imgDialog);$("#gal").onclick=()=>$("#file").click();
   $("#file").onchange=e=>e.target.files[0]&&imgDialog(e.target.files[0]);
 }
 if(0){}
 document.addEventListener("click",e=>{if(e.target.id==="addPg"&&!curNb)return});
-async function newPg(){const t=prompt("عنوان الصفحة/الدرس:");if(!t)return;await addDoc(collection(db,"notebooks",curNb.id,"pages"),{title:t,html:"",order:Date.now()});dirty=false;const id=curNb.id;await openNb(id);curPg=pages[pages.length-1];renderEditor()}
+const setSt=t=>{const e=$("#st");if(e)e.textContent=t};
+async function flush(){clearTimeout(window._as);if(dirty)await savePg()}
+async function newPg(){const t=prompt("عنوان الصفحة/الدرس:");if(!t)return;await flush();await addDoc(collection(db,"notebooks",curNb.id,"pages"),{title:t,html:"",order:Date.now()});dirty=false;const id=curNb.id;await openNb(id);curPg=pages[pages.length-1];renderEditor()}
 async function savePg(){
   if(!curPg||!$("#page"))return;
   const html=$("#page").innerHTML;
   if(html.length>950000)return toast("الصفحة كبيرة جداً (حد Firestore ‏1MB) — قسّمها لصفحتين");
   try{await updateDoc(doc(db,"notebooks",curNb.id,"pages",curPg.id),{title:$("#title").value.trim()||"بدون عنوان",html});
-    curPg.title=$("#title").value;curPg.html=html;dirty=false;toast("تم الحفظ ✓")}
-  catch(e){toast("فشل الحفظ: "+(e.code||e.message))}
+    curPg.title=$("#title").value;curPg.html=html;dirty=false;setSt("✓ تم الحفظ تلقائياً")}
+  catch(e){setSt("⚠ لم يُحفظ");toast("فشل الحفظ: "+(e.code||e.message))}
 }
 
 /* ---------- الصور و OCR ---------- */
 function shrink(file,max=900,q=.72){return new Promise(r=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
   c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",q))};img.src=typeof file==="string"?file:URL.createObjectURL(file)})}
 async function imgDialog(file){
-  const url=await shrink(file);
-  modal(`<h1>الصورة</h1><img class="pv" src="${url}">
-   <div class="row"><button class="p" id="keep">حفظ الصورة كما هي</button><button id="ocr">استخراج النص (OCR)</button></div>
-   <div id="ocrBox" class="hide"><label>النص المستخرج (عدّله قبل الإضافة)</label><textarea id="ocrT" rows="8"></textarea>
-   <div class="row"><button class="p" id="addT">إضافة للصفحة</button></div></div><div class="row"><button id="no">إغلاق</button></div>`);
+  const big=await shrink(file,1600,.85),small=await shrink(file,900,.7);
+  modal(`<h1>الصورة</h1><img class="pv" src="${small}">
+   <label>لغة النص في الصورة</label><select id="ol"><option value="ara+eng">عربي + إنجليزي</option><option value="fra+eng">فرنسي + إنجليزي</option><option value="ara+fra+eng">عربي + فرنسي + إنجليزي</option></select>
+   <div class="row"><button class="p" id="ocr">📝 استخراج النص وكتابته</button><button id="keep">🖼 حفظ الصورة</button></div>
+   <div id="ocrBox" class="hide"><label>النص المستخرج (كُتب في الصفحة)</label><textarea id="ocrT" rows="8" dir="auto"></textarea>
+   <div class="row"><button id="cp">📋 نسخ النص</button></div></div><div class="row"><button id="no">إغلاق</button></div>`);
+  const touch=()=>$("#page")?.dispatchEvent(new Event("input"));
   $("#no").onclick=closeModal;
-  $("#keep").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<img src="${url}">`);dirty=true;closeModal()};
+  $("#keep").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<img src="${small}">`);touch();closeModal()};
+  $("#cp").onclick=async()=>{const t=$("#ocrT").value;try{await navigator.clipboard.writeText(t)}catch(e){$("#ocrT").select();document.execCommand("copy")}toast("تم نسخ النص ✓")};
   $("#ocr").onclick=async()=>{
-    $("#ocr").textContent="جارٍ الاستخراج...";
+    const bt=$("#ocr");bt.textContent="جارٍ قراءة النص...";bt.disabled=true;
     try{
-      if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
-      const r=await Tesseract.recognize(url,"ara+eng");
-      $("#ocrT").value=r.data.text;$("#ocrBox").classList.remove("hide");$("#ocr").textContent="استخراج النص (OCR)";
-    }catch(e){toast("فشل الاستخراج — تحقق من الاتصال");$("#ocr").textContent="استخراج النص (OCR)"}
+      if(!window.Tesseract)await new Promise((ok,no)=>{const x=document.createElement("script");x.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";x.onload=ok;x.onerror=no;document.head.append(x)});
+      const r=await Tesseract.recognize(big,$("#ol").value),t=r.data.text.trim();
+      $("#ocrT").value=t;$("#ocrBox").classList.remove("hide");
+      if(t){$("#page").insertAdjacentHTML("beforeend",`<div dir="auto">${esc(t).replace(/\n/g,"<br>")}</div>`);touch();toast("كُتب النص في الصفحة ✓")}else toast("لم أجد نصاً — جرّب صورة أوضح");
+    }catch(e){toast("فشل الاستخراج — تحقق من الاتصال")}
+    bt.textContent="📝 استخراج النص وكتابته";bt.disabled=false;
   };
-  $("#addT").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<p>${esc($("#ocrT").value).replace(/\n/g,"<br>")}</p>`);dirty=true;closeModal()};
 }
 
 /* ---------- الكاميرا ---------- */
@@ -319,17 +324,22 @@ async function openCamera(cb,face="environment"){
 let prof={name:"",avatar:""};
 const pk=()=>"prof_"+(user?.uid||"");
 async function loadProf(){
- prof=JSON.parse(localStorage.getItem(pk())||'{"name":"","avatar":""}');
- if(!user.isAnonymous)try{const x=await getDoc(doc(db,"users",user.uid));if(x.exists()){const d=x.data();prof={name:d.name||prof.name,avatar:d.avatar||prof.avatar};if(d.stuff)localStorage.setItem("stuff_"+user.uid,JSON.stringify(d.stuff))}}catch(e){}
+ prof=JSON.parse(localStorage.getItem(pk())||'{"name":"","avatar":"","bg":""}');
+ if(!user.isAnonymous)try{const x=await getDoc(doc(db,"users",user.uid));if(x.exists()){const d=x.data();prof={name:d.name||prof.name,avatar:d.avatar||prof.avatar,bg:d.bg||prof.bg};if(d.stuff)localStorage.setItem("stuff_"+user.uid,JSON.stringify(d.stuff))}}catch(e){}
  paintAv();
 }
-function paintAv(){const n=prof.name||user.email||"زائر";$("#btnSet").innerHTML=prof.avatar?`<img src="${prof.avatar}" alt="">`:esc(n[0].toUpperCase())}
-async function saveProf(){localStorage.setItem(pk(),JSON.stringify(prof));paintAv();
- if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar,email:user.email},{merge:true})}catch(e){toast("حُفظ على جهازك فقط ("+(e.code||"خطأ")+") — انشر قواعد Firestore")}}
+function paintAv(){const n=prof.name||user.email||"زائر";$("#btnSet").innerHTML=prof.avatar?`<img src="${prof.avatar}" alt="">`:esc(n[0].toUpperCase());document.body.style.backgroundImage=prof.bg?`linear-gradient(var(--ov),var(--ov)),url(${prof.bg})`:""}
+async function saveProf(){
+ try{localStorage.setItem(pk(),JSON.stringify(prof))}catch(e){toast("المساحة المحلية ممتلئة — جرّب صورة أصغر")}
+ paintAv();
+ if(user.isAnonymous)return true;
+ try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar||"",bg:prof.bg||"",email:user.email},{merge:true});return true}
+ catch(e){toast("حُفظ على جهازك فقط ("+(e.code||"خطأ")+") — انشر قواعد Firestore");return false}}
 $("#btnSet").onclick=()=>{
  const av=()=>prof.avatar?`<img src="${prof.avatar}">`:esc((prof.name||user.email||"ز")[0].toUpperCase());
  modal(`<h1>الإعدادات</h1><div class="av big-av" id="pav">${av()}</div>
   <div class="row" style="margin-top:0"><button id="pUp">🖼 اختر صورة</button><button id="pCam">📷 التقاط</button></div><input type="file" id="pf" accept="image/*" class="hide">
+  <label>خلفية التطبيق</label><div class="row" style="margin-top:0"><button id="bgUp">🖼 اختر خلفية</button><button class="d" id="bgDel">✕ إزالة</button></div><input type="file" id="bf" accept="image/*" class="hide">
   <label>الاسم</label><input id="pn" value="${esc(prof.name||"")}">
   <label>حجم الخط</label><select id="pfs"><option value="15">صغير</option><option value="17">متوسط</option><option value="20">كبير</option><option value="23">كبير جداً</option></select>
   <label>الوضع</label><select id="pth"><option value="dark">داكن</option><option value="light">فاتح</option></select>
@@ -338,9 +348,12 @@ $("#btnSet").onclick=()=>{
  $("#pfs").value=P.fs;$("#pth").value=P.theme;
  const setAv=u=>{prof.avatar=u;$("#pav").innerHTML=av()};
  $("#pUp").onclick=()=>$("#pf").click();
- $("#pf").onchange=async e=>e.target.files[0]&&setAv(await shrink(e.target.files[0],240,.8));
- $("#pCam").onclick=()=>openCamera(async u=>{prof.avatar=await shrink(u,240,.8);await saveProf();toast("تم تحديث الصورة ✓")},"user");
+ $("#pf").onchange=async e=>{if(!e.target.files[0])return;setAv(await shrink(e.target.files[0],300,.8));if(await saveProf())toast("تم حفظ الصورة ✓")};
+ $("#pCam").onclick=()=>openCamera(async u=>{prof.avatar=await shrink(u,300,.8);if(await saveProf())toast("تم حفظ الصورة ✓")},"user");
  $("#no").onclick=closeModal;
+ $("#bgUp").onclick=()=>$("#bf").click();
+ $("#bf").onchange=async e=>{if(!e.target.files[0])return;prof.bg=await shrink(e.target.files[0],1280,.6);if(await saveProf())toast("تم تطبيق الخلفية ✓")};
+ $("#bgDel").onclick=async()=>{prof.bg="";await saveProf();toast("أُزيلت الخلفية")};
  $("#pout").onclick=()=>{closeModal();signOut(auth)};
  $("#pok").onclick=async()=>{prof.name=$("#pn").value.trim();P.fs=+$("#pfs").value;P.theme=$("#pth").value;applyP();await saveProf();closeModal();toast("تم الحفظ ✓")};
 };
@@ -391,6 +404,7 @@ $("#btnTimer").onclick=()=>{
  $("#tr").onclick=()=>{clearInterval(tInt);tInt=null;tSec=0;$("#ts").textContent="ابدأ";paintT()};
  $("#tv").onclick=()=>{clearInterval(tInt);tInt=null;if(saveSess())toast("حُفظت الجلسة ✓");else toast("الجلسة أقل من 30 ثانية");tSec=0;paintT();closeModal()};
 };
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&dirty)savePg()});
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 </script>
 </body>
