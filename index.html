@@ -2,425 +2,573 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دفاتري الدراسية</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم الحموي — حمص وفول</title>
+<meta name="description" content="منيو مطعم الحموي: حمص، فول، مسبحة، فتة، فلافل ومشروبات.">
+<meta name="theme-color" content="#2f3b1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1512;--s1:#17201b;--s2:#1f2b24;--tx:#e8f1ec;--mu:#8fa69a;--ac:#3ddc84;--acd:#0f3d26;--bd:#2a3a31;--dg:#ff6b6b;--ov:#0f1512b3}
-:root[data-theme=light]{--bg:#f3f7f4;--s1:#fff;--s2:#e8f0eb;--tx:#13221a;--mu:#5d7367;--ac:#12a150;--acd:#d4f1e0;--bd:#cfdcd3;--dg:#d63a3a;--ov:#f3f7f4bd}
-*{box-sizing:border-box;margin:0}
-body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;background-size:cover;background-position:center;background-attachment:fixed}
-button,input,select,textarea{font:inherit;color:inherit}
-html{font-size:var(--fs,17px)}
-button{cursor:pointer;border:1px solid var(--bd);background:var(--s2);padding:10px 16px;border-radius:12px;min-height:44px}
-button:hover{border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-button.p{background:var(--ac);color:#062011;border-color:var(--ac);font-weight:700}
-button.d{color:var(--dg)}
-input,select,textarea{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
-label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
-.hide{display:none!important}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}
-.box{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:28px;width:100%;max-width:380px}
-.box h1{font-size:1.7rem;margin-bottom:4px}.box p{color:var(--mu);margin-bottom:12px}
-.box .row{display:flex;gap:8px;margin-top:16px}.box .row button{flex:1}
-header{position:sticky;top:0;z-index:20;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px;padding:10px 14px}
-header .sp{flex:1}header input{max-width:320px}
-.who{font-size:.8rem;color:var(--mu);text-align:right;line-height:1.3}
-.badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--acd);color:var(--ac);border:1px solid var(--ac)}
-.badge.ro{background:transparent;color:var(--mu);border-color:var(--bd)}
-.layout{display:flex;min-height:calc(100vh - 57px)}
-aside{width:230px;background:var(--s1);border-left:1px solid var(--bd);padding:14px;flex-shrink:0}
-aside h3{font-size:.85rem;color:var(--mu);margin:14px 0 6px;font-weight:500}
-.cat{display:flex;align-items:center;gap:4px;margin-bottom:4px}
-.cat button{flex:1;text-align:right;background:transparent;border-color:transparent}
-.cat button.on{background:var(--acd);color:var(--ac);border-color:var(--ac)}
-.cat .i{flex:0;padding:4px 7px;font-size:.8rem}
-main{flex:1;padding:18px;min-width:0}
-.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.bar h2{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
-.card:hover{border-color:var(--ac)}
-.cover{position:relative;aspect-ratio:3/4;background:linear-gradient(135deg,var(--acd),var(--s2));display:grid;place-items:center;font-size:3.2rem;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--s2)}.cover .ct{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 12px;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.4;color:#fff;background:linear-gradient(transparent,#000d);text-shadow:0 1px 4px #000;overflow-wrap:anywhere;z-index:1}
-.cb{padding:12px}.cb b{display:block;margin-bottom:4px}.cb small{color:var(--mu);display:block;margin-bottom:6px}
-.acts{display:flex;gap:6px;margin-top:8px}.acts button{padding:4px 10px;font-size:.8rem}
-.empty{color:var(--mu);padding:40px;text-align:center;border:1px dashed var(--bd);border-radius:14px}
-.ed{display:flex;gap:14px}
-.pages{width:210px;flex-shrink:0}
-.pages .pg{display:flex;gap:4px;margin-bottom:4px}.pg button{flex:1;text-align:right;background:transparent;border-color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pg button.on{background:var(--acd);border-color:var(--ac);color:var(--ac)}
-.work{flex:1;min-width:0}.pg button.d{flex:0 0 46px;padding:0;text-align:center}
-.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tb button{padding:5px 11px}
-#title{font-size:1.2rem;font-weight:700;margin-bottom:8px}
-#page{min-height:50vh;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px;line-height:1.9;overflow-wrap:anywhere}
-#page img{max-width:100%;border-radius:8px;margin:8px 0}
-#page h1,#page h2{margin:12px 0 6px}#page ul,#page ol{padding-inline-start:24px}
-.ro-note{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:8px;color:var(--mu);font-size:.9rem}
-.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
-.modal .box{max-width:460px}.modal img.pv{max-width:100%;border-radius:10px;margin-bottom:8px}
-.timer{font-size:2.6rem;text-align:center;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;margin:10px 0}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ac);padding:10px 18px;border-radius:12px;z-index:99}
-.menu{display:none}
-@media(max-width:760px){
- .menu{display:inline-block}
- aside{position:fixed;top:57px;bottom:0;right:0;z-index:30;transform:translateX(100%);transition:transform .2s}
- aside.open{transform:none}
- .ed{flex-direction:column}.pages{width:100%}
- header input{max-width:none;min-width:0;flex:1}.who{display:none}
-}
-header{flex-wrap:wrap}
-#btnTheme{background:var(--ac);color:#062011;border-color:var(--ac);font-weight:700;font-size:1.1rem;padding:8px 18px;border-radius:99px}
-.av{width:46px;height:46px;border-radius:50%;padding:0;overflow:hidden;font-weight:700;background:var(--acd);color:var(--ac);border:2px solid var(--ac);display:grid;place-items:center;min-height:0}
-.av img{width:100%;height:100%;object-fit:cover}
-.big-av{width:120px;height:120px;margin:0 auto 12px;font-size:2.6rem}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{padding:6px 12px}.tabs button.on{background:var(--ac);color:#062011;border-color:var(--ac)}
-.task{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.task.done span{text-decoration:line-through;color:var(--mu)}
-.task .ck{width:24px;height:24px;flex:none;padding:0}
-video.cam{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
-.box{max-height:92vh;overflow:auto}.modal .box{max-width:520px}
-.cl{display:inline-flex;align-items:center;margin:0;gap:4px}.cl input{width:46px;height:44px;padding:2px}
-#page[contenteditable]:empty:before{content:"اكتب هنا...";color:var(--mu)}
-#page{font-size:1.05rem}
-#chip{font-variant-numeric:tabular-nums}
-@media(max-width:760px){.lb{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--olive:#2f3b1c;--olive2:#4b5c2b;--cream:#fbf5e6;--paper:#fffdf7;--terra:#b94a24;--gold:#d8a43d;--gold2:#f0cf84;--ink:#2a2418;--muted:#7b705a;--line:#ece1c8;--r:18px;--shadow:0 6px 18px rgba(60,45,10,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;padding-bottom:96px}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;transition:transform .1s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+.btn.gold{background:var(--gold);color:var(--olive);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.45)}
+.btn.danger{background:var(--terra);color:#fff;border-color:var(--terra)}
+.btn.small{padding:5px 12px;font-size:13px}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px}
+
+/* hero */
+.hero{background:radial-gradient(120% 80% at 80% -10%,rgba(216,164,61,.30),transparent 60%),linear-gradient(165deg,var(--olive),var(--olive2));color:var(--cream);text-align:center;padding:38px 20px 52px;position:relative;overflow:hidden;border-radius:0 0 36px 36px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.5px,transparent 1.5px);background-size:22px 22px}
+.hero-in{position:relative;max-width:640px;margin:auto}
+.orn{color:var(--gold);letter-spacing:10px;font-size:14px}
+.hero h1{font-family:'Reem Kufi','Cairo',sans-serif;font-size:clamp(50px,15vw,84px);line-height:1.2;color:var(--gold2);font-weight:700;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tag{opacity:.93;font-size:16px;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.meta span{background:rgba(255,255,255,.13);padding:5px 12px;border-radius:99px;font-size:13.5px}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.notice{background:var(--gold2);color:var(--olive);text-align:center;font-weight:700;padding:10px 14px;margin:14px;border-radius:14px}
+
+/* nav */
+.catnav{position:sticky;top:0;z-index:30;background:rgba(251,245,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 8px;margin-top:16px}
+.searchbox{max-width:1100px;margin:0 auto;padding:0 14px 8px}
+.searchbox input{width:100%;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;outline:none}
+.searchbox input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--olive);color:var(--cream);border-color:var(--olive)}
+
+/* menu */
+.wrap{max-width:1100px;margin:0 auto;padding:6px 14px}
+.sec{scroll-margin-top:128px;margin-top:26px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-h .em{font-size:26px}
+.sec-h h2{font-size:24px;font-weight:800;color:var(--olive)}
+.sec-h::after{content:"";flex:1;height:2px;min-width:30px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);opacity:.6}
+.sec-adm{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow)}
+.thumb{position:relative;flex:0 0 98px;height:98px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#f6e7c0,#f0cf84);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.emo{font-size:42px}
+.badge{position:absolute;top:4px;right:4px;background:var(--terra);color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px}
+.info{flex:1;min-width:0;display:flex;flex-direction:column}
+.info h3{font-size:16.5px;font-weight:700;line-height:1.35}
+.info p{color:var(--muted);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;gap:8px}
+.price{font-weight:800;color:var(--terra);font-size:17px}
+.add{background:var(--olive);color:var(--cream);border:none;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.step{display:inline-flex;align-items:center;background:var(--olive);color:var(--cream);border-radius:99px;overflow:hidden}
+.step button{background:none;border:none;color:inherit;width:32px;height:32px;font-size:18px;font-weight:800}
+.step b{min-width:22px;text-align:center}
+.soldout{font-size:12px;color:var(--terra);font-weight:700}
+.card.off{opacity:.6}.card.off .thumb{filter:grayscale(1)}
+.adm{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:18px}
+.skeleton{text-align:center;padding:60px 10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 14px 10px}
+
+/* cart bar */
+#cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--olive);color:var(--cream);border:none;border-radius:99px;padding:12px 20px;box-shadow:0 10px 26px rgba(30,40,10,.35);font-weight:800;font-size:16px}
+.bar .cnt{background:var(--gold);color:var(--olive);border-radius:99px;padding:0 10px;margin-inline-end:8px}
+
+/* admin */
+.adminbar{background:#1f2a12;color:#fff;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.adminbar .mail{opacity:.7;direction:ltr}
+.seedbox{background:#fff3d1;color:#5a4300;padding:10px 14px;text-align:center;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* sheet */
+#overlay{position:fixed;inset:0;background:rgba(30,25,10,.55);z-index:100;display:none;align-items:flex-end;justify-content:center}
+#overlay.open{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+.sheet.noanim{animation:none}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:700px){#overlay{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{font-size:22px;color:var(--olive);margin-bottom:12px}
+.form label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.form input:not([type=checkbox]):not([type=file]),.form textarea,.form select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--gold)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .chk{display:flex;align-items:center;gap:8px;font-weight:600}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions .btn{flex:1}
+.imgbox{border:1px dashed var(--gold);border-radius:14px;padding:10px;margin-bottom:10px}
+#prev{width:100%;height:150px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#f6e7c0,#f0cf84);display:grid;place-items:center;margin-bottom:8px}
+#prev img{width:100%;height:100%;object-fit:cover}
+#prev .emo{font-size:60px}
+.imgbtns{display:flex;gap:8px;margin-bottom:8px}
+.cl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cl .n{flex:1;font-weight:700}
+.cl .s{color:var(--muted);font-size:13px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:14px 0}
+.err{color:var(--terra);font-size:13px;margin-top:8px;min-height:18px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-80px);background:#222;color:#fff;padding:10px 18px;border-radius:99px;z-index:200;transition:transform .25s;font-size:14px;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-
-<section id="login">
- <div class="box">
-  <h1>دفاتري الدراسية</h1><p>سجّل الدخول لمتابعة دفاترك وكتبك.</p>
-  <label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" autocomplete="username">
-  <label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">
-  <div class="row"><button class="p" id="btnLogin">دخول</button><button id="btnGuest">الدخول كزائر</button></div>
- </div>
-</section>
-
-<div id="app" class="hide">
- <header>
-  <button class="menu" id="btnMenu" aria-label="القائمة">☰</button>
-  <input id="q" type="search" placeholder="ابحث في الدفاتر والكتب...">
-  <span class="sp"></span>
-  <button id="btnStudent">🎒<span class="lb"> أدواتي</span></button>
-  <button id="btnTimer">⏱<span id="chip"></span><span class="lb"> مؤقت</span></button>
-  <button id="btnTheme" aria-label="تبديل الوضع"></button>
-  <button id="btnSet" class="av" aria-label="الإعدادات"></button>
- </header>
- <div class="layout">
-  <aside id="side">
-   <h3>الأقسام</h3><div id="cats"></div>
-   <button class="hide" id="addCat" style="width:100%;margin-top:6px">+ قسم جديد</button>
-   <h3>النوع</h3>
-   <select id="typeF"><option value="">الكل</option><option value="notebook">دفاتر</option><option value="book">كتب</option></select>
-  </aside>
-  <main id="main"></main>
- </div>
-</div>
-<div id="modal"></div>
+<div id="adminBar"></div>
+<header class="hero" id="hero"></header>
+<div id="notice"></div>
+<nav class="catnav" id="catnav">
+  <div class="searchbox"><input id="q" type="search" placeholder="🔍  ابحث في المنيو…" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+</nav>
+<main class="wrap" id="menu"><div class="skeleton">جارٍ تحميل المنيو…</div></main>
+<footer id="foot"></footer>
+<div id="cartbar"></div>
+<div id="overlay"></div>
+<div id="toast"></div>
 
 <script type="module">
-/* ===================== إعدادات Firebase (ضع بياناتك هنا) ===================== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ============ Firebase ============ */
 const firebaseConfig = {
-  apiKey: "AIzaSyDo5BCfBirhhJd7QbBIj7Jzr09BPpPium4",
-  authDomain: "hello-7ac94.firebaseapp.com",
-  projectId: "hello-7ac94",
-  storageBucket: "hello-7ac94.firebasestorage.app",
-  messagingSenderId: "686725253712",
-  appId: "1:686725253712:web:e0517fdd2b698e7ec3df55"
+  apiKey: "AIzaSyDL0wRME4KhpeekYLKtMuZQzqhUAKY5vWE",
+  authDomain: "mohammad-hallak.firebaseapp.com",
+  projectId: "mohammad-hallak",
+  storageBucket: "mohammad-hallak.firebasestorage.app",
+  messagingSenderId: "523323347384",
+  appId: "1:523323347384:web:5c12fdc34dde03dae1bf4d",
+  measurementId: "G-6YR5R12JDD"
 };
-const ADMIN_EMAIL = "mhammadhallak085@gmail.com"; // يجب أن يطابق الإيميل في Security Rules
-/* ============================================================================ */
+const ADMIN_EMAIL = "mhammadhallak085@gmail.com";
+const COL_CATS = "hamwi_categories", COL_ITEMS = "hamwi_items", COL_SET = "hamwi_settings";
 
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,signInAnonymously,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDocs,getDoc,addDoc,setDoc,updateDoc,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp(firebaseConfig);
+try { getAnalytics(app); } catch (e) {}
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast=m=>{const t=document.createElement("div");t.id="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)};
+/* ============ Default data ============ */
+const DEFAULT_SETTINGS = { name:"الحموي", tagline:"حمص • فول • مسبحة • فلافل — على أصولها", whatsapp:"", phone:"", address:"", hours:"", currency:"$", notice:"" };
+const DEFAULT_CATS = [
+  {id:"hummus",name:"الحمص",emoji:"🥣"},
+  {id:"ful",name:"الفول",emoji:"🫘"},
+  {id:"musabbaha",name:"المسبحة والفتة",emoji:"🍲"},
+  {id:"appetizers",name:"المقبلات والسلطات",emoji:"🥗"},
+  {id:"falafel",name:"الفلافل والسندويشات",emoji:"🥙"},
+  {id:"breakfast",name:"الفطور",emoji:"🍳"},
+  {id:"drinks",name:"المشروبات",emoji:"🍵"},
+  {id:"extras",name:"إضافات",emoji:"🍞"}
+];
+// [القسم, الاسم, الوصف, السعر, إيموجي, الأكثر طلبًا]
+const DEFAULT_ITEMS = [
+  ["hummus","حمص بطحينة","حمص ناعم بالطحينة وزيت الزيتون والليمون",3.5,"🥣",1],
+  ["hummus","حمص بالزيت","حمص مهروس مع زيت زيتون بكر وبابريكا",3.5,"🥣"],
+  ["hummus","حمص باللحمة","حمص بطحينة مع لحمة مفرومة محمّرة وصنوبر",6,"🥩",1],
+  ["hummus","حمص بالصنوبر والسمنة","سمنة بلدية وصنوبر مقرمش فوق الحمص",5.5,"🥣"],
+  ["hummus","حمص حار","بالشطة الحمراء والثوم والكمون",3.75,"🌶️"],
+  ["hummus","حمص بيروتي","بالبقدونس والثوم والليمون",3.75,"🥣"],
+  ["hummus","حمص بالشاورما","حمص بطحينة مع شاورما دجاج",6.5,"🍗"],
+  ["ful","فول مدمس بالزيت","فول مدمس بزيت الزيتون والكمون والليمون",3,"🫘",1],
+  ["ful","فول بالطحينة","فول مدمس مع طحينة ناعمة",3.25,"🫘"],
+  ["ful","فول بالحمص","فول مدمس مع حبّات الحمص",3.5,"🫘"],
+  ["ful","فول بالثوم والليمون","ثوم مهروس وعصير ليمون طازج",3.25,"🍋"],
+  ["ful","فول بالبندورة","بندورة وبصل وبقدونس وزيت زيتون",3.5,"🍅"],
+  ["ful","فول بالسجق","فول مدمس مع سجق محمّر",5,"🌭"],
+  ["musabbaha","مسبحة حمص","حمص حبوب دافئة بالطحينة والكمون والزيت",4.5,"🍲",1],
+  ["musabbaha","فتة حمص","خبز محمص مع حمص ولبن وثوم وصنوبر",5,"🍲",1],
+  ["musabbaha","فتة فول","خبز محمص مع فول ولبن وثوم",4.5,"🍲"],
+  ["musabbaha","فتة باذنجان","باذنجان مقلي مع لبن وخبز محمص ورمان",5.5,"🍆"],
+  ["appetizers","متبل","باذنجان مشوي بالطحينة واللبن",3.5,"🍆"],
+  ["appetizers","بابا غنوج","باذنجان مشوي بالبندورة والرمان",3.5,"🍆"],
+  ["appetizers","تبولة","بقدونس وبندورة وبرغل وليمون",4,"🥗"],
+  ["appetizers","فتوش","خضار طازجة وخبز مقرمش ودبس الرمان",4,"🥗"],
+  ["appetizers","لبنة بالزيت","لبنة بلدية مع زيت الزيتون والنعناع",3,"🥣"],
+  ["appetizers","ورق عنب بالزيت","ورق عنب محشي بالأرز والبندورة",5,"🍃"],
+  ["appetizers","مخللات مشكلة","خيار وشمندر وزيتون وفلفل",2,"🥒"],
+  ["falafel","فلافل (٥ أقراص)","فلافل مقرمشة مع طحينة وخضار",2.5,"🧆",1],
+  ["falafel","ساندويش فلافل","فلافل وطحينة وبندورة ومخلل",2.5,"🥙",1],
+  ["falafel","ساندويش حمص","حمص بطحينة مع مخلل وخيار",2,"🥙"],
+  ["falafel","ساندويش فول","فول مدمس مع بندورة ونعنع",2,"🥙"],
+  ["falafel","ساندويش لبنة وزيتون","لبنة وزيتون وخيار ونعنع",2.5,"🥙"],
+  ["breakfast","بيض بالسجق","بيض مقلي مع سجق وخبز",4.5,"🍳"],
+  ["breakfast","عجة بالبقدونس","عجة بيض بالبقدونس والبصل",4,"🍳"],
+  ["breakfast","بيض عيون","بيضتان مع زيت الزيتون",3.5,"🍳"],
+  ["breakfast","شكشوكة","بيض بصلصة البندورة والفلفل",4.5,"🍳"],
+  ["breakfast","صحن جبنة وزيتون","جبنة وزيتون وخضار وزعتر",5,"🧀"],
+  ["drinks","شاي","كاسة شاي ساخنة",1,"🍵"],
+  ["drinks","قهوة عربية","قهوة عربية مع هيل",1.5,"☕"],
+  ["drinks","نسكافيه","نسكافيه ساخن",2,"☕"],
+  ["drinks","عيران","لبن بارد منعش",1.5,"🥛"],
+  ["drinks","عصير برتقال طازج","عصير طبيعي",3,"🧃"],
+  ["drinks","ليموناضة","ليمون ونعنع",2.5,"🍋"],
+  ["drinks","مشروب غازي","علبة باردة",1.5,"🥤"],
+  ["drinks","مياه","قنينة مياه",0.5,"💧"],
+  ["extras","خبز عربي إضافي","",0.5,"🍞"],
+  ["extras","صحن مخلل","",1,"🥒"],
+  ["extras","طحينة إضافية","",1,"🥣"],
+  ["extras","زيت زيتون إضافي","",1,"🫒"],
+  ["extras","صنوبر إضافي","",2,"🌰"]
+];
 
-let user=null,isAdmin=false,cats=[],nbs=[],curCat="",curNb=null,pages=[],curPg=null,dirty=false;
-const isGuest=()=>!user||user.isAnonymous;
-const canEdit=n=>!!user&&(isAdmin||(!user.isAnonymous&&(n.editors||[]).includes((user.email||"").toLowerCase())));
-const roleLabel=()=>isAdmin?"مدير":user.isAnonymous?"زائر":"مستخدم";
+/* ============ State & helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s || "").replace(/\D/g, "");
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), "ar");
+const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-/* ---------- الثيم ---------- */
-const P=JSON.parse(localStorage.getItem("prefs")||'{"theme":"dark","fs":17}');
-const applyP=()=>{document.documentElement.dataset.theme=P.theme;document.documentElement.style.setProperty("--fs",P.fs+"px");$("#btnTheme").innerHTML=P.theme==="dark"?'☀️<span class="lb"> فاتح</span>':'🌙<span class="lb"> داكن</span>';localStorage.setItem("prefs",JSON.stringify(P))};
-$("#btnTheme").onclick=()=>{P.theme=P.theme==="dark"?"light":"dark";applyP()};applyP();
-$("#btnMenu").onclick=()=>$("#side").classList.toggle("open");
+const R = { cats: [], items: [], settings: {} };
+const S = { cats: [], items: [], settings: { ...DEFAULT_SETTINGS }, usingDefaults: true, loaded: false,
+  user: null, isAdmin: false, q: "", cart: lsGet("hamwi_cart", {}), cust: lsGet("hamwi_cust", { name: "", note: "" }), sheet: null };
 
-/* ---------- الدخول ---------- */
-$("#btnLogin").onclick=async()=>{
-  try{await signInWithEmailAndPassword(auth,$("#em").value.trim(),$("#pw").value)}
-  catch(e){toast("تعذّر الدخول: تحقق من البريد وكلمة المرور")}
+const money = n => {
+  const c = S.settings.currency || "$", v = (Math.round((Number(n) || 0) * 100) / 100).toString();
+  return c === "$" ? `$${v}` : `${v} ${c}`;
 };
-$("#btnGuest").onclick=async()=>{
-  try{await signInAnonymously(auth)}catch(e){toast("فعّل Anonymous في Authentication ← Sign-in method")}
-};
-onAuthStateChanged(auth,async u=>{
-  user=u;
-  if(!u){document.body.style.backgroundImage="";$("#login").classList.remove("hide");$("#app").classList.add("hide");return}
-  isAdmin=!u.isAnonymous&&(u.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
-  $("#login").classList.add("hide");$("#app").classList.remove("hide");
-  await loadProf();
-  $("#addCat").classList.toggle("hide",!isAdmin);
-  curNb=null;await load();
+const fmt = n => `<bdi>${esc(money(n))}</bdi>`;
+const canEdit = () => S.isAdmin && !S.usingDefaults;
+
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3000); }
+
+function recompute() {
+  if (R.cats.length || R.items.length) { S.usingDefaults = false; S.cats = R.cats; S.items = R.items; }
+  else {
+    S.usingDefaults = true;
+    S.cats = DEFAULT_CATS.map((c, i) => ({ ...c, order: i }));
+    S.items = DEFAULT_ITEMS.map((d, i) => ({ id: "d" + i, categoryId: d[0], name: d[1], desc: d[2], price: d[3], emoji: d[4], popular: !!d[5], available: true, image: "", order: i }));
+  }
+  S.settings = { ...DEFAULT_SETTINGS, ...R.settings };
+  document.title = `${S.settings.name} — المنيو`;
+  render();
+}
+
+/* ============ Rendering ============ */
+function render() { renderAdminBar(); renderHero(); renderChips(); renderMenu(); renderFoot(); renderCartBar(); if (S.sheet === "cart") renderCartSheet(); }
+
+function renderAdminBar() {
+  const el = $("#adminBar");
+  if (!S.isAdmin) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="adminbar"><b>🛠️ وضع الإدارة</b><span class="mail">${esc(S.user.email)}</span>
+    <button class="btn small" data-act="admin-settings">⚙️ معلومات المطعم</button>
+    ${canEdit() ? `<button class="btn small" data-act="admin-addcat">＋ قسم جديد</button>` : ""}
+    <button class="btn small" data-act="logout">خروج</button></div>
+    ${S.usingDefaults ? `<div class="seedbox">المنيو المعروض الآن تجريبي وغير محفوظ. احفظه في قاعدة البيانات لتبدأ التعديل.
+    <button class="btn small gold" data-act="admin-seed">💾 حفظ المنيو الافتراضي</button></div>` : ""}`;
+}
+
+function renderHero() {
+  const s = S.settings, wa = digits(s.whatsapp);
+  $("#hero").innerHTML = `<div class="hero-in"><div class="orn">✦ ✦ ✦</div><h1>${esc(s.name)}</h1><p class="tag">${esc(s.tagline)}</p>
+    <div class="meta">${s.hours ? `<span>🕒 ${esc(s.hours)}</span>` : ""}${s.address ? `<span>📍 ${esc(s.address)}</span>` : ""}</div>
+    <div class="cta">${wa ? `<a class="btn gold" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 واتساب</a>` : ""}${s.phone ? `<a class="btn ghost" href="tel:${esc(s.phone)}">📞 اتصل بنا</a>` : ""}</div></div>`;
+  $("#notice").innerHTML = s.notice ? `<div class="notice">${esc(s.notice)}</div>` : "";
+}
+
+function groups() {
+  const q = S.q.trim().toLowerCase();
+  return [...S.cats].sort(byOrder).map(c => {
+    let items = S.items.filter(i => i.categoryId === c.id).sort(byOrder);
+    if (q) items = items.filter(i => (i.name + " " + (i.desc || "")).toLowerCase().includes(q));
+    return { c, items };
+  }).filter(g => g.items.length || (canEdit() && !q));
+}
+
+function renderChips() {
+  $("#chips").innerHTML = groups().map(g => `<button class="chip" data-act="chip" data-id="${esc(g.c.id)}">${esc(g.c.emoji || "")} ${esc(g.c.name)}</button>`).join("");
+}
+
+function cardHTML(it) {
+  const qty = S.cart[it.id] || 0, off = it.available === false;
+  const thumb = it.image ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">` : `<span class="emo">${esc(it.emoji || "🍽️")}</span>`;
+  const ctl = off ? `<span class="soldout">غير متوفر حاليًا</span>` : qty
+    ? `<div class="step"><button data-act="inc" data-id="${it.id}">＋</button><b>${qty}</b><button data-act="dec" data-id="${it.id}">－</button></div>`
+    : `<button class="add" data-act="inc" data-id="${it.id}">＋ أضف</button>`;
+  const adm = canEdit() ? `<div class="adm"><button class="btn small" data-act="item-edit" data-id="${it.id}">✎ تعديل</button>
+    <button class="btn small" data-act="item-toggle" data-id="${it.id}">${off ? "إتاحة" : "نفد"}</button>
+    <button class="btn small danger" data-act="item-del" data-id="${it.id}">🗑</button></div>` : "";
+  return `<article class="card ${off ? "off" : ""}" data-id="${it.id}"><div class="thumb">${thumb}${it.popular ? `<span class="badge">⭐ الأكثر طلبًا</span>` : ""}</div>
+    <div class="info"><h3>${esc(it.name)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="row"><span class="price">${fmt(it.price)}</span>${ctl}</div>${adm}</div></article>`;
+}
+
+function updateCard(id) {
+  const it = S.items.find(x => x.id === id), el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (it && el) el.outerHTML = cardHTML(it);
+}
+
+let spy;
+function renderMenu() {
+  const g = groups();
+  if (!S.loaded) { $("#menu").innerHTML = `<div class="skeleton">جارٍ تحميل المنيو…</div>`; return; }
+  if (!g.length) { $("#menu").innerHTML = `<div class="empty">لا توجد نتائج 🔎</div>`; return; }
+  const edit = canEdit();
+  $("#menu").innerHTML = g.map(({ c, items }, idx) => `<section class="sec" id="cat-${esc(c.id)}" data-id="${esc(c.id)}">
+    <div class="sec-h"><span class="em">${esc(c.emoji || "")}</span><h2>${esc(c.name)}</h2></div>
+    ${edit && !S.q ? `<div class="sec-adm"><button class="btn small gold" data-act="item-add" data-id="${c.id}">＋ صنف</button>
+      <button class="btn small" data-act="cat-edit" data-id="${c.id}">✎ القسم</button>
+      <button class="btn small" data-act="cat-up" data-id="${c.id}">▲</button><button class="btn small" data-act="cat-down" data-id="${c.id}">▼</button>
+      <button class="btn small danger" data-act="cat-del" data-id="${c.id}">🗑 القسم</button></div>` : ""}
+    <div class="grid">${items.map(cardHTML).join("")}</div></section>`).join("");
+  if (spy) spy.disconnect();
+  spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("on", ch.dataset.id === e.target.dataset.id));
+      const on = $(".chip.on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
+    }
+  }), { rootMargin: "-150px 0px -70% 0px" });
+  document.querySelectorAll(".sec").forEach(s => spy.observe(s));
+}
+
+function renderFoot() {
+  $("#foot").innerHTML = `<p>© ${new Date().getFullYear()} ${esc(S.settings.name)} — جميع الحقوق محفوظة</p>
+    <p style="margin-top:6px"><button class="linkbtn" data-act="${S.user ? "logout" : "login-open"}">${S.user ? "تسجيل الخروج" : "دخول الإدارة"}</button></p>`;
+}
+
+/* ============ Cart ============ */
+const saveCart = () => lsSet("hamwi_cart", S.cart);
+function cartLines() { return Object.entries(S.cart).map(([id, qty]) => ({ it: S.items.find(x => x.id === id), qty })).filter(l => l.it && l.it.available !== false && l.qty > 0); }
+const cartTotal = () => cartLines().reduce((s, l) => s + l.qty * (Number(l.it.price) || 0), 0);
+
+function renderCartBar() {
+  const n = cartLines().reduce((s, l) => s + l.qty, 0);
+  $("#cartbar").innerHTML = n ? `<button class="bar" data-act="open-cart"><span><span class="cnt">${n}</span> عرض السلة</span><span>${fmt(cartTotal())}</span></button>` : "";
+}
+
+function renderCartSheet() {
+  const lines = cartLines();
+  if (!lines.length) { sheet(`<div class="empty">🛒<p>السلة فارغة</p><button class="btn" data-act="close">متابعة التصفح</button></div>`); return; }
+  sheet(`<h2>🛒 سلة الطلب</h2>
+    ${lines.map(l => `<div class="cl"><div class="n">${esc(l.it.name)}<div class="s">${fmt(l.it.price)}</div></div>
+      <div class="step"><button data-act="inc" data-id="${l.it.id}">＋</button><b>${l.qty}</b><button data-act="dec" data-id="${l.it.id}">－</button></div></div>`).join("")}
+    <div class="tot"><span>الإجمالي</span><span>${fmt(cartTotal())}</span></div>
+    <div class="form"><label>الاسم<input id="cName" value="${esc(S.cust.name)}" placeholder="اسمك"></label>
+    <label>العنوان / ملاحظات<textarea id="cNote" rows="2" placeholder="العنوان أو أي ملاحظة على الطلب">${esc(S.cust.note)}</textarea></label></div>
+    <div class="actions"><button class="btn primary" data-act="send-order">💬 إرسال الطلب عبر واتساب</button></div>
+    <div class="actions"><button class="btn" data-act="clear-cart">إفراغ السلة</button><button class="btn" data-act="close">متابعة</button></div>`);
+}
+
+function sendOrder() {
+  const wa = digits(S.settings.whatsapp), lines = cartLines();
+  if (!lines.length) return;
+  if (!wa) { toast("رقم واتساب المطعم غير مُعدّ بعد"); return; }
+  let msg = `🍽️ طلب جديد — ${S.settings.name}\n\n`;
+  lines.forEach(l => msg += `• ${l.qty} × ${l.it.name} = ${money(l.qty * l.it.price)}\n`);
+  msg += `\n💰 الإجمالي: ${money(cartTotal())}`;
+  if (S.cust.name) msg += `\n👤 الاسم: ${S.cust.name}`;
+  if (S.cust.note) msg += `\n📝 العنوان / ملاحظات: ${S.cust.note}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+/* ============ Sheet (modal) ============ */
+const ov = $("#overlay");
+function sheet(html) {
+  const was = ov.classList.contains("open"), st = ov.firstElementChild ? ov.firstElementChild.scrollTop : 0;
+  ov.innerHTML = `<div class="sheet ${was ? "noanim" : ""}">${html}</div>`;
+  ov.classList.add("open"); document.body.style.overflow = "hidden";
+  if (was && ov.firstElementChild) ov.firstElementChild.scrollTop = st;
+}
+function closeSheet() { ov.classList.remove("open"); ov.innerHTML = ""; document.body.style.overflow = ""; S.sheet = null; }
+ov.addEventListener("click", e => { if (e.target === ov) closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+/* ============ Admin forms ============ */
+async function guard(fn) {
+  try { await fn(); return true; }
+  catch (e) { console.error(e); toast(e.code === "permission-denied" ? "لا تملك صلاحية التعديل (تأكد من نشر القواعد)" : "تعذّر الحفظ: " + (e.code || e.message)); return false; }
+}
+
+async function fileToDataURL(file, max = 720) {
+  const im = await new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej;
+    fr.onload = () => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = fr.result; }; fr.readAsDataURL(file); });
+  const sc = Math.min(1, max / Math.max(im.width, im.height));
+  const c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  let q = 0.78, out = c.toDataURL("image/jpeg", q);
+  while (out.length > 700000 && q > 0.35) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+  return out;
+}
+
+function openItemForm(id, catId) {
+  const it = id ? S.items.find(x => x.id === id) : { categoryId: catId, available: true, popular: false, price: "", emoji: "🍽️" };
+  let img = it.image || "";
+  const opts = [...S.cats].sort(byOrder).map(c => `<option value="${esc(c.id)}" ${c.id === it.categoryId ? "selected" : ""}>${esc(c.name)}</option>`).join("");
+  sheet(`<form id="f" class="form"><h2>${id ? "تعديل الصنف" : "صنف جديد"}</h2>
+    <label>الاسم<input name="name" required maxlength="100" value="${esc(it.name || "")}"></label>
+    <label>الوصف<textarea name="desc" rows="2" maxlength="300">${esc(it.desc || "")}</textarea></label>
+    <div class="two"><label>السعر<input name="price" type="number" step="0.01" min="0" inputmode="decimal" required value="${esc(it.price)}"></label>
+    <label>القسم<select name="categoryId">${opts}</select></label></div>
+    <label>إيموجي (يظهر عند عدم وجود صورة)<input name="emoji" maxlength="4" value="${esc(it.emoji || "")}"></label>
+    <div class="imgbox"><div id="prev"></div>
+      <div class="imgbtns"><label class="btn small" style="margin:0">📷 رفع صورة<input type="file" id="file" accept="image/*" hidden></label>
+      <button type="button" class="btn small" id="rmimg">حذف الصورة</button></div>
+      <input name="imageUrl" placeholder="أو الصق رابط صورة https://…" value="${/^https?:/.test(img) ? esc(img) : ""}"></div>
+    <label class="chk"><input type="checkbox" name="available" ${it.available !== false ? "checked" : ""}> متوفر</label>
+    <label class="chk"><input type="checkbox" name="popular" ${it.popular ? "checked" : ""}> ⭐ الأكثر طلبًا</label>
+    <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
+  const f = $("#f"), prev = $("#prev");
+  const showPrev = () => { prev.innerHTML = img ? `<img src="${esc(img)}" alt="">` : `<span class="emo">${esc(f.emoji.value || "🍽️")}</span>`; };
+  showPrev(); f.emoji.addEventListener("input", showPrev);
+  f.imageUrl.addEventListener("input", () => { img = f.imageUrl.value.trim(); showPrev(); });
+  $("#rmimg").onclick = () => { img = ""; f.imageUrl.value = ""; showPrev(); };
+  $("#file").onchange = async e => { const file = e.target.files[0]; if (!file) return;
+    try { img = await fileToDataURL(file); f.imageUrl.value = ""; showPrev(); } catch (err) { toast("تعذّر قراءة الصورة"); } };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const data = { name: f.name.value.trim(), desc: f.desc.value.trim(), price: parseFloat(f.price.value) || 0, categoryId: f.categoryId.value,
+      emoji: f.emoji.value.trim(), image: img, available: f.available.checked, popular: f.popular.checked };
+    const ok = await guard(async () => {
+      if (id) await updateDoc(doc(db, COL_ITEMS, id), data);
+      else await addDoc(collection(db, COL_ITEMS), { ...data, order: Math.max(-1, ...S.items.map(x => x.order ?? 0)) + 1 });
+    });
+    if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
+  };
+}
+
+function openCatForm(id) {
+  const c = id ? S.cats.find(x => x.id === id) : { name: "", emoji: "🍽️" };
+  sheet(`<form id="f" class="form"><h2>${id ? "تعديل القسم" : "قسم جديد"}</h2>
+    <label>اسم القسم<input name="name" required maxlength="60" value="${esc(c.name)}"></label>
+    <label>إيموجي<input name="emoji" maxlength="4" value="${esc(c.emoji || "")}"></label>
+    <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
+  $("#f").onsubmit = async e => {
+    e.preventDefault(); const f = e.target, data = { name: f.name.value.trim(), emoji: f.emoji.value.trim() };
+    const ok = await guard(async () => {
+      if (id) await updateDoc(doc(db, COL_CATS, id), data);
+      else await addDoc(collection(db, COL_CATS), { ...data, order: Math.max(-1, ...S.cats.map(x => x.order ?? 0)) + 1 });
+    });
+    if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
+  };
+}
+
+function openSettings() {
+  const s = S.settings;
+  sheet(`<form id="f" class="form"><h2>⚙️ معلومات المطعم</h2>
+    <label>اسم المطعم<input name="name" required value="${esc(s.name)}"></label>
+    <label>الشعار النصي<input name="tagline" value="${esc(s.tagline)}"></label>
+    <label>رقم واتساب (بصيغة دولية بدون + مثل 96170123456)<input name="whatsapp" inputmode="numeric" dir="ltr" value="${esc(s.whatsapp)}"></label>
+    <label>رقم الهاتف للاتصال<input name="phone" dir="ltr" value="${esc(s.phone)}"></label>
+    <label>العنوان<input name="address" value="${esc(s.address)}"></label>
+    <label>ساعات العمل<input name="hours" value="${esc(s.hours)}" placeholder="مثال: يوميًا من 6 ص حتى 11 م"></label>
+    <label>رمز العملة<input name="currency" maxlength="6" value="${esc(s.currency)}"></label>
+    <label>إعلان أعلى الصفحة (اتركه فارغًا للإخفاء)<input name="notice" value="${esc(s.notice)}"></label>
+    <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
+  $("#f").onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    const data = { name: f.name.value.trim(), tagline: f.tagline.value.trim(), whatsapp: digits(f.whatsapp.value), phone: f.phone.value.trim(),
+      address: f.address.value.trim(), hours: f.hours.value.trim(), currency: f.currency.value.trim() || "$", notice: f.notice.value.trim() };
+    const ok = await guard(() => setDoc(doc(db, COL_SET, "main"), data, { merge: true }));
+    if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
+  };
+}
+
+async function seed() {
+  if (!confirm("حفظ المنيو الافتراضي في قاعدة البيانات؟")) return;
+  const ok = await guard(async () => {
+    const b = writeBatch(db);
+    DEFAULT_CATS.forEach((c, i) => b.set(doc(db, COL_CATS, c.id), { name: c.name, emoji: c.emoji, order: i }));
+    DEFAULT_ITEMS.forEach((d, i) => b.set(doc(collection(db, COL_ITEMS)), { categoryId: d[0], name: d[1], desc: d[2], price: d[3], emoji: d[4], popular: !!d[5], available: true, image: "", order: i }));
+    b.set(doc(db, COL_SET, "main"), DEFAULT_SETTINGS, { merge: true });
+    await b.commit();
+  });
+  if (ok) toast("تم حفظ المنيو ✓ يمكنك الآن التعديل");
+}
+
+async function moveCat(id, dir) {
+  const list = [...S.cats].sort(byOrder), i = list.findIndex(c => c.id === id), j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  await guard(async () => {
+    const b = writeBatch(db);
+    list.splice(j, 0, list.splice(i, 1)[0]);
+    list.forEach((c, k) => b.update(doc(db, COL_CATS, c.id), { order: k }));
+    await b.commit();
+  });
+}
+
+async function delCat(id) {
+  const c = S.cats.find(x => x.id === id), its = S.items.filter(i => i.categoryId === id);
+  if (!confirm(`حذف قسم «${c.name}» مع ${its.length} صنف؟ لا يمكن التراجع.`)) return;
+  await guard(async () => { const b = writeBatch(db); its.forEach(i => b.delete(doc(db, COL_ITEMS, i.id))); b.delete(doc(db, COL_CATS, id)); await b.commit(); });
+}
+
+/* ============ Login ============ */
+function openLogin() {
+  sheet(`<form id="f" class="form"><h2>🔐 دخول الإدارة</h2>
+    <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="username"></label>
+    <label>كلمة المرور<input name="pass" type="password" required dir="ltr" autocomplete="current-password"></label>
+    <div class="err" id="err"></div>
+    <div class="actions"><button class="btn primary" type="submit">دخول</button><button class="btn" type="button" data-act="close">إلغاء</button></div>
+    <p style="margin-top:12px;text-align:center"><button class="linkbtn" type="button" id="forgot">نسيت كلمة المرور؟</button></p></form>`);
+  const f = $("#f"), err = $("#err");
+  f.onsubmit = async e => {
+    e.preventDefault(); err.textContent = "";
+    try {
+      const cred = await signInWithEmailAndPassword(auth, f.email.value.trim(), f.pass.value);
+      if ((cred.user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) { await signOut(auth); err.textContent = "هذا الحساب ليس حساب الإدارة."; return; }
+      closeSheet(); toast("أهلاً بك 👋");
+    } catch (x) { err.textContent = ["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(x.code) ? "البريد أو كلمة المرور غير صحيحة." : "تعذّر الدخول: " + (x.code || x.message); }
+  };
+  $("#forgot").onclick = async () => {
+    const em = f.email.value.trim(); if (!em) { err.textContent = "اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور»."; return; }
+    try { await sendPasswordResetEmail(auth, em); err.style.color = "#2f3b1c"; err.textContent = "تم إرسال رابط إعادة التعيين إلى بريدك."; } catch (x) { err.textContent = "تعذّر الإرسال: " + (x.code || x.message); }
+  };
+}
+
+/* ============ Events ============ */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const act = t.dataset.act, id = t.dataset.id;
+  switch (act) {
+    case "inc": S.cart[id] = (S.cart[id] || 0) + 1; saveCart(); updateCard(id); renderCartBar(); if (S.sheet === "cart") renderCartSheet(); break;
+    case "dec": S.cart[id] = (S.cart[id] || 0) - 1; if (S.cart[id] <= 0) delete S.cart[id]; saveCart(); updateCard(id); renderCartBar(); if (S.sheet === "cart") renderCartSheet(); break;
+    case "open-cart": S.sheet = "cart"; renderCartSheet(); break;
+    case "clear-cart": S.cart = {}; saveCart(); render(); closeSheet(); break;
+    case "send-order": sendOrder(); break;
+    case "close": closeSheet(); break;
+    case "chip": { const el = document.getElementById("cat-" + id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); break; }
+    case "login-open": openLogin(); break;
+    case "logout": await signOut(auth); toast("تم تسجيل الخروج"); break;
+    case "admin-settings": openSettings(); break;
+    case "admin-addcat": openCatForm(); break;
+    case "admin-seed": seed(); break;
+    case "cat-edit": openCatForm(id); break;
+    case "cat-up": moveCat(id, -1); break;
+    case "cat-down": moveCat(id, 1); break;
+    case "cat-del": delCat(id); break;
+    case "item-add": openItemForm(null, id); break;
+    case "item-edit": openItemForm(id); break;
+    case "item-toggle": { const it = S.items.find(x => x.id === id); guard(() => updateDoc(doc(db, COL_ITEMS, id), { available: it.available === false })); break; }
+    case "item-del": { const it = S.items.find(x => x.id === id); if (confirm(`حذف «${it.name}»؟`)) guard(() => deleteDoc(doc(db, COL_ITEMS, id))); break; }
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { S.q = e.target.value; renderChips(); renderMenu(); }
+  else if (e.target.id === "cName") { S.cust.name = e.target.value; lsSet("hamwi_cust", S.cust); }
+  else if (e.target.id === "cNote") { S.cust.note = e.target.value; lsSet("hamwi_cust", S.cust); }
 });
 
-/* ---------- تحميل البيانات ---------- */
-async function load(){
-  try{
-    cats=(await getDocs(collection(db,"categories"))).docs.map(d=>({id:d.id,...d.data()}));
-    nbs=(await getDocs(query(collection(db,"notebooks"),orderBy("createdAt","desc")))).docs.map(d=>({id:d.id,...d.data()}));
-  }catch(e){console.error(e);toast("تعذّر تحميل البيانات: تحقق من Security Rules")}
-  renderCats();renderHome();
-}
-function renderCats(){
-  const row=(id,name)=>`<div class="cat"><button class="${curCat===id?"on":""}" data-c="${id}">${esc(name)}</button>${isAdmin&&id?`<button class="i" data-e="${id}">✎</button><button class="i d" data-x="${id}">🗑</button>`:""}</div>`;
-  $("#cats").innerHTML=row("","الكل")+cats.map(c=>row(c.id,c.name)).join("");
-  $("#cats").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{curCat=b.dataset.c;curNb=null;$("#side").classList.remove("open");renderCats();renderHome()});
-  $("#cats").querySelectorAll("[data-e]").forEach(b=>b.onclick=async()=>{const c=cats.find(x=>x.id===b.dataset.e),n=prompt("اسم القسم:",c.name);if(n){await updateDoc(doc(db,"categories",c.id),{name:n});load()}});
-  $("#cats").querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(confirm("حذف القسم؟ (الدفاتر داخله تبقى بلا قسم)")){await deleteDoc(doc(db,"categories",b.dataset.x));if(curCat===b.dataset.x)curCat="";load()}});
-}
-$("#addCat").onclick=async()=>{const n=prompt("اسم القسم الجديد:");if(n){await addDoc(collection(db,"categories"),{name:n});load()}};
-$("#q").oninput=()=>{if(!curNb)renderHome()};
-$("#typeF").onchange=()=>{curNb=null;renderHome()};
-
-/* ---------- الصفحة الرئيسية: البطاقات ---------- */
-function renderHome(){
-  curNb=null;
-  const q=$("#q").value.trim().toLowerCase(),t=$("#typeF").value;
-  const list=nbs.filter(n=>(!curCat||n.catId===curCat)&&(!t||n.type===t)&&(!q||(n.name||"").toLowerCase().includes(q)));
-  const catName=id=>cats.find(c=>c.id===id)?.name||"بدون قسم";
-  $("#main").innerHTML=`<div class="bar"><h2>${curCat?esc(catName(curCat)):"كل الدفاتر والكتب"}</h2>${isAdmin?'<button class="p" id="newNb">+ جديد</button>':""}</div>`+
-   (list.length?`<div class="grid">${list.map(n=>`<div class="card" data-o="${n.id}">
-     <div class="cover">${n.cover?`<img src="${n.cover}" alt="">`:n.type==="book"?"📘":"📓"}<div class="ct">${esc(n.name)}</div></div>
-     <div class="cb"><small>${n.type==="book"?"كتاب":"دفتر"} · ${esc(catName(n.catId))}<br>${new Date(n.createdAt||0).toLocaleDateString("ar")}</small>
-     <span class="badge ${canEdit(n)?"":"ro"}">${canEdit(n)?"تعديل":"قراءة فقط"}</span>${n.locked?' <span class="badge">🔐 مقفل</span>':n.public?"":' <span class="badge ro">🔒 خاص</span>'}
-     ${isAdmin?`<div class="acts"><button data-ed="${n.id}">تعديل</button><button class="d" data-dl="${n.id}">حذف</button></div>`:""}</div></div>`).join("")}</div>`
-   :'<div class="empty">لا توجد عناصر هنا بعد.</div>');
-  $("#newNb")?.addEventListener("click",()=>nbForm());
-  document.querySelectorAll("[data-o]").forEach(c=>c.onclick=e=>{if(e.target.closest("button"))return;openNb(c.dataset.o)});
-  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>nbForm(nbs.find(n=>n.id===b.dataset.ed)));
-  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>delNb(b.dataset.dl));
-}
-
-/* ---------- نموذج إنشاء/تعديل دفتر (للمدير) + إدارة الصلاحيات ---------- */
-function modal(html){$("#modal").innerHTML=`<div class="modal"><div class="box">${html}</div></div>`}
-const closeModal=()=>$("#modal").innerHTML="";
-function nbForm(n){
-  const e=n||{type:"notebook",editors:[],public:true,catId:curCat};let cover=e.cover||"";
-  modal(`<h1>${n?"تعديل":"إنشاء"}</h1>
-   <label>الاسم</label><input id="f1" value="${esc(e.name||"")}">
-   <label>النوع</label><select id="f2"><option value="notebook">دفتر</option><option value="book">كتاب</option></select>
-   <label>القسم</label><select id="f3"><option value="">بدون</option>${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
-   <label>الغلاف (اختياري)</label><input id="f4" type="file" accept="image/*">
-   <label>المستخدمون المسموح لهم بالتعديل (إيميلات مفصولة بفاصلة)</label><textarea id="f5" dir="ltr" rows="2" placeholder="heba@gmail.com, ...">${esc((e.editors||[]).join(", "))}</textarea>
-   <label><input type="checkbox" id="f6" style="width:auto" ${e.public?"checked":""}> متاح للزوار (قراءة فقط)</label>
-   <label><input type="checkbox" id="f7" style="width:auto" ${e.locked?"checked":""}> 🔐 قفل الدفتر بكود سري</label>
-   <div id="lk" class="${e.locked?"":"hide"}"><label>الكود السري (4 خانات أو أكثر — الأطول أأمن)</label><input id="f8" dir="ltr" autocomplete="off">
-   <label>الإيميلات المسموح لها بالفتح (بعد إدخال الكود)</label><textarea id="f9" dir="ltr" rows="2" placeholder="friend@gmail.com, ..."></textarea></div>
-   <div class="row"><button class="p" id="ok">حفظ</button><button id="no">إلغاء</button></div>`);
-  $("#f2").value=e.type;$("#f3").value=e.catId||"";
-  $("#f4").onchange=async ev=>{if(ev.target.files[0])cover=await shrink(ev.target.files[0],700,.78)};
-  $("#no").onclick=closeModal;
-  $("#f7").onchange=()=>$("#lk").classList.toggle("hide",!$("#f7").checked);
-  if(n&&n.locked)getDoc(doc(db,"notebooks",n.id,"private","lock")).then(x=>{if(x.exists()){$("#f8").value=x.data().code||"";$("#f9").value=(x.data().allowed||[]).join(", ")}}).catch(()=>{});
-  $("#ok").onclick=async()=>{
-    const d={name:$("#f1").value.trim(),type:$("#f2").value,catId:$("#f3").value,cover,public:$("#f6").checked,
-      editors:$("#f5").value.split(/[,\s]+/).map(s=>s.toLowerCase()).filter(Boolean),locked:$("#f7").checked};
-    const code=$("#f8").value.trim(),allowed=$("#f9").value.split(/[,\s]+/).map(x=>x.toLowerCase()).filter(Boolean);
-    if(!d.name)return toast("اكتب الاسم");
-    if(d.locked&&code.length<4)return toast("الكود 4 خانات على الأقل");
-    try{let id=n?.id;if(n)await updateDoc(doc(db,"notebooks",id),d);else id=(await addDoc(collection(db,"notebooks"),{...d,createdAt:Date.now()})).id;
-    const lr=doc(db,"notebooks",id,"private","lock");
-    if(d.locked)await setDoc(lr,{code,allowed});else if(n?.locked)await deleteDoc(lr);
-    closeModal();load()}catch(er){toast("فشل الحفظ: "+(er.code||er.message))}
-  };
-}
-async function delNb(id){
-  if(!confirm("حذف نهائي مع كل صفحاته؟"))return;
-  const ps=await getDocs(collection(db,"notebooks",id,"pages"));
-  for(const p of ps.docs)await deleteDoc(p.ref);
-  try{await deleteDoc(doc(db,"notebooks",id,"private","lock"))}catch(e){}
-  await deleteDoc(doc(db,"notebooks",id));load();
-}
-
-/* ---------- المحرر ---------- */
-async function openNb(id){
-  curNb=nbs.find(n=>n.id===id);curPg=null;pages=[];
-  try{pages=(await getDocs(query(collection(db,"notebooks",id,"pages"),orderBy("order")))).docs.map(d=>({id:d.id,...d.data()}))}
-  catch(e){
-    const n0=curNb;
-    if(n0.locked&&user.isAnonymous){toast("هذا الدفتر مقفل — سجّل الدخول بإيميلك المسموح");curNb=null;return}
-    if(n0.locked&&!openNb._r){const c=prompt("🔐 هذا الدفتر مقفل. أدخل الكود السري:");
-      if(c){try{await setDoc(doc(db,"users",user.uid,"unlocks",id),{code:c.trim()});openNb._r=1;await openNb(id);openNb._r=0;return}catch(er){}}}
-    toast(n0.locked?"الكود غير صحيح أو إيميلك غير مسموح له بهذا الدفتر":"هذا الدفتر خاص — لا تملك صلاحية قراءته");curNb=null;return}
-  if(!pages.length&&canEdit(curNb)){const r=await addDoc(collection(db,"notebooks",id,"pages"),{title:"الصفحة 1",html:"",order:Date.now()});pages=[{id:r.id,title:"الصفحة 1",html:"",order:Date.now()}]}
-  curPg=pages[0]||null;renderEditor();
-}
-function renderEditor(){
-  const ed=canEdit(curNb),n=curNb;
-  $("#main").innerHTML=`<div class="bar"><button id="back">→ رجوع</button><h2>${esc(n.name)}</h2><span class="badge ${ed?"":"ro"}">${ed?"تعديل":"قراءة فقط"}</span></div>
-  <div class="ed"><div class="pages"><input id="ps" placeholder="بحث داخل المحتوى..." style="margin-bottom:8px">${ed?'<button class="p" id="addPg" style="width:100%;margin-bottom:8px">+ صفحة</button>':""}<div id="pl"></div></div>
-  <div class="work">${ed?"":'<div class="ro-note">🔒 وضع القراءة فقط — لا تملك صلاحية التعديل على هذا الدفتر.</div>'}
-   ${curPg?`<input id="title" value="${esc(curPg.title)}" ${ed?"":"readonly"} style="border:0;background:transparent;padding-inline:0">
-   ${ed?`<div class="tb"><button data-f="formatBlock:h1">عنوان</button><button data-f="formatBlock:h2">فرعي</button><button data-f="formatBlock:p">نص</button><button data-f="bold"><b>B</b></button><button data-f="italic"><i>I</i></button><button data-f="underline"><u>U</u></button><button data-f="hiliteColor:#fff176" style="background:#fff176;color:#000">تظليل</button><label class="cl">🎨<input type="color" id="fc" value="#3ddc84"></label><button data-f="justifyRight">⇥</button><button data-f="justifyCenter">≡</button><button data-f="undo">↶</button><button data-f="redo">↷</button><button data-f="insertUnorderedList">• قائمة</button><button data-f="insertOrderedList">1. قائمة</button><button id="cam">📷 كاميرا</button><button id="gal">🖼 معرض</button><span class="badge ro" id="st">✓ حفظ تلقائي</span></div><input type="file" id="file" accept="image/*" class="hide">`:""}
-   <div id="page" ${ed?"contenteditable=true dir=auto":""}>${curPg.html||""}</div>`:'<div class="empty">لا توجد صفحات.</div>'}</div></div>`;
-  $("#back").onclick=async()=>{await flush();renderHome()};
-  const list=()=>{const s=($("#ps").value||"").toLowerCase();
-    $("#pl").innerHTML=pages.filter(p=>!s||p.title.toLowerCase().includes(s)||(p.html||"").replace(/<[^>]+>/g," ").toLowerCase().includes(s))
-    .map(p=>`<div class="pg"><button class="${curPg?.id===p.id?"on":""}" data-p="${p.id}">${esc(p.title)}</button>${ed?`<button class="d" data-dp="${p.id}" aria-label="حذف">🗑</button>`:""}</div>`).join("")||'<small style="color:var(--mu)">لا نتائج</small>';
-    $("#pl").querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{await flush();curPg=pages.find(p=>p.id===b.dataset.p);renderEditor()});
-    $("#pl").querySelectorAll("[data-dp]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذه الصفحة؟"))return;await flush();await deleteDoc(doc(db,"notebooks",curNb.id,"pages",b.dataset.dp));await openNb(curNb.id)})};
-  list();$("#ps").oninput=list;
-  if(!ed)return;
-  $("#addPg").onclick=newPg;
-  if(!curPg)return;
-  const mark=()=>{dirty=true;setSt("… جارٍ الحفظ");clearTimeout(window._as);window._as=setTimeout(savePg,1200)};$("#page").oninput=mark;$("#title").oninput=mark;$("#fc").onchange=e=>document.execCommand("foreColor",false,e.target.value);
-  document.querySelectorAll("[data-f]").forEach(b=>b.onmousedown=e=>{e.preventDefault();const[c,v]=b.dataset.f.split(":");document.execCommand(c,false,v)});
-  $("#cam").onclick=()=>openCamera(imgDialog);$("#gal").onclick=()=>$("#file").click();
-  $("#file").onchange=e=>e.target.files[0]&&imgDialog(e.target.files[0]);
-}
-if(0){}
-document.addEventListener("click",e=>{if(e.target.id==="addPg"&&!curNb)return});
-const setSt=t=>{const e=$("#st");if(e)e.textContent=t};
-async function flush(){clearTimeout(window._as);if(dirty)await savePg()}
-async function newPg(){const t=prompt("عنوان الصفحة/الدرس:");if(!t)return;await flush();await addDoc(collection(db,"notebooks",curNb.id,"pages"),{title:t,html:"",order:Date.now()});dirty=false;const id=curNb.id;await openNb(id);curPg=pages[pages.length-1];renderEditor()}
-async function savePg(){
-  if(!curPg||!$("#page"))return;
-  const html=$("#page").innerHTML;
-  if(html.length>950000)return toast("الصفحة كبيرة جداً (حد Firestore ‏1MB) — قسّمها لصفحتين");
-  try{await updateDoc(doc(db,"notebooks",curNb.id,"pages",curPg.id),{title:$("#title").value.trim()||"بدون عنوان",html});
-    curPg.title=$("#title").value;curPg.html=html;dirty=false;setSt("✓ تم الحفظ تلقائياً")}
-  catch(e){setSt("⚠ لم يُحفظ");toast("فشل الحفظ: "+(e.code||e.message))}
-}
-
-/* ---------- الصور و OCR ---------- */
-function shrink(file,max=900,q=.72){return new Promise(r=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
-  c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",q))};img.src=typeof file==="string"?file:URL.createObjectURL(file)})}
-async function imgDialog(file){
-  const big=await shrink(file,1600,.85),small=await shrink(file,900,.7);
-  modal(`<h1>الصورة</h1><img class="pv" src="${small}">
-   <label>لغة النص في الصورة</label><select id="ol"><option value="ara+eng">عربي + إنجليزي</option><option value="fra+eng">فرنسي + إنجليزي</option><option value="ara+fra+eng">عربي + فرنسي + إنجليزي</option></select>
-   <div class="row"><button class="p" id="ocr">📝 استخراج النص وكتابته</button><button id="keep">🖼 حفظ الصورة</button></div>
-   <div id="ocrBox" class="hide"><label>النص المستخرج (كُتب في الصفحة)</label><textarea id="ocrT" rows="8" dir="auto"></textarea>
-   <div class="row"><button id="cp">📋 نسخ النص</button></div></div><div class="row"><button id="no">إغلاق</button></div>`);
-  const touch=()=>$("#page")?.dispatchEvent(new Event("input"));
-  $("#no").onclick=closeModal;
-  $("#keep").onclick=()=>{$("#page").insertAdjacentHTML("beforeend",`<img src="${small}">`);touch();closeModal()};
-  $("#cp").onclick=async()=>{const t=$("#ocrT").value;try{await navigator.clipboard.writeText(t)}catch(e){$("#ocrT").select();document.execCommand("copy")}toast("تم نسخ النص ✓")};
-  $("#ocr").onclick=async()=>{
-    const bt=$("#ocr");bt.textContent="جارٍ قراءة النص...";bt.disabled=true;
-    try{
-      if(!window.Tesseract)await new Promise((ok,no)=>{const x=document.createElement("script");x.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js";x.onload=ok;x.onerror=no;document.head.append(x)});
-      const r=await Tesseract.recognize(big,$("#ol").value),t=r.data.text.trim();
-      $("#ocrT").value=t;$("#ocrBox").classList.remove("hide");
-      if(t){$("#page").insertAdjacentHTML("beforeend",`<div dir="auto">${esc(t).replace(/\n/g,"<br>")}</div>`);touch();toast("كُتب النص في الصفحة ✓")}else toast("لم أجد نصاً — جرّب صورة أوضح");
-    }catch(e){toast("فشل الاستخراج — تحقق من الاتصال")}
-    bt.textContent="📝 استخراج النص وكتابته";bt.disabled=false;
-  };
-}
-
-/* ---------- الكاميرا ---------- */
-async function openCamera(cb,face="environment"){
- let st;
- try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face},audio:false})}
- catch(e){const i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture",face);i.onchange=async()=>i.files[0]&&cb(await shrink(i.files[0],1200,.8));i.click();return}
- modal(`<h1>الكاميرا</h1><video class="cam" id="vd" autoplay playsinline muted></video><div class="row"><button class="p" id="snap">📸 التقاط</button><button id="no">إلغاء</button></div>`);
- const v=$("#vd");v.srcObject=st;const stop=()=>st.getTracks().forEach(t=>t.stop());
- $("#no").onclick=()=>{stop();closeModal()};
- $("#snap").onclick=()=>{const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);stop();closeModal();cb(c.toDataURL("image/jpeg",.85))};
-}
-
-/* ---------- الملف الشخصي والإعدادات ---------- */
-let prof={name:"",avatar:""};
-const pk=()=>"prof_"+(user?.uid||"");
-async function loadProf(){
- prof=JSON.parse(localStorage.getItem(pk())||'{"name":"","avatar":"","bg":""}');
- if(!user.isAnonymous)try{const x=await getDoc(doc(db,"users",user.uid));if(x.exists()){const d=x.data();prof={name:d.name||prof.name,avatar:d.avatar||prof.avatar,bg:d.bg||prof.bg};if(d.stuff)localStorage.setItem("stuff_"+user.uid,JSON.stringify(d.stuff))}}catch(e){}
- paintAv();
-}
-function paintAv(){const n=prof.name||user.email||"زائر";$("#btnSet").innerHTML=prof.avatar?`<img src="${prof.avatar}" alt="">`:esc(n[0].toUpperCase());document.body.style.backgroundImage=prof.bg?`linear-gradient(var(--ov),var(--ov)),url(${prof.bg})`:""}
-async function saveProf(){
- try{localStorage.setItem(pk(),JSON.stringify(prof))}catch(e){toast("المساحة المحلية ممتلئة — جرّب صورة أصغر")}
- paintAv();
- if(user.isAnonymous)return true;
- try{await setDoc(doc(db,"users",user.uid),{name:prof.name,avatar:prof.avatar||"",bg:prof.bg||"",email:user.email},{merge:true});return true}
- catch(e){toast("حُفظ على جهازك فقط ("+(e.code||"خطأ")+") — انشر قواعد Firestore");return false}}
-$("#btnSet").onclick=()=>{
- const av=()=>prof.avatar?`<img src="${prof.avatar}">`:esc((prof.name||user.email||"ز")[0].toUpperCase());
- modal(`<h1>الإعدادات</h1><div class="av big-av" id="pav">${av()}</div>
-  <div class="row" style="margin-top:0"><button id="pUp">🖼 اختر صورة</button><button id="pCam">📷 التقاط</button></div><input type="file" id="pf" accept="image/*" class="hide">
-  <label>خلفية التطبيق</label><div class="row" style="margin-top:0"><button id="bgUp">🖼 اختر خلفية</button><button class="d" id="bgDel">✕ إزالة</button></div><input type="file" id="bf" accept="image/*" class="hide">
-  <label>الاسم</label><input id="pn" value="${esc(prof.name||"")}">
-  <label>حجم الخط</label><select id="pfs"><option value="15">صغير</option><option value="17">متوسط</option><option value="20">كبير</option><option value="23">كبير جداً</option></select>
-  <label>الوضع</label><select id="pth"><option value="dark">داكن</option><option value="light">فاتح</option></select>
-  <p style="margin-top:12px;color:var(--mu);font-size:.85rem" dir="auto">${esc(user.isAnonymous?"زائر":user.email)} — ${roleLabel()}</p>
-  <div class="row"><button class="p" id="pok">حفظ</button><button class="d" id="pout">خروج</button><button id="no">إغلاق</button></div>`);
- $("#pfs").value=P.fs;$("#pth").value=P.theme;
- const setAv=u=>{prof.avatar=u;$("#pav").innerHTML=av()};
- $("#pUp").onclick=()=>$("#pf").click();
- $("#pf").onchange=async e=>{if(!e.target.files[0])return;setAv(await shrink(e.target.files[0],300,.8));if(await saveProf())toast("تم حفظ الصورة ✓")};
- $("#pCam").onclick=()=>openCamera(async u=>{prof.avatar=await shrink(u,300,.8);if(await saveProf())toast("تم حفظ الصورة ✓")},"user");
- $("#no").onclick=closeModal;
- $("#bgUp").onclick=()=>$("#bf").click();
- $("#bf").onchange=async e=>{if(!e.target.files[0])return;prof.bg=await shrink(e.target.files[0],1280,.6);if(await saveProf())toast("تم تطبيق الخلفية ✓")};
- $("#bgDel").onclick=async()=>{prof.bg="";await saveProf();toast("أُزيلت الخلفية")};
- $("#pout").onclick=()=>{closeModal();signOut(auth)};
- $("#pok").onclick=async()=>{prof.name=$("#pn").value.trim();P.fs=+$("#pfs").value;P.theme=$("#pth").value;applyP();await saveProf();closeModal();toast("تم الحفظ ✓")};
-};
-
-/* ---------- أدوات الطالب ---------- */
-const sk=()=>"stuff_"+user.uid;
-const S=()=>Object.assign({tasks:[],exams:[],tt:{}},JSON.parse(localStorage.getItem(sk())||"{}"));
-async function saveS(s){localStorage.setItem(sk(),JSON.stringify(s));if(!user.isAnonymous)try{await setDoc(doc(db,"users",user.uid),{stuff:s},{merge:true})}catch(e){}}
-const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-$("#btnStudent").onclick=()=>studentUI("tasks");
-function studentUI(tab){
- const s=S(),T={tasks:"📝 واجبات",exams:"🎯 امتحانات",tt:"📅 الجدول",st:"📊 إحصائيات"},none='<div class="empty">لا شيء بعد.</div>';
- const addBox=ph=>`<div style="display:flex;gap:6px"><input id="tn" placeholder="${ph}"><input id="td" type="date" style="max-width:160px"></div><button class="p" id="ta" style="width:100%;margin:8px 0">+ إضافة</button>`;
- let body="";
- if(tab==="tasks")body=addBox("واجب جديد...")+(s.tasks.map((t,i)=>`<div class="task ${t.done?"done":""}"><input class="ck" type="checkbox" data-k="${i}" ${t.done?"checked":""}><span style="flex:1">${esc(t.t)}<br><small style="color:var(--mu)">${t.due||""}</small></span><button class="d" data-r="${i}">✕</button></div>`).join("")||none);
- if(tab==="exams")body=addBox("اسم المادة / الامتحان")+(s.exams.map((x,i)=>{const d=Math.ceil((new Date(x.d)-new Date().setHours(0,0,0,0))/864e5);return `<div class="task"><span style="flex:1"><b>${esc(x.n)}</b><br><small>${x.d}</small></span><span class="badge ${d<0?"ro":""}">${d<0?"انتهى":d===0?"اليوم":"بعد "+d+" يوم"}</span><button class="d" data-r="${i}">✕</button></div>`}).join("")||none);
- if(tab==="tt")body=DAYS.map((d,i)=>`<label>${d}</label><textarea class="ttx" data-d="${i}" rows="2" placeholder="8:00 رياضيات — 9:00 فرنسي">${esc(s.tt[i]||"")}</textarea>`).join("")+'<button class="p" id="tsv" style="width:100%;margin-top:10px">حفظ الجدول</button>';
- if(tab==="st"){const a=JSON.parse(localStorage.getItem("sessions")||"[]"),day=new Date().setHours(0,0,0,0),sum=f=>a.filter(f).reduce((x,y)=>x+y.s,0);
-  body=`<div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px">${[["اليوم",sum(x=>x.d>=day)],["7 أيام",sum(x=>x.d>=day-6*864e5)],["الكل",sum(()=>1)]].map(([l,v])=>`<div class="card" style="padding:12px;text-align:center;cursor:default"><div class="timer" style="font-size:1.15rem">${fmt(v)}</div><small>${l}</small></div>`).join("")}</div><p style="margin-top:10px;color:var(--mu)">عدد الجلسات: ${a.length}</p>`}
- modal(`<h1>أدوات الطالب</h1><div class="tabs">${Object.keys(T).map(k=>`<button data-t="${k}" class="${k===tab?"on":""}">${T[k]}</button>`).join("")}</div>${body}<div class="row"><button id="no">إغلاق</button></div>`);
- $("#no").onclick=closeModal;
- document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>studentUI(b.dataset.t));
- const L=tab==="tasks"?s.tasks:s.exams;
- $("#ta")?.addEventListener("click",async()=>{const n=$("#tn").value.trim();if(!n)return;tab==="tasks"?s.tasks.push({t:n,due:$("#td").value,done:false}):s.exams.push({n,d:$("#td").value||new Date().toISOString().slice(0,10)});await saveS(s);studentUI(tab)});
- document.querySelectorAll("[data-k]").forEach(c=>c.onchange=async()=>{s.tasks[c.dataset.k].done=c.checked;await saveS(s);studentUI(tab)});
- document.querySelectorAll("[data-r]").forEach(b=>b.onclick=async()=>{L.splice(+b.dataset.r,1);await saveS(s);studentUI(tab)});
- $("#tsv")?.addEventListener("click",async()=>{document.querySelectorAll(".ttx").forEach(t=>s.tt[t.dataset.d]=t.value);await saveS(s);toast("تم حفظ الجدول ✓")});
-}
-
-/* ---------- مؤقت الدراسة (تصاعدي أو بومودورو) ---------- */
-let tSec=0,tInt=null,tTarget=0;
-const fmt=x=>[x/3600|0,(x%3600)/60|0,x%60].map(n=>String(n).padStart(2,"0")).join(":");
-const shown=()=>tTarget?Math.max(tTarget-tSec,0):tSec;
-const paintT=()=>{const t=$("#tt");if(t)t.textContent=fmt(shown());$("#chip").textContent=tInt?" "+fmt(shown()):""};
-function saveSess(){if(tSec<30)return false;const a=JSON.parse(localStorage.getItem("sessions")||"[]");a.push({d:Date.now(),s:tSec});localStorage.setItem("sessions",JSON.stringify(a));return true}
-function tick(){tSec++;if(tTarget&&tSec>=tTarget){clearInterval(tInt);tInt=null;saveSess();tSec=0;try{navigator.vibrate?.([300,150,300])}catch(e){}toast("انتهى الوقت! 🎉");const b=$("#ts");if(b)b.textContent="ابدأ"}paintT()}
-$("#btnTimer").onclick=()=>{
- const sess=JSON.parse(localStorage.getItem("sessions")||"[]");
- modal(`<h1>مؤقت الدراسة</h1><select id="tm"><option value="0">حر (تصاعدي)</option><option value="1500">بومودورو 25 دقيقة</option><option value="3000">تركيز 50 دقيقة</option><option value="300">استراحة 5 دقائق</option></select>
-  <div class="timer" id="tt">${fmt(shown())}</div>
-  <div class="row"><button class="p" id="ts">${tInt?"إيقاف مؤقت":"ابدأ"}</button><button id="tr">إعادة ضبط</button><button id="tv">حفظ الجلسة</button></div>
-  <label>آخر الجلسات</label><div style="font-size:.9rem;color:var(--mu)">${sess.slice(-5).reverse().map(x=>`${new Date(x.d).toLocaleDateString("ar")} — ${fmt(x.s)}`).join("<br>")||"لا جلسات بعد"}</div>
-  <div class="row"><button id="no">إغلاق</button></div>`);
- $("#tm").value=tTarget;
- $("#no").onclick=closeModal;
- $("#tm").onchange=()=>{clearInterval(tInt);tInt=null;tSec=0;tTarget=+$("#tm").value;$("#ts").textContent="ابدأ";paintT()};
- $("#ts").onclick=()=>{if(tInt){clearInterval(tInt);tInt=null}else tInt=setInterval(tick,1000);$("#ts").textContent=tInt?"إيقاف مؤقت":"ابدأ";paintT()};
- $("#tr").onclick=()=>{clearInterval(tInt);tInt=null;tSec=0;$("#ts").textContent="ابدأ";paintT()};
- $("#tv").onclick=()=>{clearInterval(tInt);tInt=null;if(saveSess())toast("حُفظت الجلسة ✓");else toast("الجلسة أقل من 30 ثانية");tSec=0;paintT();closeModal()};
-};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&dirty)savePg()});
-window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+/* ============ Live data ============ */
+function ready() { S.loaded = true; recompute(); }
+onSnapshot(collection(db, COL_CATS), s => { R.cats = s.docs.map(d => ({ id: d.id, ...d.data() })); ready(); }, err => { console.warn("categories:", err); R.cats = []; ready(); });
+onSnapshot(collection(db, COL_ITEMS), s => { R.items = s.docs.map(d => ({ id: d.id, ...d.data() })); ready(); }, err => { console.warn("items:", err); R.items = []; ready(); });
+onSnapshot(doc(db, COL_SET, "main"), s => { R.settings = s.exists() ? s.data() : {}; if (S.loaded) recompute(); }, err => console.warn("settings:", err));
+onAuthStateChanged(auth, user => {
+  S.user = user && !user.isAnonymous ? user : null;
+  S.isAdmin = !!(S.user && (S.user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase());
+  if (S.loaded) render();
+});
+setTimeout(() => { if (!S.loaded) ready(); }, 5000);
+render();
 </script>
 </body>
 </html>
