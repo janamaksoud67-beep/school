@@ -23,7 +23,8 @@ svg{display:block}
 /* header */
 #hdr{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(251,246,234,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi','Cairo',sans-serif;font-size:22px;color:var(--olive)}
-.logo{width:36px;height:36px;border-radius:50%;background:var(--olive);color:var(--gold2);display:grid;place-items:center;font-size:22px;border:2px solid var(--gold);line-height:1}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--olive);color:var(--gold2);display:grid;place-items:center;font-size:22px;border:2px solid var(--gold);line-height:1;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;background:var(--cream)}
 .hbtns{display:flex;align-items:center;gap:8px}
 .adminpill{background:var(--gold);color:var(--olive);font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px}
 .cbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--olive)}
@@ -76,15 +77,19 @@ svg{display:block}
 .hero h1{font-family:'Reem Kufi','Cairo',sans-serif;font-size:clamp(46px,14vw,64px);line-height:1.15;color:var(--gold2);text-shadow:0 3px 0 rgba(0,0,0,.22)}
 .hero p{opacity:.93;font-size:14.5px;margin:4px 0 14px}
 .bowl{width:118%;margin-inline-start:-18%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transform:rotate(-8deg)}
+.logoart{width:100%;max-width:150px;justify-self:center;aspect-ratio:1;border-radius:50%;background:var(--cream);border:4px solid var(--gold);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center}
+.logoart img{width:100%;height:100%;object-fit:contain}
+.herobtn{position:absolute;top:10px;left:10px;z-index:3;background:var(--gold);color:var(--olive);border:none;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .notice{background:var(--gold2);color:var(--olive);text-align:center;font-weight:700;padding:10px 14px;margin-bottom:12px;border-radius:16px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .ctile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:12.5px;line-height:1.3;text-align:center;box-shadow:var(--shadow)}
-.ctile .ci{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center;font-size:26px}
+.ctile .ci{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center;font-size:28px;overflow:hidden}
+.ci img,.em img{width:100%;height:100%;object-fit:cover;display:block}
 .hs{display:flex;gap:12px;overflow-x:auto;margin:0 -14px;padding:4px 14px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hs::-webkit-scrollbar{display:none}
 .pc{flex:0 0 156px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.pc .media{height:112px;position:relative;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center}
-.pc .media img{width:100%;height:100%;object-fit:cover}
+.pc .media{flex:0 0 112px;height:112px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center}
+.pc .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc .b{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pc h4{font-size:14.5px;font-weight:700;line-height:1.35}
 .info{display:flex;flex-direction:column;gap:10px}
@@ -102,7 +107,7 @@ svg{display:block}
 .chip.on{background:var(--olive);color:var(--cream);border-color:var(--olive)}
 .sec{scroll-margin-top:calc(var(--hdr) + 64px);margin-top:20px}
 .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sec-h .em{width:38px;height:38px;border-radius:12px;background:var(--gold2);display:grid;place-items:center;font-size:22px}
+.sec-h .em{width:38px;height:38px;border-radius:12px;background:var(--gold2);display:grid;place-items:center;font-size:22px;overflow:hidden}
 .sec-h h2{font-size:21px;font-weight:800;color:var(--olive)}
 .sec-h span.n{color:var(--muted);font-size:13px;font-weight:600;margin-inline-start:auto}
 .list{display:flex;flex-direction:column;gap:10px}
@@ -262,7 +267,7 @@ const IC = {
 };
 
 /* ============ Default data ============ */
-const DEFAULT_SETTINGS = { name: "الحموي", tagline: "حمص • فول • مسبحة • فلافل — على أصولها", whatsapp: "", phone: "", address: "", hours: "", currency: "$", notice: "" };
+const DEFAULT_SETTINGS = { name: "الحموي", kick: "✦ أهلاً بكم ✦", logo: "", tagline: "حمص • فول • مسبحة • فلافل — على أصولها", whatsapp: "", phone: "", address: "", hours: "", currency: "$", notice: "" };
 const DEFAULT_CATS = [
   { id: "hummus", name: "الحمص", emoji: "🥣" }, { id: "ful", name: "الفول", emoji: "🫘" },
   { id: "musabbaha", name: "المسبحة والفتة", emoji: "🍲" }, { id: "appetizers", name: "المقبلات والسلطات", emoji: "🥗" },
@@ -410,7 +415,7 @@ function groups(includeEmpty) {
 /* ============ Header / tabs / mini ============ */
 function renderHeader() {
   const n = cartCount();
-  $("#hdr").innerHTML = `<a class="brand" href="#/home"><span class="logo">ح</span><span>${esc(S.settings.name)}</span></a>
+  $("#hdr").innerHTML = `<a class="brand" href="#/home"><span class="logo">${S.settings.logo ? `<img src="${esc(S.settings.logo)}" alt="">` : "ح"}</span><span>${esc(S.settings.name)}</span></a>
     <div class="hbtns">${S.isAdmin ? `<span class="adminpill">مدير</span>` : ""}<button class="cbtn" data-go="cart" aria-label="السلة">${I(IC.cart, 22)}${n ? `<span class="dot">${n}</span>` : ""}</button></div>`;
 }
 const TABS = [["home", "الرئيسية", IC.home], ["explore", "استكشف", IC.explore], ["cart", "السلة", IC.cart], ["orders", "طلباتي", IC.orders], ["account", "حسابي", IC.user]];
@@ -433,10 +438,10 @@ function pageHome() {
   const pop = S.items.filter(i => i.popular && i.available !== false).sort(byOrder).slice(0, 12);
   const cats = groups(false);
   return `<div class="page">
-    <section class="hero"><div><div class="kick">✦ أهلاً بكم ✦</div><h1>${esc(s.name)}</h1><p>${esc(s.tagline)}</p><button class="btn gold" data-go="explore">اطلب الآن</button></div>${bowlSVG()}</section>
+    <section class="hero">${S.isAdmin ? `<button class="herobtn" data-act="hero-edit">✎ تعديل الواجهة</button>` : ""}<div><div class="kick">${esc(s.kick)}</div><h1>${esc(s.name)}</h1><p>${esc(s.tagline)}</p><button class="btn gold" data-go="explore">اطلب الآن</button></div>${s.logo ? `<div class="logoart"><img src="${esc(s.logo)}" alt="${esc(s.name)}"></div>` : bowlSVG()}</section>
     ${s.notice ? `<div class="notice">${esc(s.notice)}</div>` : ""}
     <div class="h">الأقسام <small data-go="explore" style="cursor:pointer">عرض الكل</small></div>
-    <div class="cats">${cats.slice(0, 8).map(g => `<button class="ctile" data-act="goto-cat" data-id="${esc(g.c.id)}"><span class="ci">${esc(g.c.emoji || "🍽️")}</span>${esc(g.c.name)}</button>`).join("")}</div>
+    <div class="cats">${cats.slice(0, 8).map(g => `<button class="ctile" data-act="goto-cat" data-id="${esc(g.c.id)}"><span class="ci">${g.c.image ? `<img src="${esc(g.c.image)}" alt="" loading="lazy">` : esc(g.c.emoji || "🍽️")}</span>${esc(g.c.name)}</button>`).join("")}</div>
     ${pop.length ? `<div class="h">⭐ الأكثر طلبًا</div><div class="hs">${pop.map(pcHTML).join("")}</div>` : ""}
     ${(s.hours || s.address || s.phone || wa) ? `<div class="h">تواصل معنا</div><div class="card2 info">
       ${s.hours ? `<div class="irow"><span class="ii">${I(IC.clock, 20)}</span>${esc(s.hours)}</div>` : ""}
@@ -449,7 +454,7 @@ function pageHome() {
 function listHTML() {
   const g = groups(false);
   if (!g.length) return `<div class="empty"><div class="big">🔎</div><p>لا توجد نتائج</p></div>`;
-  return g.map(({ c, items }) => `<section class="sec" id="cat-${esc(c.id)}" data-id="${esc(c.id)}"><div class="sec-h"><span class="em">${esc(c.emoji || "🍽️")}</span><h2>${esc(c.name)}</h2><span class="n">${items.length} صنف</span></div>
+  return g.map(({ c, items }) => `<section class="sec" id="cat-${esc(c.id)}" data-id="${esc(c.id)}"><div class="sec-h"><span class="em">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : esc(c.emoji || "🍽️")}</span><h2>${esc(c.name)}</h2><span class="n">${items.length} صنف</span></div>
     <div class="list">${items.map(itemHTML).join("")}</div></section>`).join("");
 }
 function pageExplore() {
@@ -493,7 +498,7 @@ function orderHTML(o, admin) {
     <ul>${items.map(i => `<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${fmt((Number(i.price) || 0) * (Number(i.qty) || 0))}</span></li>`).join("")}</ul>
     ${o.note ? `<div class="meta">📝 ${esc(o.note)}</div>` : ""}
     <div class="tot"><span>الإجمالي</span><span>${fmt(o.total)}</span></div>
-    ${admin ? `<div class="sbtns">${["preparing", "ready", "done"].map(s => `<button class="btn small ${o.status === s ? "cur" : ""}" data-act="o-status" data-id="${o.id}" data-s="${s}">${esc(stLabel(o, s))}</button>`).join("")}${o.status !== "cancelled" ? `<button class="btn small out-danger" data-act="o-status" data-id="${o.id}" data-s="cancelled">إلغاء</button>` : ""}</div>`
+    ${admin ? `<div class="sbtns">${["preparing", "ready", "done"].map(s => `<button class="btn small ${o.status === s ? "cur" : ""}" data-act="o-status" data-id="${o.id}" data-s="${s}">${esc(stLabel(o, s))}</button>`).join("")}${o.status !== "cancelled" ? `<button class="btn small out-danger" data-act="o-status" data-id="${o.id}" data-s="cancelled">إلغاء</button>` : ""}<button class="btn small danger" data-act="o-del" data-id="${o.id}">🗑 مسح</button></div>`
       : (o.status === "new" ? `<div class="sbtns"><button class="btn small out-danger" data-act="o-cancel" data-id="${o.id}">إلغاء الطلب</button></div>` : "")}</div>`;
 }
 function pageOrders() {
@@ -563,6 +568,7 @@ function pageAdminOrders() {
   const list = S.ofilter === "active" ? all.filter(o => ["new", "preparing", "ready"].includes(o.status)) : all;
   return `<div class="page ${S.anim ? "anim" : ""}"><div class="ptitle">📦 الطلبات الواردة</div>
     <div class="seg"><button data-act="o-filter" data-id="active" class="${S.ofilter === "active" ? "on" : ""}">النشطة</button><button data-act="o-filter" data-id="all" class="${S.ofilter === "all" ? "on" : ""}">كل الطلبات</button></div>
+    ${all.some(o => ["done", "cancelled"].includes(o.status)) ? `<button class="btn small out-danger block" style="margin-bottom:12px;padding:9px" data-act="o-clear">🗑 مسح كل الطلبات المنتهية والملغية</button>` : ""}
     ${list.length ? list.map(o => orderHTML(o, true)).join("") : `<div class="empty"><div class="big">📭</div><p>لا توجد طلبات</p></div>`}</div>`;
 }
 
@@ -605,13 +611,14 @@ async function guard(fn) {
   try { await fn(); return true; }
   catch (e) { console.error(e); toast(e.code === "permission-denied" ? "لا تملك صلاحية (تأكد من نشر قواعد Firestore)" : "تعذّر التنفيذ: " + (e.code || e.message)); return false; }
 }
-async function fileToDataURL(file, max = 720) {
+async function fileToDataURL(file, max = 720, png = false) {
   const im = await new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = fr.result; }; fr.readAsDataURL(file); });
   const sc = Math.min(1, max / Math.max(im.width, im.height));
   const c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
   c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-  let q = 0.78, out = c.toDataURL("image/jpeg", q);
-  while (out.length > 700000 && q > 0.35) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+  let q = 0.78, out = png ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", q);
+  while (!png && out.length > 700000 && q > 0.35) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+  if (png && out.length > 700000 && max > 200) return fileToDataURL(file, Math.round(max * 0.7), true);
   return out;
 }
 
@@ -656,11 +663,42 @@ function openCatForm(id) {
   const c = id ? S.cats.find(x => x.id === id) : { name: "", emoji: "🍽️" };
   sheet(`<form id="f" class="form"><h2>${id ? "تعديل القسم" : "قسم جديد"}</h2>
     <label>اسم القسم<input name="name" required maxlength="60" value="${esc(c.name)}"></label>
-    <label>إيموجي<input name="emoji" maxlength="4" value="${esc(c.emoji || "")}"></label>
+    <label>إيموجي (يظهر عند عدم وجود صورة)<input name="emoji" maxlength="4" value="${esc(c.emoji || "")}"></label>
+    ${imgBoxHTML(c.image)}
     <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
+  const f0 = $("#f"), pick = imgPicker(f0, c.image, () => `<span class="emo">${esc(f0.emoji.value || "🍽️")}</span>`);
+  f0.emoji.addEventListener("input", pick.show);
   $("#f").onsubmit = async e => {
-    e.preventDefault(); const f = e.target, data = { name: f.name.value.trim(), emoji: f.emoji.value.trim() };
+    e.preventDefault(); const f = e.target, data = { name: f.name.value.trim(), emoji: f.emoji.value.trim(), image: pick.get() };
     const ok = await guard(async () => { if (id) await updateDoc(doc(db, COL_CATS, id), data); else await addDoc(collection(db, COL_CATS), { ...data, order: Math.max(-1, ...S.cats.map(x => x.order ?? 0)) + 1 }); });
+    if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
+  };
+}
+const imgBoxHTML = img => `<div class="imgbox"><div id="prev"></div><div class="imgbtns"><label class="btn small" style="margin:0">📷 رفع صورة<input type="file" id="file" accept="image/*" hidden></label>
+  <button type="button" class="btn small" id="rmimg">حذف الصورة</button></div><input name="imageUrl" placeholder="أو الصق رابط صورة https://…" value="${/^https?:/.test(img || "") ? esc(img) : ""}"></div>`;
+function imgPicker(f, initial, fallback, opts = {}) {
+  let img = initial || ""; const prev = $("#prev");
+  const show = () => { prev.innerHTML = img ? `<img src="${esc(img)}" alt="" ${opts.png ? 'style="object-fit:contain"' : ""}>` : fallback(); };
+  show();
+  f.imageUrl.addEventListener("input", () => { img = f.imageUrl.value.trim(); show(); });
+  $("#rmimg").onclick = () => { img = ""; f.imageUrl.value = ""; show(); };
+  $("#file").onchange = async e => { const file = e.target.files[0]; if (!file) return; try { img = await fileToDataURL(file, opts.max || 720, !!opts.png); f.imageUrl.value = ""; show(); } catch (err) { toast("تعذّر قراءة الصورة"); } };
+  return { get: () => img, show };
+}
+function openHeroForm() {
+  const s = S.settings;
+  sheet(`<form id="f" class="form"><h2>✎ تعديل واجهة المطعم</h2>
+    <label>اسم المطعم<input name="name" required maxlength="40" value="${esc(s.name)}"></label>
+    <label>السطر الصغير أعلى الاسم<input name="kick" maxlength="60" value="${esc(s.kick)}"></label>
+    <label>الجملة تحت الاسم (مثل: حمص • فول • فلافل)<input name="tagline" maxlength="120" value="${esc(s.tagline)}"></label>
+    <div style="font-weight:700;font-size:14px;margin-bottom:6px">لوغو المحل (يظهر مكان الصحن وفي أعلى الصفحة)</div>
+    ${imgBoxHTML(s.logo)}
+    <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
+  const f0 = $("#f"), pick = imgPicker(f0, s.logo, () => `<span class="emo">ح</span>`, { max: 360, png: true });
+  f0.onsubmit = async e => {
+    e.preventDefault();
+    const data = { name: f0.name.value.trim(), kick: f0.kick.value.trim(), tagline: f0.tagline.value.trim(), logo: pick.get() };
+    const ok = await guard(() => setDoc(doc(db, COL_SET, "main"), data, { merge: true }));
     if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
   };
 }
@@ -778,6 +816,10 @@ document.addEventListener("click", async e => {
     case "item-add": openItemForm(null, id); break;
     case "item-edit": openItemForm(id); break;
     case "o-filter": S.ofilter = id; renderView(false); break;
+    case "hero-edit": openHeroForm(); break;
+    case "o-del": if (confirm("مسح هذا الطلب نهائيًا؟")) guard(() => deleteDoc(doc(db, COL_ORDERS, id))).then(ok => ok && toast("تم مسح الطلب")); break;
+    case "o-clear": { const dead = S.allOrders.filter(o => ["done", "cancelled"].includes(o.status)); if (!dead.length) break;
+      if (confirm(`مسح ${dead.length} طلب منتهٍ أو ملغي نهائيًا؟`)) guard(async () => { const b = writeBatch(db); dead.forEach(o => b.delete(doc(db, COL_ORDERS, o.id))); await b.commit(); }).then(ok => ok && toast("تم المسح")); break; }
     case "o-status": guard(() => updateDoc(doc(db, COL_ORDERS, id), { status: t.dataset.s })); break;
     case "o-cancel": if (confirm("إلغاء هذا الطلب؟")) guard(() => updateDoc(doc(db, COL_ORDERS, id), { status: "cancelled" })); break;
   }
