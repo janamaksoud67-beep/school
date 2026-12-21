@@ -9,34 +9,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var p=JSON.parse(localStorage.getItem("hamwi_prefs")||"{}"),d=document.documentElement;if(p.lang==="en"){d.lang="en";d.dir="ltr"}if(p.theme==="dark"){d.setAttribute("data-theme","dark")}}catch(e){}</script>
 <style>
-:root{--olive:#26331a;--olive2:#3e5327;--cream:#fbf6ea;--paper:#fffdf8;--terra:#b8481f;--gold:#d4a13a;--gold2:#f2d48c;--ink:#2a2418;--muted:#857a63;--line:#eee3c9;--ok:#2f7d3b;--hdr:58px;--tab:70px;--shadow:0 6px 20px rgba(60,45,10,.08)}
+:root{--olive:#26331a;--olive2:#3e5327;--cream:#fbf6ea;--bg:#fbf6ea;--page:#e8dfc8;--paper:#fffdf8;--card:#fff;--soft:#efe6cf;--soft2:#e4dac0;--head:#26331a;--terra:#b8481f;--gold:#d4a13a;--gold2:#f2d48c;--ink:#2a2418;--muted:#857a63;--line:#eee3c9;--ok:#2f7d3b;--hdr:58px;--tab:70px;--shadow:0 6px 20px rgba(60,45,10,.08);--hbg:rgba(251,246,234,.93)}
+html[data-theme=dark]{--olive:#3b5025;--olive2:#54702f;--bg:#13150f;--page:#0b0c08;--paper:#1c1f16;--card:#23271b;--soft:#2c3122;--soft2:#3a4030;--head:#e3edcf;--terra:#e2764f;--ink:#f1ead8;--muted:#a79d86;--line:#31362a;--shadow:0 6px 20px rgba(0,0,0,.35);--hbg:rgba(19,21,15,.93)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:'Cairo',system-ui,sans-serif;background:#e8dfc8;color:var(--ink);line-height:1.6}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.6}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 svg{display:block}
-.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;padding-bottom:calc(var(--tab) + 30px + env(safe-area-inset-bottom));box-shadow:0 0 40px rgba(0,0,0,.12)}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(var(--tab) + 30px + env(safe-area-inset-bottom));box-shadow:0 0 40px rgba(0,0,0,.12)}
 
 /* header */
-#hdr{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:rgba(251,246,234,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi','Cairo',sans-serif;font-size:22px;color:var(--olive)}
+#hdr{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:var(--hbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi','Cairo',sans-serif;font-size:22px;color:var(--head)}
 .logo{width:36px;height:36px;border-radius:50%;background:var(--olive);color:var(--gold2);display:grid;place-items:center;font-size:22px;border:2px solid var(--gold);line-height:1;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:cover;background:var(--cream)}
 .hbtns{display:flex;align-items:center;gap:8px}
 .adminpill{background:var(--gold);color:var(--olive);font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px}
-.cbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--olive)}
+.cbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--head)}
 .dot{position:absolute;top:-4px;left:-4px;background:var(--terra);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 
 /* tabs */
-#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:60;display:flex;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(40,30,5,.12);padding:8px 6px calc(8px + env(safe-area-inset-bottom));height:calc(var(--tab) + env(safe-area-inset-bottom))}
+#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;z-index:60;display:flex;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(40,30,5,.12);padding:8px 6px calc(8px + env(safe-area-inset-bottom));height:calc(var(--tab) + env(safe-area-inset-bottom))}
 .tab{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;color:var(--muted);font-size:11.5px;font-weight:700;position:relative}
 .tab .ico{position:relative;display:grid;place-items:center;width:44px;height:30px;border-radius:99px;transition:.2s}
-.tab.on{color:var(--olive)}
-.tab.on .ico{background:var(--gold2)}
-.tab.cart .ico{background:var(--olive);color:var(--gold2);width:56px;height:56px;border-radius:50%;margin-top:-30px;border:5px solid var(--cream);box-shadow:0 6px 16px rgba(38,51,26,.4)}
+.tab.on{color:var(--head)}
+.tab.on .ico{background:var(--gold2);color:var(--olive)}
+.tab.cart .ico{background:var(--olive);color:var(--gold2);width:56px;height:56px;border-radius:50%;margin-top:-30px;border:5px solid var(--bg);box-shadow:0 6px 16px rgba(38,51,26,.4)}
 .tab.cart.on .ico{background:var(--olive2)}
 .tab .dot{top:-2px;left:-2px}
 .tab.cart .dot{top:-4px;left:-4px;border:2px solid #fff}
@@ -51,11 +53,11 @@ svg{display:block}
 .page{padding:6px 14px 10px}
 .page.anim{animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ptitle{font-size:26px;font-weight:800;color:var(--olive);margin:14px 0 10px}
-.h{font-size:19px;font-weight:800;color:var(--olive);margin:22px 0 10px;display:flex;align-items:center;justify-content:space-between}
+.ptitle{font-size:26px;font-weight:800;color:var(--head);margin:14px 0 10px}
+.h{font-size:19px;font-weight:800;color:var(--head);margin:22px 0 10px;display:flex;align-items:center;justify-content:space-between}
 .h small{font-size:13px;color:var(--muted);font-weight:600}
 .muted{color:var(--muted)}.center{text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;transition:transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;transition:transform .1s}
 .btn:active{transform:scale(.96)}
 .btn.primary{background:var(--olive);color:var(--cream);border-color:var(--olive)}
 .btn.gold{background:var(--gold);color:var(--olive);border-color:var(--gold)}
@@ -68,7 +70,7 @@ svg{display:block}
 .empty .big{font-size:60px}
 .empty p{font-size:18px;font-weight:700;margin:6px 0 14px}
 .linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px}
-.seedbox{background:#fff3d1;color:#5a4300;padding:12px 14px;border-radius:16px;text-align:center;font-size:14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.seedbox{background:var(--card)3d1;color:#5a4300;padding:12px 14px;border-radius:16px;text-align:center;font-size:14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;margin:12px 0;padding:24px 18px;border-radius:30px;color:var(--cream);position:relative;overflow:hidden;
@@ -79,15 +81,15 @@ svg{display:block}
 .bowl{width:118%;margin-inline-start:-18%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transform:rotate(-8deg)}
 .logoart{width:100%;max-width:150px;justify-self:center;aspect-ratio:1;border-radius:50%;background:var(--cream);border:4px solid var(--gold);overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center}
 .logoart img{width:100%;height:100%;object-fit:contain}
-.herobtn{position:absolute;top:10px;left:10px;z-index:3;background:var(--gold);color:var(--olive);border:none;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.herobtn{position:absolute;top:10px;inset-inline-end:10px;z-index:3;background:var(--gold);color:var(--olive);border:none;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .notice{background:var(--gold2);color:var(--olive);text-align:center;font-weight:700;padding:10px 14px;margin-bottom:12px;border-radius:16px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ctile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:12.5px;line-height:1.3;text-align:center;box-shadow:var(--shadow)}
+.ctile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:12.5px;line-height:1.3;text-align:center;box-shadow:var(--shadow)}
 .ctile .ci{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center;font-size:28px;overflow:hidden}
 .ci img,.em img{width:100%;height:100%;object-fit:cover;display:block}
 .hs{display:flex;gap:12px;overflow-x:auto;margin:0 -14px;padding:4px 14px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hs::-webkit-scrollbar{display:none}
-.pc{flex:0 0 156px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pc{flex:0 0 156px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .pc .media{flex:0 0 112px;height:112px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f9ecc9,var(--gold2));display:grid;place-items:center}
 .pc .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc .b{padding:9px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -98,17 +100,17 @@ svg{display:block}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
 /* explore */
-.sbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 16px;margin:12px 0 4px;color:var(--muted)}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 16px;margin:12px 0 4px;color:var(--muted)}
 .sbox input{flex:1;border:none;outline:none;background:none;padding:12px 0;color:var(--ink)}
-.chipsbar{position:sticky;top:var(--hdr);z-index:20;background:rgba(251,246,234,.95);backdrop-filter:blur(8px);margin:0 -14px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.chipsbar{position:sticky;top:var(--hdr);z-index:20;background:var(--hbg);backdrop-filter:blur(8px);margin:0 -14px;padding:8px 14px;border-bottom:1px solid var(--line)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.chip{flex:0 0 auto;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
 .chip.on{background:var(--olive);color:var(--cream);border-color:var(--olive)}
 .sec{scroll-margin-top:calc(var(--hdr) + 64px);margin-top:20px}
 .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sec-h .em{width:38px;height:38px;border-radius:12px;background:var(--gold2);display:grid;place-items:center;font-size:22px;overflow:hidden}
-.sec-h h2{font-size:21px;font-weight:800;color:var(--olive)}
+.sec-h h2{font-size:21px;font-weight:800;color:var(--head)}
 .sec-h span.n{color:var(--muted);font-size:13px;font-weight:600;margin-inline-start:auto}
 .list{display:flex;flex-direction:column;gap:10px}
 .item{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:var(--shadow);position:relative}
@@ -127,20 +129,20 @@ svg{display:block}
 .step b{min-width:22px;text-align:center}
 .soldout{font-size:12px;color:var(--terra);font-weight:700}
 .item.off{opacity:.6}.item.off .thumb{filter:grayscale(1)}
-.ed{position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--olive);border:none;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.ed{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--olive);border:none;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
 
 /* cart */
 .cl{display:flex;align-items:center;gap:12px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;margin-bottom:10px}
 .cl .thumb{flex-basis:60px;height:60px;border-radius:14px}.cl .emo{font-size:30px}
 .cl .n{flex:1;min-width:0;font-weight:700;line-height:1.3}.cl .s{color:var(--muted);font-size:13px}
-.seg{display:flex;background:#efe6cf;border-radius:99px;padding:4px;margin-bottom:12px}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;border:none;background:none;padding:9px;border-radius:99px;font-weight:800;color:var(--muted)}
 .seg button.on{background:var(--olive);color:var(--cream)}
 .sum{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:6px 0 12px}
 
 /* forms */
 .form label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
-.form input:not([type=checkbox]):not([type=file]),.form textarea,.form select{display:block;width:100%;margin-top:4px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.form input:not([type=checkbox]):not([type=file]),.form textarea,.form select{display:block;width:100%;margin-top:4px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card);outline:none}
 .form input:focus,.form textarea:focus,.form select:focus{border-color:var(--gold)}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form .chk{display:flex;align-items:center;gap:8px;font-weight:600}
@@ -155,7 +157,7 @@ svg{display:block}
 .ord{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
 .ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ord .code{font-weight:800;font-size:17px}
-.st{padding:2px 12px;border-radius:99px;font-size:12.5px;font-weight:800;background:#efe6cf;color:var(--olive)}
+.st{padding:2px 12px;border-radius:99px;font-size:12.5px;font-weight:800;background:var(--soft);color:var(--head)}
 .st.new{background:#ffe3cf;color:var(--terra)}.st.done{background:#dcf1de;color:var(--ok)}.st.cancelled{background:#eee;color:#777}
 .ord .meta{color:var(--muted);font-size:12.5px}
 .ord ul{list-style:none;margin:8px 0;font-size:14px}
@@ -163,10 +165,10 @@ svg{display:block}
 .ord .tot{display:flex;justify-content:space-between;font-weight:800;border-top:1px dashed var(--line);padding-top:8px}
 .prog{display:flex;margin:12px 0 4px}
 .prog span{flex:1;text-align:center;font-size:11px;color:var(--muted);font-weight:700;position:relative}
-.prog span i{display:block;width:14px;height:14px;border-radius:50%;background:#e4dac0;margin:0 auto 4px;position:relative;z-index:1}
-.prog span::before{content:"";position:absolute;top:6px;right:50%;width:100%;height:3px;background:#e4dac0}
+.prog span i{display:block;width:14px;height:14px;border-radius:50%;background:var(--soft2);margin:0 auto 4px;position:relative;z-index:1}
+.prog span::before{content:"";position:absolute;top:6px;right:50%;width:100%;height:3px;background:var(--soft2)}
 .prog span:first-child::before{display:none}
-.prog span.on{color:var(--olive)}.prog span.on i,.prog span.on::before{background:var(--gold)}
+.prog span.on{color:var(--head)}.prog span.on i,.prog span.on::before{background:var(--gold)}
 .sbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .sbtns .btn.cur{background:var(--olive);color:var(--cream)}
 
@@ -175,18 +177,18 @@ svg{display:block}
 .av{width:60px;height:60px;border-radius:50%;background:var(--olive);color:var(--gold2);display:grid;place-items:center;font-size:28px;font-weight:800;border:3px solid var(--gold)}
 .adminbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .abtn{background:var(--olive);color:var(--cream);border:none;border-radius:20px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;position:relative}
-.abtn.alt{background:#fff;color:var(--olive);border:1px solid var(--line)}
+.abtn.alt{background:var(--card);color:var(--head);border:1px solid var(--line)}
 .abtn .dot{top:8px;left:8px}
 
 /* manage */
 .mcat{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:12px;margin-bottom:14px}
 .mhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.mhead h3{font-size:18px;font-weight:800;color:var(--olive);flex:1}
+.mhead h3{font-size:18px;font-weight:800;color:var(--head);flex:1}
 .mrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .mrow .thumb{flex-basis:44px;height:44px;border-radius:12px}.mrow .emo{font-size:22px}
 .mrow .nm{flex:1;min-width:0;font-weight:700;font-size:14.5px;line-height:1.3}
-.pin{width:74px;padding:6px 8px;border:1px solid var(--gold);border-radius:10px;text-align:center;font-weight:800;background:#fff}
-.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--olive)}
+.pin{width:74px;padding:6px 8px;border:1px solid var(--gold);border-radius:10px;text-align:center;font-weight:800;background:var(--card)}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--head)}
 .ib.red{color:var(--terra)}
 .sw{position:relative;width:42px;height:24px;flex:0 0 auto}
 .sw input{display:none}
@@ -200,11 +202,33 @@ svg{display:block}
 .sheet{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @media(min-width:700px){#overlay{align-items:center}.sheet{border-radius:26px}}
-.sheet h2{font-size:22px;color:var(--olive);margin-bottom:12px}
+.sheet h2{font-size:22px;color:var(--head);margin-bottom:12px}
 .success{text-align:center}.success .ok{width:76px;height:76px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 10px}
 .success .btn{margin-top:10px;width:100%}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);background:#222;color:#fff;padding:10px 18px;border-radius:99px;z-index:200;transition:transform .25s;font-size:14px;max-width:90vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}
+html[dir=rtl] .prog span::before{left:50%;right:auto}
+html[dir=ltr] .prog span::before{right:50%;left:auto}
+#pop{direction:ltr;scroll-snap-type:none}
+html[dir=rtl] #pop .pc{direction:rtl}
+.banner{position:relative;border-radius:24px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow);aspect-ratio:16/8;background:var(--olive)}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner .bt{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;color:#fff;font-weight:800;font-size:19px;line-height:1.35;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.addbanner{display:block;width:100%;border:2px dashed var(--gold);background:none;border-radius:18px;padding:12px;color:var(--head);font-weight:700;margin-bottom:12px}
+.locok{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#dcf1de;color:#1f5a2a;border-radius:14px;padding:8px 12px;margin-bottom:10px;font-weight:700;font-size:14px}
+#mapov{position:fixed;inset:0;z-index:150;background:var(--bg);display:none;flex-direction:column}
+#mapov.open{display:flex}
+.mtop{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:800;color:var(--head);font-size:18px}
+.msearch{position:relative;padding:0 12px 8px;z-index:5}
+.msearch input{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);outline:none}
+#msres{position:absolute;left:12px;right:12px;top:50px;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);z-index:2000}
+#msres button{display:block;width:100%;text-align:start;padding:10px 14px;background:none;border:none;border-bottom:1px solid var(--line);font-size:14px}
+.mwrap{position:relative;flex:1;min-height:200px}
+#map{position:absolute;inset:0;direction:ltr}
+.mpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:1000;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.mloc{position:absolute;bottom:14px;inset-inline-start:12px;z-index:1000;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--head);box-shadow:var(--shadow);display:grid;place-items:center}
+.mbot{padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.maddr{font-weight:700;margin-bottom:10px;min-height:26px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -216,6 +240,7 @@ svg{display:block}
 <div id="mini" class="mini"></div>
 <div id="fab"></div>
 <div id="overlay"></div>
+<div id="mapov"></div>
 <div id="toast"></div>
 
 <script type="module">
@@ -267,7 +292,7 @@ const IC = {
 };
 
 /* ============ Default data ============ */
-const DEFAULT_SETTINGS = { name: "الحموي", kick: "✦ أهلاً بكم ✦", logo: "", tagline: "حمص • فول • مسبحة • فلافل — على أصولها", whatsapp: "", phone: "", address: "", hours: "", currency: "$", notice: "" };
+const DEFAULT_SETTINGS = { name: "الحموي", kick: "✦ أهلاً بكم ✦", logo: "", noticeImg: "", tagline: "حمص • فول • مسبحة • فلافل — على أصولها", whatsapp: "", phone: "", address: "", hours: "", currency: "$", notice: "" };
 const DEFAULT_CATS = [
   { id: "hummus", name: "الحمص", emoji: "🥣" }, { id: "ful", name: "الفول", emoji: "🫘" },
   { id: "musabbaha", name: "المسبحة والفتة", emoji: "🍲" }, { id: "appetizers", name: "المقبلات والسلطات", emoji: "🥗" },
@@ -331,6 +356,7 @@ const digits = s => String(s || "").replace(/\D/g, "");
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), "ar");
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const PREFS = lsGet("hamwi_prefs", {});
 
 const R = { cats: [], items: [], settings: {} };
 const S = { cats: [], items: [], settings: { ...DEFAULT_SETTINGS }, usingDefaults: true, loaded: false,
@@ -338,11 +364,103 @@ const S = { cats: [], items: [], settings: { ...DEFAULT_SETTINGS }, usingDefault
   authTab: "login", ofilter: "active",
   cart: lsGet("hamwi_cart", {}), cust: lsGet("hamwi_cust", { name: "", phone: "", address: "", note: "", type: "delivery" }) };
 
+S.lang = PREFS.lang === "en" ? "en" : "ar"; S.theme = PREFS.theme === "dark" ? "dark" : "light";
+const EN_CATS = { hummus: "Hummus", ful: "Ful Medames", musabbaha: "Musabbaha & Fatteh", appetizers: "Mezze & Salads", falafel: "Falafel & Sandwiches", breakfast: "Breakfast", drinks: "Drinks", extras: "Extras" };
+const EN_DEF = [
+  ["Hummus with Tahini","Smooth hummus with tahini, olive oil and lemon"],["Hummus with Olive Oil","Mashed hummus with extra-virgin olive oil and paprika"],
+  ["Hummus with Meat","Tahini hummus topped with sautéed minced meat and pine nuts"],["Hummus with Pine Nuts & Ghee","Country ghee and crunchy pine nuts over hummus"],
+  ["Spicy Hummus","With red chili, garlic and cumin"],["Beiruti Hummus","With parsley, garlic and lemon"],["Hummus with Shawarma","Tahini hummus with chicken shawarma"],
+  ["Ful Medames with Oil","Fava beans with olive oil, cumin and lemon"],["Ful with Tahini","Fava beans with smooth tahini"],["Ful with Chickpeas","Fava beans with whole chickpeas"],
+  ["Ful with Garlic & Lemon","Crushed garlic and fresh lemon juice"],["Ful with Tomato","Tomato, onion, parsley and olive oil"],["Ful with Sausage","Fava beans with sautéed sausage"],
+  ["Musabbaha","Warm whole chickpeas with tahini, cumin and oil"],["Hummus Fatteh","Toasted bread with hummus, yogurt, garlic and pine nuts"],["Ful Fatteh","Toasted bread with fava beans, yogurt and garlic"],
+  ["Eggplant Fatteh","Fried eggplant with yogurt, toasted bread and pomegranate"],["Moutabal","Smoked eggplant with tahini and yogurt"],["Baba Ghanoush","Smoked eggplant with tomato and pomegranate"],
+  ["Tabbouleh","Parsley, tomato, bulgur and lemon"],["Fattoush","Fresh vegetables, crispy bread and pomegranate molasses"],["Labneh with Olive Oil","Strained yogurt with olive oil and mint"],
+  ["Stuffed Grape Leaves","Rice-stuffed grape leaves with tomato"],["Mixed Pickles","Cucumber, beetroot, olives and pepper"],
+  ["Falafel (5 pieces)","Crispy falafel with tahini and vegetables"],["Falafel Sandwich","Falafel, tahini, tomato and pickles"],["Hummus Sandwich","Hummus with pickles and cucumber"],
+  ["Ful Sandwich","Fava beans with tomato and mint"],["Labneh & Olive Sandwich","Labneh, olives, cucumber and mint"],
+  ["Eggs with Sausage","Fried eggs with sausage and bread"],["Parsley Omelette","Egg omelette with parsley and onion"],["Sunny-side Up Eggs","Two eggs with olive oil"],
+  ["Shakshuka","Eggs in tomato and pepper sauce"],["Cheese & Olive Plate","Cheese, olives, vegetables and thyme"],
+  ["Tea","A hot glass of tea"],["Arabic Coffee","Arabic coffee with cardamom"],["Nescafé","Hot Nescafé"],["Ayran","Refreshing cold yogurt drink"],
+  ["Fresh Orange Juice","Natural juice"],["Lemonade","Lemon and mint"],["Soft Drink","Cold can"],["Water","Bottle of water"],
+  ["Extra Arabic Bread",""],["Pickles Plate",""],["Extra Tahini",""],["Extra Olive Oil",""],["Extra Pine Nuts",""]
+];
+const EN_ITEMS = {}; DEFAULT_ITEMS.forEach((d, i) => { EN_ITEMS[d[1]] = EN_DEF[i]; });
+const isEn = () => S.lang === "en";
+const tCat = c => isEn() ? (c.nameEn || EN_CATS[c.id] || c.name) : c.name;
+const tName = it => isEn() ? (it.nameEn || (EN_ITEMS[it.name] || [])[0] || it.name) : it.name;
+const tDesc = it => isEn() ? (it.descEn || ((EN_ITEMS[it.name] || [])[1] ?? it.desc)) : it.desc;
+const nmAr = n => isEn() ? ((EN_ITEMS[n] || [])[0] || n) : n;
+const sv = k => (isEn() && S.settings[k + "En"]) ? S.settings[k + "En"] : S.settings[k];
+
+/* ---- UI translation (Arabic -> English) ---- */
+const EN = {
+  "الرئيسية":"Home","استكشف":"Explore","السلة":"Cart","طلباتي":"My orders","حسابي":"Account","مدير":"Admin",
+  "زيادة":"Increase","إنقاص":"Decrease","تعديل":"Edit","إضافة صنف":"Add item","أعلى":"Up","أسفل":"Down","تعديل القسم":"Edit category","حذف القسم":"Delete category","إغلاق":"Close","موقعي الحالي":"My location",
+  "أهلاً بكم":"Welcome","الحموي":"Al-Hamwi","حمص • فول • مسبحة • فلافل — على أصولها":"Hummus • Ful • Musabbaha • Falafel — the authentic way",
+  "اطلب الآن":"Order now","عرض السلة":"View cart","لا توجد طلبات":"No orders","الأقسام":"Categories","عرض الكل":"View all","الأكثر طلبًا":"Most popular","تواصل معنا":"Contact us","اتصل بنا":"Call us","واتساب":"WhatsApp","الاتجاهات":"Directions",
+  "أضف رقم واتساب وساعات العمل والعنوان من «حسابي ← معلومات المطعم» لتظهر هنا":"Add WhatsApp, hours and address from “Account ← Restaurant info” to show them here",
+  "إضافة إعلان أو عرض خاص":"Add an announcement or special offer",
+  "ابحث عن حمص، فول، فلافل":"Search hummus, ful, falafel","لا توجد نتائج":"No results","صنف":"items","أضف":"Add","غير متوفر حاليًا":"Currently unavailable","جارٍ تحميل المنيو":"Loading menu","جارٍ التحميل":"Loading",
+  "المنيو الحالي تجريبي وغير محفوظ. احفظه لتبدأ التعديل وإضافة أصنافك":"The current menu is a sample and isn't saved yet. Save it to start editing and adding your items",
+  "حفظ المنيو في قاعدة البيانات":"Save menu to database",
+  "سلة الطلب":"Your order","السلة فارغة":"Your cart is empty","تصفح المنيو":"Browse menu","توصيل":"Delivery","استلام من المطعم":"Pickup","الاسم":"Name","اسمك":"Your name","رقم الهاتف":"Phone number",
+  "عنوان التوصيل":"Delivery address","المدينة، الشارع، البناية":"City, street, building","ملاحظات على الطلب":"Order notes","مثال: بدون ثوم":"e.g. no garlic","الإجمالي":"Total",
+  "تأكيد الطلب":"Place order","سجّل الدخول لتأكيد الطلب":"Sign in to place your order","أرسل عبر واتساب مباشرة":"Send via WhatsApp","إفراغ السلة":"Clear cart",
+  "حدّد موقعك على الخريطة":"Pin your location on the map","تم تحديد موقعك على الخريطة":"Location pinned on the map","عرض":"View","تغيير":"Change",
+  "سجّل الدخول لمتابعة طلباتك":"Sign in to track your orders","تسجيل الدخول":"Sign in","لا توجد طلبات بعد":"No orders yet","طلب":"Order","جديد":"New","قيد التحضير":"Preparing","جاهز":"Ready","مكتمل":"Completed","ملغي":"Cancelled","جاهز للاستلام":"Ready for pickup","في الطريق":"On the way","إلغاء الطلب":"Cancel order",
+  "دخول":"Sign in","حساب جديد":"New account","البريد الإلكتروني":"Email","كلمة المرور":"Password","نسيت كلمة المرور؟":"Forgot password?","كلمة المرور (6 أحرف على الأقل":"Password (at least 6 characters","إنشاء حساب":"Create account",
+  "بحسابك تتابع طلباتك وتحفظ عنوانك لطلبات أسرع":"With an account you can track your orders and save your address for faster checkout",
+  "لوحة الإدارة":"Admin panel","إدارة المنيو":"Manage menu","إضافة وتعديل الأصناف والأسعار":"Add and edit items and prices","الطلبات الواردة":"Incoming orders","متابعة الطلبات وتحديث حالتها":"Track orders and update their status","إضافة صنف جديد":"Add new item","معلومات المطعم":"Restaurant info",
+  "بياناتي":"My details","حفظ البيانات":"Save details","تسجيل الخروج":"Sign out","المظهر":"Appearance","فاتح":"Light","داكن":"Dark","اللغة":"Language","المظهر واللغة":"Appearance & language",
+  "هذه الصفحة للإدارة فقط":"This page is for admin only",
+  "تم استلام طلبك":"Your order has been received","رقم الطلب":"Order number","سنبدأ بتحضيره فورًا. تابع حالته من تبويب طلباتي":"We'll start preparing it right away. Track it from the My orders tab","إرسال نسخة عبر واتساب":"Send a copy via WhatsApp","متابعة طلباتي":"View my orders",
+  "حفظ":"Save","إلغاء":"Cancel","حذف":"Delete","مسح":"Delete","نفد":"Sold out","متوفر":"Available",
+  "تم الحفظ":"Saved","تم الحذف":"Deleted","تعذّر قراءة الصورة":"Couldn't read the image","لا تملك صلاحية (تأكد من نشر القواعد":"Permission denied (make sure the rules are published","تعذّر التنفيذ":"Action failed",
+  "البريد أو كلمة المرور غير صحيحة":"Incorrect email or password","كلمة المرور غير صحيحة":"Incorrect password","لا يوجد حساب بهذا البريد":"No account with this email","هذا البريد مسجّل مسبقًا، سجّل الدخول":"This email is already registered, please sign in",
+  "كلمة المرور ضعيفة (6 أحرف على الأقل":"Weak password (at least 6 characters","البريد الإلكتروني غير صالح":"Invalid email address","محاولات كثيرة، حاول لاحقًا":"Too many attempts, try again later","تحقق من اتصال الإنترنت":"Check your internet connection","تسجيل الدخول بالبريد غير مفعّل في المشروع":"Email sign-in isn't enabled for this project",
+  "تعذّر الدخول":"Couldn't sign in","تعذّر إنشاء الحساب":"Couldn't create the account","تم إرسال رابط إعادة التعيين إلى بريدك":"Password reset link sent to your email","اكتب بريدك أولًا ثم اضغط نسيت كلمة المرور":"Type your email first, then tap Forgot password",
+  "أهلاً بك":"Welcome back","تم تسجيل الخروج":"Signed out","تم إنشاء حسابك":"Account created","تم حفظ بياناتك":"Details saved","وصل طلب جديد":"New order received","تم مسح الطلب":"Order deleted","تم المسح":"Cleared","سعر غير صالح":"Invalid price","تم تحديث السعر":"Price updated",
+  "تم حفظ المنيو ✓ يمكنك الآن التعديل":"Menu saved ✓ you can edit it now","احفظ المنيو الافتراضي أولًا (زر حفظ المنيو في قاعدة البيانات":"Save the default menu first (use the Save menu to database button","احفظ المنيو الافتراضي أولًا":"Save the default menu first",
+  "سجّل الدخول أولًا لتأكيد الطلب وتتبّعه":"Sign in first to place and track your order","اكتب اسمك":"Please enter your name","اكتب رقم هاتفك":"Please enter your phone number","اكتب عنوان التوصيل أو حدّد موقعك على الخريطة":"Enter a delivery address or pin your location on the map",
+  "رقم واتساب المطعم غير مُعدّ بعد":"The restaurant's WhatsApp number isn't set yet",
+  "المتصفح لا يدعم تحديد الموقع":"Your browser doesn't support location","تعذّر تحديد موقعك، فعّل خدمة الموقع أو ابحث يدويًا":"Couldn't get your location. Turn on location services or search manually","تعذّر تحميل الخريطة، تحقق من الإنترنت":"Couldn't load the map. Check your internet connection",
+  "قرّب الخريطة أكثر لتحديد موقعك بدقة":"Zoom in more to pin your location accurately","قرّب الخريطة واسحبها لتضع الدبوس على موقعك":"Zoom in and drag the map to place the pin on your location","جارٍ تحديد العنوان":"Finding the address","تم اختيار الموقع":"Location selected",
+  "حرّك الخريطة لتضع الدبوس على موقعك بدقة":"Move the map to place the pin exactly on your location","ابحث عن منطقة أو شارع":"Search for an area or street","موقع التوصيل":"Delivery location","تأكيد الموقع":"Confirm location","موقع المطعم":"Restaurant location","تأكيد موقع المطعم":"Confirm restaurant location",
+  "إلغاء هذا الطلب؟":"Cancel this order?","مسح هذا الطلب نهائيًا؟":"Delete this order permanently?","حفظ المنيو الافتراضي في قاعدة البيانات؟":"Save the default menu to the database?"
+};
+const EN_PAT = [
+  [/^حذف «(.*)»؟$/, "Delete “$1”?"],
+  [/^حذف قسم «(.*)» مع (\d+) صنف؟ لا يمكن التراجع$/, "Delete category “$1” with $2 items? This can't be undone"],
+  [/^مسح (\d+) طلب منتهٍ أو ملغي نهائيًا؟$/, "Permanently delete $1 completed or cancelled orders?"]
+];
+const AR_RE = /[\u0600-\u06FF]/, SPLIT_RE = /^([^\u0600-\u06FF]*)([\u0600-\u06FF][\s\S]*[\u0600-\u06FF]|[\u0600-\u06FF])([^\u0600-\u06FF]*)$/;
+function tr(str) {
+  if (S.lang !== "en" || !str || !AR_RE.test(str)) return str;
+  const m = str.match(SPLIT_RE); if (!m) return str;
+  const core = m[2].replace(/\s+/g, " ").trim();
+  let en = EN[core];
+  if (en === undefined) for (const [re, rep] of EN_PAT) if (re.test(core)) { en = core.replace(re, rep); break; }
+  return en === undefined ? str : m[1] + en + m[3];
+}
+const _confirm = window.confirm.bind(window); window.confirm = m => _confirm(tr(m));
+const SKIP_TAG = /^(SCRIPT|STYLE|TEXTAREA)$/;
+function trAttrs(n) { ["placeholder", "aria-label"].forEach(a => { if (n.hasAttribute && n.hasAttribute(a)) { const v = n.getAttribute(a), t = tr(v); if (t !== v) n.setAttribute(a, t); } }); }
+function trNode(n) {
+  if (n.nodeType === 3) { const p = n.parentNode; if (p && SKIP_TAG.test(p.nodeName)) return; const v = n.nodeValue, t = tr(v); if (t !== v) n.nodeValue = t; }
+  else if (n.nodeType === 1 && !SKIP_TAG.test(n.nodeName)) { trAttrs(n); n.childNodes.forEach(trNode); }
+}
+function applyPrefs() {
+  const d = document.documentElement; d.lang = S.lang; d.dir = S.lang === "en" ? "ltr" : "rtl";
+  if (S.theme === "dark") d.setAttribute("data-theme", "dark"); else d.removeAttribute("data-theme");
+  const m = document.querySelector("meta[name=theme-color]"); if (m) m.content = S.theme === "dark" ? "#13150f" : "#26331a";
+  document.title = `${sv("name")} — ${isEn() ? "Menu" : "المنيو"}`;
+  lsSet("hamwi_prefs", { lang: S.lang, theme: S.theme });
+}
 const money = n => { const c = S.settings.currency || "$", v = (Math.round((Number(n) || 0) * 100) / 100).toString(); return c === "$" ? `$${v}` : `${v} ${c}`; };
 const fmt = n => `<bdi>${esc(money(n))}</bdi>`;
 const canEdit = () => S.isAdmin && !S.usingDefaults;
 const ms = o => (o.createdAt && o.createdAt.toMillis) ? o.createdAt.toMillis() : Date.now();
-const fdate = o => { try { return new Date(ms(o)).toLocaleString("ar-u-nu-latn", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return new Date(ms(o)).toLocaleString(); } };
+const fdate = o => { try { return new Date(ms(o)).toLocaleString(S.lang === "en" ? "en-GB" : "ar-u-nu-latn", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return new Date(ms(o)).toLocaleString(); } };
 
 let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200); }
@@ -355,7 +473,7 @@ function recompute() {
     S.items = DEFAULT_ITEMS.map((d, i) => ({ id: "d" + i, categoryId: d[0], name: d[1], desc: d[2], price: d[3], emoji: d[4], popular: !!d[5], available: true, image: "", order: i }));
   }
   S.settings = { ...DEFAULT_SETTINGS, ...R.settings };
-  document.title = `${S.settings.name} — المنيو`;
+  applyPrefs();
   render();
 }
 
@@ -393,21 +511,21 @@ function bowlSVG() {
 
 function itemHTML(it) {
   const off = it.available === false;
-  const thumb = it.image ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">` : `<span class="emo">${esc(it.emoji || "🍽️")}</span>`;
+  const thumb = it.image ? `<img src="${esc(it.image)}" alt="${esc(tName(it))}" loading="lazy">` : `<span class="emo">${esc(it.emoji || "🍽️")}</span>`;
   return `<article class="item ${off ? "off" : ""}" data-card="${it.id}" data-kind="item">${canEdit() ? `<button class="ed" data-act="item-edit" data-id="${it.id}" aria-label="تعديل">${I(IC.edit, 16)}</button>` : ""}
     <div class="thumb">${thumb}${it.popular ? `<span class="badge">⭐ الأكثر طلبًا</span>` : ""}</div>
-    <div class="body"><h3>${esc(it.name)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}<div class="row"><span class="price">${fmt(it.price)}</span>${ctl(it)}</div></div></article>`;
+    <div class="body"><h3>${esc(tName(it))}</h3>${tDesc(it) ? `<p>${esc(tDesc(it))}</p>` : ""}<div class="row"><span class="price">${fmt(it.price)}</span>${ctl(it)}</div></div></article>`;
 }
 function pcHTML(it) {
   const thumb = it.image ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">` : `<span class="emo" style="font-size:56px">${esc(it.emoji || "🍽️")}</span>`;
-  return `<div class="pc" data-card="${it.id}" data-kind="pc"><div class="media">${thumb}</div><div class="b"><h4>${esc(it.name)}</h4><div class="row" style="padding:0"><span class="price" style="font-size:15px">${fmt(it.price)}</span>${ctl(it)}</div></div></div>`;
+  return `<div class="pc" data-card="${it.id}" data-kind="pc"><div class="media">${thumb}</div><div class="b"><h4>${esc(tName(it))}</h4><div class="row" style="padding:0"><span class="price" style="font-size:15px">${fmt(it.price)}</span>${ctl(it)}</div></div></div>`;
 }
 
 function groups(includeEmpty) {
   const q = S.q.trim().toLowerCase();
   return [...S.cats].sort(byOrder).map(c => {
     let items = S.items.filter(i => i.categoryId === c.id).sort(byOrder);
-    if (q) items = items.filter(i => (i.name + " " + (i.desc || "")).toLowerCase().includes(q));
+    if (q) items = items.filter(i => (i.name + " " + (i.desc || "") + " " + tName(i) + " " + (tDesc(i) || "")).toLowerCase().includes(q));
     return { c, items };
   }).filter(g => includeEmpty || g.items.length);
 }
@@ -415,7 +533,7 @@ function groups(includeEmpty) {
 /* ============ Header / tabs / mini ============ */
 function renderHeader() {
   const n = cartCount();
-  $("#hdr").innerHTML = `<a class="brand" href="#/home"><span class="logo">${S.settings.logo ? `<img src="${esc(S.settings.logo)}" alt="">` : "ح"}</span><span>${esc(S.settings.name)}</span></a>
+  $("#hdr").innerHTML = `<a class="brand" href="#/home"><span class="logo">${S.settings.logo ? `<img src="${esc(S.settings.logo)}" alt="">` : "ح"}</span><span>${esc(sv("name"))}</span></a>
     <div class="hbtns">${S.isAdmin ? `<span class="adminpill">مدير</span>` : ""}<button class="cbtn" data-go="cart" aria-label="السلة">${I(IC.cart, 22)}${n ? `<span class="dot">${n}</span>` : ""}</button></div>`;
 }
 const TABS = [["home", "الرئيسية", IC.home], ["explore", "استكشف", IC.explore], ["cart", "السلة", IC.cart], ["orders", "طلباتي", IC.orders], ["account", "حسابي", IC.user]];
@@ -438,15 +556,16 @@ function pageHome() {
   const pop = S.items.filter(i => i.popular && i.available !== false).sort(byOrder).slice(0, 12);
   const cats = groups(false);
   return `<div class="page">
-    <section class="hero">${S.isAdmin ? `<button class="herobtn" data-act="hero-edit">✎ تعديل الواجهة</button>` : ""}<div><div class="kick">${esc(s.kick)}</div><h1>${esc(s.name)}</h1><p>${esc(s.tagline)}</p><button class="btn gold" data-go="explore">اطلب الآن</button></div>${s.logo ? `<div class="logoart"><img src="${esc(s.logo)}" alt="${esc(s.name)}"></div>` : bowlSVG()}</section>
-    ${s.notice ? `<div class="notice">${esc(s.notice)}</div>` : ""}
+    <section class="hero">${S.isAdmin ? `<button class="herobtn" data-act="hero-edit">✎ تعديل الواجهة</button>` : ""}<div><div class="kick">${esc(sv("kick"))}</div><h1>${esc(sv("name"))}</h1><p>${esc(sv("tagline"))}</p><button class="btn gold" data-go="explore">اطلب الآن</button></div>${s.logo ? `<div class="logoart"><img src="${esc(s.logo)}" alt="${esc(s.name)}"></div>` : bowlSVG()}</section>
+    ${s.noticeImg ? `<div class="banner"><img src="${esc(s.noticeImg)}" alt="">${s.notice ? `<div class="bt">${esc(s.notice)}</div>` : ""}${S.isAdmin ? `<button class="herobtn" data-act="admin-settings">✎ ${"تعديل"}</button>` : ""}</div>`
+      : s.notice ? `<div class="notice">${esc(s.notice)}</div>` : (S.isAdmin ? `<button class="addbanner" data-act="admin-settings">＋ إضافة إعلان أو عرض خاص</button>` : "")}
     <div class="h">الأقسام <small data-go="explore" style="cursor:pointer">عرض الكل</small></div>
-    <div class="cats">${cats.slice(0, 8).map(g => `<button class="ctile" data-act="goto-cat" data-id="${esc(g.c.id)}"><span class="ci">${g.c.image ? `<img src="${esc(g.c.image)}" alt="" loading="lazy">` : esc(g.c.emoji || "🍽️")}</span>${esc(g.c.name)}</button>`).join("")}</div>
-    ${pop.length ? `<div class="h">⭐ الأكثر طلبًا</div><div class="hs">${pop.map(pcHTML).join("")}</div>` : ""}
-    ${(s.hours || s.address || s.phone || wa) ? `<div class="h">تواصل معنا</div><div class="card2 info">
+    <div class="cats">${cats.slice(0, 8).map(g => `<button class="ctile" data-act="goto-cat" data-id="${esc(g.c.id)}"><span class="ci">${g.c.image ? `<img src="${esc(g.c.image)}" alt="" loading="lazy">` : esc(g.c.emoji || "🍽️")}</span>${esc(tCat(g.c))}</button>`).join("")}</div>
+    ${pop.length ? `<div class="h">⭐ الأكثر طلبًا</div><div class="hs" id="pop">${(pop.length >= 3 ? pop.concat(pop) : pop).map(pcHTML).join("")}</div>` : ""}
+    ${(s.hours || s.address || s.phone || wa || s.lat != null) ? `<div class="h">تواصل معنا</div><div class="card2 info">
       ${s.hours ? `<div class="irow"><span class="ii">${I(IC.clock, 20)}</span>${esc(s.hours)}</div>` : ""}
       ${s.address ? `<div class="irow"><span class="ii">${I(IC.pin, 20)}</span>${esc(s.address)}</div>` : ""}
-      <div class="acts">${s.phone ? `<a class="btn primary" href="tel:${esc(s.phone)}">${I(IC.phone, 18)} اتصل بنا</a>` : ""}${wa ? `<a class="btn gold" href="https://wa.me/${wa}" target="_blank" rel="noopener">${I(IC.chat, 18)} واتساب</a>` : ""}</div></div>` : ""}
+      <div class="acts">${s.phone ? `<a class="btn primary" href="tel:${esc(s.phone)}">${I(IC.phone, 18)} اتصل بنا</a>` : ""}${wa ? `<a class="btn gold" href="https://wa.me/${wa}" target="_blank" rel="noopener">${I(IC.chat, 18)} واتساب</a>` : ""}${s.lat != null ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}" target="_blank" rel="noopener">${I(IC.pin, 18)} الاتجاهات</a>` : ""}</div></div>` : ""}
     ${S.isAdmin && !s.whatsapp ? `<div class="seedbox">أضف رقم واتساب وساعات العمل والعنوان من «حسابي ← معلومات المطعم» لتظهر هنا.</div>` : ""}
   </div>`;
 }
@@ -454,18 +573,21 @@ function pageHome() {
 function listHTML() {
   const g = groups(false);
   if (!g.length) return `<div class="empty"><div class="big">🔎</div><p>لا توجد نتائج</p></div>`;
-  return g.map(({ c, items }) => `<section class="sec" id="cat-${esc(c.id)}" data-id="${esc(c.id)}"><div class="sec-h"><span class="em">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : esc(c.emoji || "🍽️")}</span><h2>${esc(c.name)}</h2><span class="n">${items.length} صنف</span></div>
+  return g.map(({ c, items }) => `<section class="sec" id="cat-${esc(c.id)}" data-id="${esc(c.id)}"><div class="sec-h"><span class="em">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : esc(c.emoji || "🍽️")}</span><h2>${esc(tCat(c))}</h2><span class="n">${items.length} صنف</span></div>
     <div class="list">${items.map(itemHTML).join("")}</div></section>`).join("");
 }
 function pageExplore() {
   return `<div class="page">
     ${S.isAdmin && S.usingDefaults ? seedBox() : ""}
     <div class="sbox">${I(IC.search, 20)}<input id="q" type="search" placeholder="ابحث عن حمص، فول، فلافل…" value="${esc(S.q)}" autocomplete="off"></div>
-    <div class="chipsbar"><div class="chips" id="chips">${groups(false).map(g => `<button class="chip" data-act="chip" data-id="${esc(g.c.id)}">${esc(g.c.emoji || "")} ${esc(g.c.name)}</button>`).join("")}</div></div>
+    <div class="chipsbar"><div class="chips" id="chips">${groups(false).map(g => `<button class="chip" data-act="chip" data-id="${esc(g.c.id)}">${esc(g.c.emoji || "")} ${esc(tCat(g.c))}</button>`).join("")}</div></div>
     <div id="list">${listHTML()}</div></div>`;
 }
 const seedBox = () => `<div class="seedbox">المنيو الحالي تجريبي وغير محفوظ. احفظه لتبدأ التعديل وإضافة أصنافك. <button class="btn small gold" data-act="admin-seed">💾 حفظ المنيو في قاعدة البيانات</button></div>`;
 
+const locBox = () => S.cust.lat != null
+  ? `<div class="locok"><span>✓ تم تحديد موقعك على الخريطة</span><span class="acts" style="margin:0"><a class="btn small" href="https://www.google.com/maps?q=${S.cust.lat},${S.cust.lng}" target="_blank" rel="noopener">عرض</a><button type="button" class="btn small" data-act="pick-loc">تغيير</button></span></div>`
+  : `<button type="button" class="btn block" style="margin-bottom:10px" data-act="pick-loc">${I(IC.pin, 18)} حدّد موقعك على الخريطة</button>`;
 function pageCart() {
   const lines = cartLines();
   if (!lines.length) return `<div class="page anim"><div class="empty"><div class="big">🛒</div><p>السلة فارغة</p><button class="btn primary" data-go="explore">تصفح المنيو</button></div></div>`;
@@ -473,12 +595,12 @@ function pageCart() {
   const type = S.cust.type || "delivery";
   return `<div class="page ${S.anim ? "anim" : ""}"><div class="ptitle">🛒 سلة الطلب</div>
     ${lines.map(l => `<div class="cl"><div class="thumb">${l.it.image ? `<img src="${esc(l.it.image)}" alt="">` : `<span class="emo">${esc(l.it.emoji || "🍽️")}</span>`}</div>
-      <div class="n">${esc(l.it.name)}<div class="s">${fmt(l.it.price)} × ${l.qty} = ${fmt(l.qty * l.it.price)}</div></div>
+      <div class="n">${esc(tName(l.it))}<div class="s">${fmt(l.it.price)} × ${l.qty} = ${fmt(l.qty * l.it.price)}</div></div>
       <div class="step"><button data-act="inc" data-id="${l.it.id}">${I(IC.plus, 18)}</button><b>${l.qty}</b><button data-act="dec" data-id="${l.it.id}">${I(IC.minus, 18)}</button></div></div>`).join("")}
     <div class="card2 form"><div class="seg"><button data-act="ctype" data-id="delivery" class="${type === "delivery" ? "on" : ""}">🛵 توصيل</button><button data-act="ctype" data-id="pickup" class="${type === "pickup" ? "on" : ""}">🏪 استلام من المطعم</button></div>
       <label>الاسم<input id="cName" value="${esc(c.name)}" placeholder="اسمك"></label>
       <label>رقم الهاتف<input id="cPhone" type="tel" inputmode="tel" dir="ltr" value="${esc(c.phone)}" placeholder="03 123 456"></label>
-      ${type === "delivery" ? `<label>عنوان التوصيل<textarea id="cAddr" rows="2" placeholder="المدينة، الشارع، البناية">${esc(c.address)}</textarea></label>` : ""}
+      ${type === "delivery" ? `<label>عنوان التوصيل<textarea id="cAddr" rows="2" placeholder="المدينة، الشارع، البناية">${esc(c.address)}</textarea></label>${locBox()}` : ""}
       <label>ملاحظات على الطلب<textarea id="cNote" rows="2" placeholder="مثال: بدون ثوم">${esc(c.note)}</textarea></label></div>
     <div class="sum"><span>الإجمالي</span><span>${fmt(cartTotal())}</span></div>
     <button class="btn primary block" data-act="place-order">${S.user ? "تأكيد الطلب" : "سجّل الدخول لتأكيد الطلب"}</button>
@@ -492,10 +614,10 @@ const stLabel = (o, s) => s === "ready" ? (o.type === "pickup" ? "جاهز لل�
 function orderHTML(o, admin) {
   const idx = STEPS.indexOf(o.status), items = Array.isArray(o.items) ? o.items : [];
   return `<div class="ord"><div class="top"><span class="code">طلب #${esc(o.code || o.id.slice(0, 4))}</span><span class="st ${o.status}">${esc(stLabel(o, o.status))}</span></div>
-    <div class="meta">${esc(fdate(o))} · ${o.type === "pickup" ? "استلام من المطعم" : "توصيل"}</div>
-    ${admin ? `<div style="margin:6px 0;font-weight:700">${esc(o.userName)} — <a href="tel:${esc(o.phone)}" style="color:var(--terra)" dir="ltr">${esc(o.phone)}</a>${o.address ? `<div class="meta" style="font-weight:600">📍 ${esc(o.address)}</div>` : ""}</div>` : ""}
+    <div class="meta"><span>${esc(fdate(o))}</span> · <span>${o.type === "pickup" ? "استلام من المطعم" : "توصيل"}</span></div>
+    ${admin ? `<div style="margin:6px 0;font-weight:700">${esc(o.userName)} — <a href="tel:${esc(o.phone)}" style="color:var(--terra)" dir="ltr">${esc(o.phone)}</a>${o.address ? `<div class="meta" style="font-weight:600">📍 ${esc(o.address)}</div>` : ""}${o.lat != null ? `<a class="btn small" style="margin-top:6px" href="https://www.google.com/maps?q=${o.lat},${o.lng}" target="_blank" rel="noopener">🗺️ عرض الموقع على الخريطة</a>` : ""}</div>` : ""}
     ${o.status !== "cancelled" ? `<div class="prog">${STEPS.map((s, i) => `<span class="${i <= idx ? "on" : ""}"><i></i>${esc(stLabel(o, s))}</span>`).join("")}</div>` : ""}
-    <ul>${items.map(i => `<li><span>${esc(i.qty)} × ${esc(i.name)}</span><span>${fmt((Number(i.price) || 0) * (Number(i.qty) || 0))}</span></li>`).join("")}</ul>
+    <ul>${items.map(i => `<li><span>${esc(i.qty)} × ${esc(admin ? i.name : nmAr(i.name))}</span><span>${fmt((Number(i.price) || 0) * (Number(i.qty) || 0))}</span></li>`).join("")}</ul>
     ${o.note ? `<div class="meta">📝 ${esc(o.note)}</div>` : ""}
     <div class="tot"><span>الإجمالي</span><span>${fmt(o.total)}</span></div>
     ${admin ? `<div class="sbtns">${["preparing", "ready", "done"].map(s => `<button class="btn small ${o.status === s ? "cur" : ""}" data-act="o-status" data-id="${o.id}" data-s="${s}">${esc(stLabel(o, s))}</button>`).join("")}${o.status !== "cancelled" ? `<button class="btn small out-danger" data-act="o-status" data-id="${o.id}" data-s="cancelled">إلغاء</button>` : ""}<button class="btn small danger" data-act="o-del" data-id="${o.id}">🗑 مسح</button></div>`
@@ -510,8 +632,12 @@ function pageOrders() {
 
 const AUTH_ERR = { "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة", "auth/wrong-password": "كلمة المرور غير صحيحة", "auth/user-not-found": "لا يوجد حساب بهذا البريد",
   "auth/email-already-in-use": "هذا البريد مسجّل مسبقًا، سجّل الدخول", "auth/weak-password": "كلمة المرور ضعيفة (6 أحرف على الأقل)", "auth/invalid-email": "البريد الإلكتروني غير صالح",
-  "auth/too-many-requests": "محاولات كثيرة، حاول لاحقًا", "auth/network-request-failed": "تحقق من اتصال الإنترنت", "auth/operation-not-allowed": "تسجيل الدخول بالبريد غير مفعّل في Firebase" };
+  "auth/too-many-requests": "محاولات كثيرة، حاول لاحقًا", "auth/network-request-failed": "تحقق من اتصال الإنترنت", "auth/operation-not-allowed": "تسجيل الدخول بالبريد غير مفعّل في المشروع" };
 
+const prefsCard = () => `<div class="h">المظهر واللغة</div><div class="card2"><div style="font-weight:700;margin-bottom:6px">المظهر</div>
+  <div class="seg"><button data-act="set-theme" data-id="light" class="${S.theme === "light" ? "on" : ""}">☀️ فاتح</button><button data-act="set-theme" data-id="dark" class="${S.theme === "dark" ? "on" : ""}">🌙 داكن</button></div>
+  <div style="font-weight:700;margin-bottom:6px">اللغة</div>
+  <div class="seg" style="margin-bottom:0"><button data-act="set-lang" data-id="ar" class="${S.lang === "ar" ? "on" : ""}">العربية</button><button data-act="set-lang" data-id="en" class="${S.lang === "en" ? "on" : ""}">English</button></div></div>`;
 function pageAccount() {
   if (!S.authReady) return `<div class="page"><div class="empty">جارٍ التحميل…</div></div>`;
   if (!S.user) {
@@ -525,11 +651,11 @@ function pageAccount() {
         <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="username"></label>
         <label>كلمة المرور (6 أحرف على الأقل)<input name="pass" type="password" required minlength="6" dir="ltr" autocomplete="new-password"></label><div class="err" id="err"></div>
         <button class="btn primary block" type="submit">إنشاء حساب</button></form>`}</div>
-      <p class="muted center">بحسابك تتابع طلباتك وتحفظ عنوانك لطلبات أسرع.</p></div>`;
+      <p class="muted center">بحسابك تتابع طلباتك وتحفظ عنوانك لطلبات أسرع.</p>${prefsCard()}</div>`;
   }
   const name = S.profile.name || S.user.email.split("@")[0], p = S.profile;
   return `<div class="page ${S.anim ? "anim" : ""}"><div class="ptitle">👤 حسابي</div>
-    <div class="card2"><div class="me"><div class="av">${esc(name.charAt(0))}</div><div><div style="font-weight:800;font-size:19px">${esc(name)}</div><div class="muted" dir="ltr" style="text-align:right">${esc(S.user.email)}</div></div></div></div>
+    <div class="card2"><div class="me"><div class="av">${esc(name.charAt(0))}</div><div><div style="font-weight:800;font-size:19px">${esc(name)}</div><div class="muted"><bdi>${esc(S.user.email)}</bdi></div></div></div></div>
     ${S.isAdmin ? `<div class="h">🛠️ لوحة الإدارة</div>${S.usingDefaults ? seedBox() : ""}
       <div class="adminbtns" style="margin-bottom:14px">
         <button class="abtn" data-go="manage">${I(IC.menu, 28)}إدارة المنيو<small style="font-weight:600;opacity:.8">إضافة وتعديل الأصناف والأسعار</small></button>
@@ -541,6 +667,7 @@ function pageAccount() {
       <label>رقم الهاتف<input name="phone" type="tel" dir="ltr" value="${esc(p.phone || "")}"></label>
       <label>عنوان التوصيل<textarea name="address" rows="2">${esc(p.address || "")}</textarea></label>
       <button class="btn primary block" type="submit">حفظ البيانات</button></form>
+    ${prefsCard()}
     <button class="btn block out-danger" data-act="logout">${I(IC.logout, 18)} تسجيل الخروج</button></div>`;
 }
 
@@ -581,6 +708,7 @@ function renderView(anim) {
   if (!S.loaded) { $("#view").innerHTML = `<div class="page"><div class="empty"><div class="big">🫘</div><p>جارٍ تحميل المنيو…</p></div></div>`; return; }
   S.anim = anim === undefined ? false : anim;
   $("#view").innerHTML = PAGES[S.page]();
+  if (S.page === "home") startMarquee(); else stopMarquee();
   if (!S.anim) window.scrollTo(0, keep);
   if (S.page === "explore") {
     if (spy) spy.disconnect();
@@ -609,7 +737,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet()
 /* ============ Admin actions ============ */
 async function guard(fn) {
   try { await fn(); return true; }
-  catch (e) { console.error(e); toast(e.code === "permission-denied" ? "لا تملك صلاحية (تأكد من نشر قواعد Firestore)" : "تعذّر التنفيذ: " + (e.code || e.message)); return false; }
+  catch (e) { console.error(e); toast(e.code === "permission-denied" ? "لا تملك صلاحية (تأكد من نشر القواعد)" : "تعذّر التنفيذ: " + (e.code || e.message)); return false; }
 }
 async function fileToDataURL(file, max = 720, png = false) {
   const im = await new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = fr.result; }; fr.readAsDataURL(file); });
@@ -623,7 +751,7 @@ async function fileToDataURL(file, max = 720, png = false) {
 }
 
 function openItemForm(id, catId) {
-  if (S.usingDefaults) { toast("احفظ المنيو الافتراضي أولًا من «حفظ المنيو في قاعدة البيانات»"); return; }
+  if (S.usingDefaults) { toast("احفظ المنيو الافتراضي أولًا (زر حفظ المنيو في قاعدة البيانات)"); return; }
   const first = [...S.cats].sort(byOrder)[0];
   const it = id ? S.items.find(x => x.id === id) : { categoryId: catId || (first && first.id), available: true, popular: false, price: "", emoji: "🍽️" };
   let img = it.image || "";
@@ -631,6 +759,8 @@ function openItemForm(id, catId) {
   sheet(`<form id="f" class="form"><h2>${id ? "تعديل الصنف" : "إضافة صنف جديد"}</h2>
     <label>الاسم<input name="name" required maxlength="100" value="${esc(it.name || "")}"></label>
     <label>الوصف<textarea name="desc" rows="2" maxlength="300">${esc(it.desc || "")}</textarea></label>
+    <label>Name in English (optional)<input name="nameEn" maxlength="100" dir="ltr" value="${esc(it.nameEn || (EN_ITEMS[it.name] || [])[0] || "")}"></label>
+    <label>Description in English (optional)<textarea name="descEn" rows="2" maxlength="300" dir="ltr">${esc(it.descEn || (EN_ITEMS[it.name] || [])[1] || "")}</textarea></label>
     <div class="two"><label>السعر<input name="price" type="number" step="0.01" min="0" inputmode="decimal" required value="${esc(it.price)}"></label>
     <label>القسم<select name="categoryId">${opts}</select></label></div>
     <label>إيموجي (يظهر عند عدم وجود صورة)<input name="emoji" maxlength="4" value="${esc(it.emoji || "")}"></label>
@@ -650,7 +780,7 @@ function openItemForm(id, catId) {
   if (id) $("#delit").onclick = async () => { if (confirm(`حذف «${it.name}»؟`) && await guard(() => deleteDoc(doc(db, COL_ITEMS, id)))) { closeSheet(); toast("تم الحذف"); } };
   f.onsubmit = async e => {
     e.preventDefault();
-    const data = { name: f.name.value.trim(), desc: f.desc.value.trim(), price: parseFloat(f.price.value) || 0, categoryId: f.categoryId.value, emoji: f.emoji.value.trim(), image: img, available: f.available.checked, popular: f.popular.checked };
+    const data = { name: f.name.value.trim(), desc: f.desc.value.trim(), nameEn: f.nameEn.value.trim(), descEn: f.descEn.value.trim(), price: parseFloat(f.price.value) || 0, categoryId: f.categoryId.value, emoji: f.emoji.value.trim(), image: img, available: f.available.checked, popular: f.popular.checked };
     const ok = await guard(async () => {
       if (id) await updateDoc(doc(db, COL_ITEMS, id), data);
       else await addDoc(collection(db, COL_ITEMS), { ...data, order: Math.max(-1, ...S.items.map(x => x.order ?? 0)) + 1 });
@@ -663,13 +793,14 @@ function openCatForm(id) {
   const c = id ? S.cats.find(x => x.id === id) : { name: "", emoji: "🍽️" };
   sheet(`<form id="f" class="form"><h2>${id ? "تعديل القسم" : "قسم جديد"}</h2>
     <label>اسم القسم<input name="name" required maxlength="60" value="${esc(c.name)}"></label>
+    <label>Category name in English (optional)<input name="nameEn" maxlength="60" dir="ltr" value="${esc(c.nameEn || EN_CATS[c.id] || "")}"></label>
     <label>إيموجي (يظهر عند عدم وجود صورة)<input name="emoji" maxlength="4" value="${esc(c.emoji || "")}"></label>
     ${imgBoxHTML(c.image)}
     <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
   const f0 = $("#f"), pick = imgPicker(f0, c.image, () => `<span class="emo">${esc(f0.emoji.value || "🍽️")}</span>`);
   f0.emoji.addEventListener("input", pick.show);
   $("#f").onsubmit = async e => {
-    e.preventDefault(); const f = e.target, data = { name: f.name.value.trim(), emoji: f.emoji.value.trim(), image: pick.get() };
+    e.preventDefault(); const f = e.target, data = { name: f.name.value.trim(), nameEn: f.nameEn.value.trim(), emoji: f.emoji.value.trim(), image: pick.get() };
     const ok = await guard(async () => { if (id) await updateDoc(doc(db, COL_CATS, id), data); else await addDoc(collection(db, COL_CATS), { ...data, order: Math.max(-1, ...S.cats.map(x => x.order ?? 0)) + 1 }); });
     if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
   };
@@ -691,32 +822,40 @@ function openHeroForm() {
     <label>اسم المطعم<input name="name" required maxlength="40" value="${esc(s.name)}"></label>
     <label>السطر الصغير أعلى الاسم<input name="kick" maxlength="60" value="${esc(s.kick)}"></label>
     <label>الجملة تحت الاسم (مثل: حمص • فول • فلافل)<input name="tagline" maxlength="120" value="${esc(s.tagline)}"></label>
+    <label>Restaurant name in English<input name="nameEn" maxlength="40" dir="ltr" value="${esc(s.nameEn || "")}"></label>
+    <label>Small line in English<input name="kickEn" maxlength="60" dir="ltr" value="${esc(s.kickEn || "")}"></label>
+    <label>Tagline in English<input name="taglineEn" maxlength="120" dir="ltr" value="${esc(s.taglineEn || "")}"></label>
     <div style="font-weight:700;font-size:14px;margin-bottom:6px">لوغو المحل (يظهر مكان الصحن وفي أعلى الصفحة)</div>
     ${imgBoxHTML(s.logo)}
     <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
   const f0 = $("#f"), pick = imgPicker(f0, s.logo, () => `<span class="emo">ح</span>`, { max: 360, png: true });
   f0.onsubmit = async e => {
     e.preventDefault();
-    const data = { name: f0.name.value.trim(), kick: f0.kick.value.trim(), tagline: f0.tagline.value.trim(), logo: pick.get() };
+    const data = { name: f0.name.value.trim(), kick: f0.kick.value.trim(), tagline: f0.tagline.value.trim(), nameEn: f0.nameEn.value.trim(), kickEn: f0.kickEn.value.trim(), taglineEn: f0.taglineEn.value.trim(), logo: pick.get() };
     const ok = await guard(() => setDoc(doc(db, COL_SET, "main"), data, { merge: true }));
     if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
   };
 }
 function openSettings() {
-  const s = S.settings;
+  const s = S.settings; let lat = s.lat ?? null, lng = s.lng ?? null;
   sheet(`<form id="f" class="form"><h2>⚙️ معلومات المطعم</h2>
-    <label>اسم المطعم<input name="name" required value="${esc(s.name)}"></label>
-    <label>الشعار النصي<input name="tagline" value="${esc(s.tagline)}"></label>
     <label>رقم واتساب (دولي بدون + مثل 96170123456)<input name="whatsapp" inputmode="numeric" dir="ltr" value="${esc(s.whatsapp)}"></label>
     <label>رقم الهاتف للاتصال<input name="phone" dir="ltr" value="${esc(s.phone)}"></label>
-    <label>العنوان<input name="address" value="${esc(s.address)}"></label>
+    <label>عنوان المطعم<input name="address" value="${esc(s.address)}"></label>
+    <button type="button" class="btn block" id="pickRest">📍 تحديد عنوان المطعم على الخريطة</button><div class="muted" id="restLoc" style="margin:6px 0 12px;font-size:13px"></div>
     <label>ساعات العمل<input name="hours" value="${esc(s.hours)}" placeholder="مثال: يوميًا من 6 ص حتى 11 م"></label>
     <label>رمز العملة<input name="currency" maxlength="6" value="${esc(s.currency)}"></label>
-    <label>إعلان أعلى الصفحة (اتركه فارغًا للإخفاء)<input name="notice" value="${esc(s.notice)}"></label>
+    <label>نص الإعلان أعلى الصفحة (اتركه فارغًا للإخفاء)<input name="notice" value="${esc(s.notice)}"></label>
+    <div style="font-weight:700;font-size:14px;margin-bottom:6px">صورة الإعلان (عرض خاص، خصم…)</div>
+    ${imgBoxHTML(s.noticeImg)}
     <div class="actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-act="close">إلغاء</button></div></form>`);
-  $("#f").onsubmit = async e => {
-    e.preventDefault(); const f = e.target;
-    const data = { name: f.name.value.trim(), tagline: f.tagline.value.trim(), whatsapp: digits(f.whatsapp.value), phone: f.phone.value.trim(), address: f.address.value.trim(), hours: f.hours.value.trim(), currency: f.currency.value.trim() || "$", notice: f.notice.value.trim() };
+  const f0 = $("#f"), pick = imgPicker(f0, s.noticeImg, () => `<span class="emo">🏷️</span>`, { max: 900 });
+  const showLoc = () => { $("#restLoc").textContent = lat != null ? "✓ تم تحديد موقع المطعم على الخريطة" : "لم يتم تحديد موقع المطعم بعد"; };
+  showLoc();
+  $("#pickRest").onclick = () => openMap({ lat, lng, title: "موقع المطعم", confirm: "تأكيد موقع المطعم", onDone: r => { lat = r.lat; lng = r.lng; if (r.addr && !f0.address.value.trim()) f0.address.value = r.addr; showLoc(); } });
+  f0.onsubmit = async e => {
+    e.preventDefault();
+    const data = { whatsapp: digits(f0.whatsapp.value), phone: f0.phone.value.trim(), address: f0.address.value.trim(), hours: f0.hours.value.trim(), currency: f0.currency.value.trim() || "$", notice: f0.notice.value.trim(), noticeImg: pick.get(), ...(lat != null ? { lat, lng } : {}) };
     const ok = await guard(() => setDoc(doc(db, COL_SET, "main"), data, { merge: true }));
     if (ok) { closeSheet(); toast("تم الحفظ ✓"); }
   };
@@ -747,7 +886,7 @@ function waText(o) {
   let m = `🍽️ طلب جديد — ${S.settings.name}${o.code ? ` (#${o.code})` : ""}\n${o.type === "pickup" ? "🏪 استلام من المطعم" : "🛵 توصيل"}\n\n`;
   o.items.forEach(i => m += `• ${i.qty} × ${i.name} = ${money(i.qty * i.price)}\n`);
   m += `\n💰 الإجمالي: ${money(o.total)}`;
-  if (o.userName) m += `\n👤 ${o.userName}`; if (o.phone) m += `\n📞 ${o.phone}`; if (o.address) m += `\n📍 ${o.address}`; if (o.note) m += `\n📝 ${o.note}`;
+  if (o.userName) m += `\n👤 ${o.userName}`; if (o.phone) m += `\n📞 ${o.phone}`; if (o.address) m += `\n📍 ${o.address}`; if (o.lat != null) m += `\n🗺️ https://www.google.com/maps?q=${o.lat},${o.lng}`; if (o.note) m += `\n📝 ${o.note}`;
   return m;
 }
 function currentCustomer() {
@@ -756,8 +895,10 @@ function currentCustomer() {
 }
 function orderFromCart() {
   const c = currentCustomer(), lines = cartLines();
-  return { userName: c.name, phone: c.phone, address: c.type === "delivery" ? c.address : "", note: c.note, type: c.type,
+  const o = { userName: c.name, phone: c.phone, address: c.type === "delivery" ? c.address : "", note: c.note, type: c.type,
     items: lines.map(l => ({ id: l.it.id, name: l.it.name, price: Number(l.it.price) || 0, qty: l.qty })), total: Math.round(cartTotal() * 100) / 100 };
+  if (c.type === "delivery" && S.cust.lat != null) { o.lat = S.cust.lat; o.lng = S.cust.lng; }
+  return o;
 }
 function waGuest() {
   const wa = digits(S.settings.whatsapp); if (!wa) { toast("رقم واتساب المطعم غير مُعدّ بعد"); return; }
@@ -769,7 +910,7 @@ async function placeOrder() {
   const o = orderFromCart(); if (!o.items.length) return;
   if (!o.userName) { toast("اكتب اسمك"); return; }
   if (!o.phone) { toast("اكتب رقم هاتفك"); return; }
-  if (o.type === "delivery" && !o.address) { toast("اكتب عنوان التوصيل"); return; }
+  if (o.type === "delivery" && !o.address && o.lat == null) { toast("اكتب عنوان التوصيل أو حدّد موقعك على الخريطة"); return; }
   const code = String(Math.floor(1000 + Math.random() * 9000));
   const full = { ...o, userId: S.user.uid, status: "new", code, createdAt: serverTimestamp() };
   const ok = await guard(() => addDoc(collection(db, COL_ORDERS), full));
@@ -779,9 +920,105 @@ async function placeOrder() {
   const wa = digits(S.settings.whatsapp);
   S.cart = {}; saveCart(); S.cust.note = ""; saveCust(); render();
   sheet(`<div class="success"><div class="ok">${I(IC.check, 40)}</div><h2>تم استلام طلبك!</h2><p>رقم الطلب <b>#${code}</b></p>
-    <p class="muted">سنبدأ بتحضيره فورًا. تابع حالته من «طلباتي».</p>
+    <p class="muted">سنبدأ بتحضيره فورًا. تابع حالته من تبويب طلباتي.</p>
     ${wa ? `<a class="btn gold" href="https://wa.me/${wa}?text=${encodeURIComponent(waText({ ...o, code }))}" target="_blank" rel="noopener">${I(IC.chat, 18)} إرسال نسخة عبر واتساب</a>` : ""}
     <button class="btn primary" data-act="to-orders">متابعة طلباتي</button></div>`);
+}
+
+/* ============ Map picker (Leaflet + OpenStreetMap) ============ */
+let leafletP = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (leafletP) return leafletP;
+  leafletP = new Promise((res, rej) => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(l);
+    const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; sc.onload = res; sc.onerror = () => { leafletP = null; rej(new Error("leaflet")); }; document.head.appendChild(sc);
+  });
+  return leafletP;
+}
+const MAP = { map: null, lat: null, lng: null, addr: "", cb: null, results: [], t: 0, tq: 0, seq: 0 };
+async function openMap(o) {
+  const el = $("#mapov"); MAP.cb = o.onDone; MAP.addr = ""; MAP.results = [];
+  el.innerHTML = `<div class="mtop"><button class="ib" data-act="map-close" aria-label="إغلاق">${I('<path d="M6 6l12 12M18 6 6 18"/>', 20)}</button><span>${esc(o.title)}</span></div>
+    <div class="msearch"><input id="msq" type="search" placeholder="ابحث عن منطقة أو شارع…" autocomplete="off"><div id="msres"></div></div>
+    <div class="mwrap"><div id="map"></div><div class="mpin">${I('<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="#b8481f" stroke="#fff"/><circle cx="12" cy="9" r="2.6" fill="#fff" stroke="none"/>', 44)}</div>
+      <button class="mloc" data-act="map-locate" aria-label="موقعي الحالي">${I('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>', 22)}</button></div>
+    <div class="mbot"><div class="maddr" id="maddr">حرّك الخريطة لتضع الدبوس على موقعك بدقة</div><button class="btn primary block" data-act="map-ok">${esc(o.confirm)}</button></div>`;
+  el.classList.add("open"); document.body.style.overflow = "hidden";
+  try { await loadLeaflet(); } catch (e) { toast("تعذّر تحميل الخريطة، تحقق من الإنترنت"); closeMap(); return; }
+  const has = o.lat != null && o.lng != null;
+  const map = L.map("map", { zoomControl: false }).setView(has ? [o.lat, o.lng] : [33.9, 35.75], has ? 17 : 8);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  MAP.map = map; const c = map.getCenter(); MAP.lat = c.lat; MAP.lng = c.lng;
+  map.on("moveend", () => { const p = map.getCenter(); MAP.lat = p.lat; MAP.lng = p.lng; clearTimeout(MAP.t); MAP.t = setTimeout(reverseGeo, 500); });
+  setTimeout(() => map.invalidateSize(), 150);
+  if (has) reverseGeo(); else mapLocate(true);
+  $("#msq").addEventListener("input", e => { clearTimeout(MAP.tq); const q = e.target.value.trim(); if (q.length < 3) { $("#msres").innerHTML = ""; return; } MAP.tq = setTimeout(() => mapSearch(q), 600); });
+}
+function mapLocate(silent) {
+  if (!navigator.geolocation) { if (!silent) toast("المتصفح لا يدعم تحديد الموقع"); return; }
+  navigator.geolocation.getCurrentPosition(p => { if (MAP.map) MAP.map.setView([p.coords.latitude, p.coords.longitude], 17); },
+    () => { if (!silent) toast("تعذّر تحديد موقعك، فعّل خدمة الموقع أو ابحث يدويًا"); }, { enableHighAccuracy: true, timeout: 12000 });
+}
+async function reverseGeo() {
+  const m = MAP.map, el = $("#maddr"); if (!m || !el) return;
+  if (m.getZoom() < 13) { MAP.addr = ""; el.textContent = "قرّب الخريطة واسحبها لتضع الدبوس على موقعك"; return; }
+  el.textContent = "جارٍ تحديد العنوان…";
+  const my = ++MAP.seq;
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=${S.lang}&lat=${MAP.lat}&lon=${MAP.lng}`);
+    const j = await r.json(); if (my !== MAP.seq) return;
+    const a = j.address || {};
+    const parts = [a.road || a.pedestrian || a.footway, a.neighbourhood || a.suburb || a.quarter, a.city || a.town || a.village || a.municipality].filter(Boolean);
+    MAP.addr = parts.length ? parts.join(isEn() ? ", " : "، ") : (j.display_name || "");
+  } catch (e) { if (my !== MAP.seq) return; MAP.addr = ""; }
+  const e2 = $("#maddr"); if (e2) e2.textContent = MAP.addr || "تم اختيار الموقع";
+}
+async function mapSearch(q) {
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=${S.lang}&q=${encodeURIComponent(q)}`);
+    MAP.results = await r.json();
+    const box = $("#msres"); if (box) box.innerHTML = MAP.results.map((x, i) => `<button type="button" data-act="map-pick" data-id="${i}">${esc(x.display_name)}</button>`).join("");
+  } catch (e) { const box = $("#msres"); if (box) box.innerHTML = ""; }
+}
+function mapPick(i) { const x = MAP.results[i]; if (!x || !MAP.map) return; MAP.map.setView([parseFloat(x.lat), parseFloat(x.lon)], 17); $("#msres").innerHTML = ""; $("#msq").value = ""; }
+function mapConfirm() {
+  if (MAP.map && MAP.map.getZoom() < 13) { toast("قرّب الخريطة أكثر لتحديد موقعك بدقة"); return; }
+  const cb = MAP.cb, r = { lat: Math.round(MAP.lat * 1e6) / 1e6, lng: Math.round(MAP.lng * 1e6) / 1e6, addr: MAP.addr };
+  closeMap(); if (cb) cb(r);
+}
+function closeMap() {
+  const el = $("#mapov"); el.classList.remove("open"); el.innerHTML = "";
+  if (MAP.map) { MAP.map.remove(); MAP.map = null; }
+  if (!ov.classList.contains("open")) document.body.style.overflow = "";
+}
+
+/* ============ Auto-scrolling popular carousel ============ */
+let marqRaf = 0;
+function stopMarquee() { cancelAnimationFrame(marqRaf); marqRaf = 0; }
+function startMarquee() {
+  stopMarquee();
+  const el = $("#pop"); if (!el || el.children.length < 6 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let pauseUntil = 0, hover = false, acc = 0, last = performance.now();
+  const bump = ms => { pauseUntil = Date.now() + ms; };
+  const half = () => el.scrollWidth / 2;
+  ["pointerdown", "touchstart", "wheel"].forEach(ev => el.addEventListener(ev, () => bump(6000), { passive: true }));
+  el.addEventListener("click", () => bump(10000));
+  el.addEventListener("mouseenter", () => { hover = true; });
+  el.addEventListener("mouseleave", () => { hover = false; bump(1500); });
+  el.addEventListener("scroll", () => { const h = half(); if (el.scrollLeft <= 0) el.scrollLeft += h; else if (el.scrollLeft >= h) el.scrollLeft -= h; }, { passive: true });
+  el.scrollLeft = 2;
+  const tick = now => {
+    if (!el.isConnected) return;
+    const dt = now - last; last = now;
+    if (!hover && Date.now() > pauseUntil && !document.hidden && !ov.classList.contains("open")) {
+      acc += dt * 0.035; const st = Math.floor(acc);
+      if (st >= 1) { acc -= st; el.scrollLeft += st; }
+    }
+    marqRaf = requestAnimationFrame(tick);
+  };
+  marqRaf = requestAnimationFrame(tick);
 }
 
 /* ============ Events ============ */
@@ -804,7 +1041,7 @@ document.addEventListener("click", async e => {
     case "auth-tab": S.authTab = id; renderView(false); break;
     case "logout": await signOut(auth); toast("تم تسجيل الخروج"); location.hash = "#/home"; break;
     case "forgot": { const em = ($("#loginForm") || {}).email; const v = em && em.value.trim(); const err = $("#err");
-      if (!v) { if (err) err.textContent = "اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور»."; break; }
+      if (!v) { if (err) err.textContent = "اكتب بريدك أولًا ثم اضغط نسيت كلمة المرور."; break; }
       try { await sendPasswordResetEmail(auth, v); toast("تم إرسال رابط إعادة التعيين إلى بريدك"); } catch (x) { if (err) err.textContent = AUTH_ERR[x.code] || x.code; } break; }
     case "admin-settings": openSettings(); break;
     case "admin-addcat": openCatForm(); break;
@@ -817,6 +1054,14 @@ document.addEventListener("click", async e => {
     case "item-edit": openItemForm(id); break;
     case "o-filter": S.ofilter = id; renderView(false); break;
     case "hero-edit": openHeroForm(); break;
+    case "set-theme": S.theme = id; applyPrefs(); renderView(false); break;
+    case "set-lang": S.lang = id; applyPrefs(); render(); trNode(document.body); break;
+    case "pick-loc": openMap({ lat: S.cust.lat, lng: S.cust.lng, title: "موقع التوصيل", confirm: "تأكيد الموقع", onDone: r => {
+      S.cust.lat = r.lat; S.cust.lng = r.lng; if (r.addr && !(S.cust.address || S.profile.address || "").trim()) S.cust.address = r.addr; saveCust(); renderView(false); } }); break;
+    case "map-close": closeMap(); break;
+    case "map-locate": mapLocate(); break;
+    case "map-pick": mapPick(+id); break;
+    case "map-ok": mapConfirm(); break;
     case "o-del": if (confirm("مسح هذا الطلب نهائيًا؟")) guard(() => deleteDoc(doc(db, COL_ORDERS, id))).then(ok => ok && toast("تم مسح الطلب")); break;
     case "o-clear": { const dead = S.allOrders.filter(o => ["done", "cancelled"].includes(o.status)); if (!dead.length) break;
       if (confirm(`مسح ${dead.length} طلب منتهٍ أو ملغي نهائيًا؟`)) guard(async () => { const b = writeBatch(db); dead.forEach(o => b.delete(doc(db, COL_ORDERS, o.id))); await b.commit(); }).then(ok => ok && toast("تم المسح")); break; }
@@ -826,7 +1071,7 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("input", e => {
   const i = e.target;
-  if (i.id === "q") { S.q = i.value; const l = $("#list"), ch = $("#chips"); if (l) l.innerHTML = listHTML(); if (ch) ch.innerHTML = groups(false).map(g => `<button class="chip" data-act="chip" data-id="${esc(g.c.id)}">${esc(g.c.emoji || "")} ${esc(g.c.name)}</button>`).join(""); }
+  if (i.id === "q") { S.q = i.value; const l = $("#list"), ch = $("#chips"); if (l) l.innerHTML = listHTML(); if (ch) ch.innerHTML = groups(false).map(g => `<button class="chip" data-act="chip" data-id="${esc(g.c.id)}">${esc(g.c.emoji || "")} ${esc(tCat(g.c))}</button>`).join(""); }
   else if (i.id === "cName") { S.cust.name = i.value; saveCust(); }
   else if (i.id === "cPhone") { S.cust.phone = i.value; saveCust(); }
   else if (i.id === "cAddr") { S.cust.address = i.value; saveCust(); }
@@ -888,7 +1133,17 @@ onAuthStateChanged(auth, async user => {
   render();
 });
 
+applyPrefs();
+new MutationObserver(ms => {
+  if (S.lang !== "en") return;
+  for (const m of ms) {
+    if (m.type === "childList") m.addedNodes.forEach(trNode);
+    else if (m.type === "characterData") trNode(m.target);
+    else if (m.type === "attributes") trAttrs(m.target);
+  }
+}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label"] });
 route();
+if (isEn()) trNode(document.body);
 </script>
 </body>
 </html>
